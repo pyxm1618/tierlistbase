@@ -118,7 +118,15 @@ test("NIKKE still discloses its pre-anniversary snapshot", async ({ request }) =
   expect(html).toContain("anniversary");
 });
 
-test("legal pages keep the consent script but opt out of Auto Ads", async ({ page }) => {
+test("legal pages keep the consent script and never load analytics", async ({ page }) => {
+  const analyticsRequests: string[] = [];
+  page.on("request", (request) => {
+    const url = request.url();
+    if (url.includes("googletagmanager.com") || url.includes("clarity.ms")) {
+      analyticsRequests.push(url);
+    }
+  });
+
   await page.route("**/pagead2.googlesyndication.com/pagead/js/adsbygoogle.js*", (route) =>
     route.fulfill({ status: 200, contentType: "application/javascript", body: "// stub" }),
   );
@@ -128,41 +136,8 @@ test("legal pages keep the consent script but opt out of Auto Ads", async ({ pag
     page.locator('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'),
   ).toHaveCount(1);
 
-  await expect
-    .poll(async () =>
-      page.evaluate(() => {
-        const queue = (window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ?? [];
-        return queue.some(
-          (entry) =>
-            typeof entry === "object" &&
-            entry !== null &&
-            (entry as { enable_page_level_ads?: boolean }).enable_page_level_ads === false,
-        );
-      }),
-    )
-    .toBe(true);
-});
-
-test("content pages keep Auto Ads enabled", async ({ page }) => {
-  await page.route("**/pagead2.googlesyndication.com/pagead/js/adsbygoogle.js*", (route) =>
-    route.fulfill({ status: 200, contentType: "application/javascript", body: "// stub" }),
-  );
-
-  await page.goto("/wild-rift/tier-list");
-  await expect(
-    page.locator('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'),
-  ).toHaveCount(1);
-
-  const optedOut = await page.evaluate(() => {
-    const queue = (window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ?? [];
-    return queue.some(
-      (entry) =>
-        typeof entry === "object" &&
-        entry !== null &&
-        (entry as { enable_page_level_ads?: boolean }).enable_page_level_ads === false,
-    );
-  });
-  expect(optedOut).toBe(false);
+  await page.waitForTimeout(500);
+  expect(analyticsRequests).toEqual([]);
 });
 
 test("unknown paths still return a real 404", async ({ request }) => {

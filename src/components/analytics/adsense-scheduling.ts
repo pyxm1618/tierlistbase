@@ -47,33 +47,7 @@ type SchedulingWindow = {
   PerformanceObserver?: typeof PerformanceObserver;
 };
 
-export const ADSENSE_CLIENT_ID = "ca-pub-2804737462866511";
-
-export type AdSenseAttachOptions = Readonly<{
-  /**
-   * When false the page still loads `adsbygoogle.js` — the consent message
-   * depends on it — but immediately opts the page out of page-level Auto Ads
-   * with the documented `enable_page_level_ads: false` signal. The config object
-   * is queued before the async script executes, so Google reads it during
-   * initialisation.
-   */
-  autoAds: boolean;
-}>;
-
-function queueAutoAdsOptOut(documentRef: Document): void {
-  const view = documentRef.defaultView as (Window & { adsbygoogle?: unknown[] }) | null | undefined;
-  if (!view) return;
-  view.adsbygoogle = view.adsbygoogle || [];
-  view.adsbygoogle.push({
-    google_ad_client: ADSENSE_CLIENT_ID,
-    enable_page_level_ads: false,
-  });
-}
-
-export function attachAdSenseScript(
-  documentRef: Document = document,
-  options: AdSenseAttachOptions = { autoAds: true },
-): void {
+export function attachAdSenseScript(documentRef: Document = document): void {
   if (documentRef.getElementById(ADSENSE_SCRIPT_ID)) return;
   if (documentRef.querySelector(ADSENSE_SCRIPT_SELECTOR)) return;
 
@@ -83,8 +57,6 @@ export function attachAdSenseScript(
   script.crossOrigin = "anonymous";
   script.src = ADSENSE_SRC;
   documentRef.head.append(script);
-
-  if (!options.autoAds) queueAutoAdsOptOut(documentRef);
 }
 
 /**
@@ -93,10 +65,7 @@ export function attachAdSenseScript(
  * an already attached script, because the mounted layout keeps serving later
  * routes.
  */
-export function scheduleAdSenseBootstrap(
-  windowRef: Window = window,
-  options: AdSenseAttachOptions = { autoAds: true },
-): () => void {
+export function scheduleAdSenseBootstrap(windowRef: Window = window): () => void {
   const view = windowRef as unknown as SchedulingWindow;
   let attached = false;
   let lcpObserver: PerformanceObserver | undefined;
@@ -132,7 +101,7 @@ export function scheduleAdSenseBootstrap(
     lcpObserver = undefined;
     releaseTimers();
     detachListeners();
-    attachAdSenseScript(view.document, options);
+    attachAdSenseScript(view.document);
   };
 
   const attachWhenIdle = () => {

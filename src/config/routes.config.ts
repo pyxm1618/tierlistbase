@@ -65,9 +65,9 @@ export const routeDefinitions = [
       "/anime-expeditions/tier-list",
       "/slay-the-spire-2/tier-list",
     ],
-    lastModified: "2026-11-10",
+    lastModified: "2026-11-30",
     reviewStatus: "reviewed",
-    reviewFingerprint: "1af536a697889bee3e1af48c89da2d488fb263fef1c638ef76f37b73810dbec0",
+    reviewFingerprint: "4df94655d5853b7ecb7f1efde451991453ed99f3f68e4a3d6bf15d40d58ce9c5",
   },
   {
     route: "/wow-forever/tier-list",
@@ -185,9 +185,9 @@ export const routeDefinitions = [
     h1: "LIMBUS COMPANY TIER LIST",
     pageType: "WebApplication",
     relatedRoutes: ["/"],
-    lastModified: "2026-11-08",
+    lastModified: "2026-11-30",
     reviewStatus: "reviewed",
-    reviewFingerprint: "2634a2ead7701a3bc4fefa2eafd6beb4e303e5c2266894d89bb917ab0a1c6712",
+    reviewFingerprint: "694b2c36c3536172eff5a232b867929f493c29c5df3b3ce5da85d862592876d8",
   },
   {
     route: "/phantom-blade-zero/tier-list",
