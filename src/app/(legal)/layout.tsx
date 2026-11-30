@@ -3,7 +3,6 @@ import { connection } from "next/server";
 import type { ReactNode } from "react";
 
 import { AdSenseBootstrap } from "@/components/analytics/adsense-bootstrap";
-import { AnalyticsBoundary } from "@/components/analytics/analytics-boundary";
 import { SiteFooter } from "@/components/navigation/site-footer";
 import { SiteHeader } from "@/components/navigation/site-header";
 import { siteConfig } from "@/config/site.config";
@@ -29,7 +28,6 @@ export default async function LegalLayout({ children }: Readonly<{ children: Rea
           {children}
           <SiteFooter />
         </div>
-        <AnalyticsBoundary />
         {/*
           The legal shell used to inline `adsbygoogle.js` as an eager <head>
           script. That both competed with first paint and let Auto Ads place
@@ -37,6 +35,10 @@ export default async function LegalLayout({ children }: Readonly<{ children: Rea
           the Google consent message available, defers the third-party script,
           and queues the page-level Auto Ads opt-out for every route in this
           group, since none of them is on the ad allowlist.
+
+          Analytics stays off these pages on purpose: `<AnalyticsBoundary />` is
+          deliberately not mounted here, so legal pages never load GA4 or
+          Clarity even when consent was granted elsewhere.
         */}
         {shouldLoadCmp ? <AdSenseBootstrap /> : null}
       </body>
