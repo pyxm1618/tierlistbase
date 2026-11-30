@@ -9,7 +9,8 @@ test.describe("Phantom Blade Zero tier list release", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Phantom Blade Zero Tier List",
     );
-    await expect(page.getByTestId("p0-release-gate")).toContainText("36/36 verified locally");
+    // Only the owner-supplied hero remains after the pbz.gg icons were removed.
+    await expect(page.getByTestId("p0-release-gate")).toContainText("1/1 verified locally");
     await expect(page.getByTestId("p0-release-gate")).toContainText("0 missing");
 
     await page.getByRole("tab", { name: "Phantom Edges" }).click();
@@ -74,7 +75,7 @@ test.describe("Phantom Blade Zero tier list release", () => {
     for (const value of scripts) expect(() => JSON.parse(value)).not.toThrow();
   });
 
-  test("loads every P0 image locally without broken requests", async ({ page }) => {
+  test("renders entity tiles with only the owner-supplied hero image", async ({ page }) => {
     const failedImages: string[] = [];
     page.on("response", (response) => {
       if (response.request().resourceType() === "image" && response.status() >= 400) {
@@ -100,45 +101,34 @@ test.describe("Phantom Blade Zero tier list release", () => {
       0,
     );
 
-    async function assertTierImages(expectedCount: number) {
+    async function assertTierTiles(expectedCount: number) {
       const slots = page.locator("[data-tier-image-slot]");
       await expect(slots).toHaveCount(expectedCount);
 
       for (let index = 0; index < expectedCount; index += 1) {
         const slot = slots.nth(index);
         await slot.scrollIntoViewIfNeeded();
-        await expect.poll(() => slot.locator('img[data-p0-role="tier-icon"]').count()).toBe(1);
+        await expect(slot.locator("[data-entity-tile]")).toHaveCount(1);
       }
 
-      const images = page.locator('img[data-p0-role="tier-icon"]');
-      await expect(images).toHaveCount(expectedCount);
+      const tiles = page.locator("[data-entity-tile]");
       await expect
         .poll(() =>
-          images.evaluateAll((items) =>
+          tiles.evaluateAll((items) =>
             items.every((item) => {
-              const image = item as HTMLImageElement;
-              return image.complete && image.naturalWidth > 0 && image.naturalHeight > 0;
+              const text = (item.textContent ?? "").trim();
+              return text.length >= 1 && text.length <= 3;
             }),
           ),
         )
         .toBe(true);
-
-      const sameOrigin = await images.evaluateAll((items) =>
-        items.every((item) => {
-          const image = item as HTMLImageElement;
-          return (
-            new URL(image.currentSrc || image.src, window.location.href).origin === location.origin
-          );
-        }),
-      );
-      expect(sameOrigin).toBe(true);
     }
 
-    await assertTierImages(21);
+    await assertTierTiles(21);
     await page.getByRole("tab", { name: "Phantom Edges" }).click();
-    await assertTierImages(14);
+    await assertTierTiles(14);
 
-    await expect(page.getByText(/image is intentionally omitted/i)).toHaveCount(0);
+    await expect(page.locator("[data-tier-image-slot] img")).toHaveCount(0);
     expect(failedImages).toEqual([]);
   });
 });

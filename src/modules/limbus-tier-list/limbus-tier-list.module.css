@@ -2180,3 +2180,56 @@
     gap: 16px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Licensed-artwork replacements.
+   The page no longer ships Project Moon imagery, so the hero and every art slot
+   render either a hatched panel or a deterministic letter tile. These rules only
+   style those replacements; layout boxes are inherited from the originals.
+   --------------------------------------------------------------------------- */
+
+.heroArt {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(circle at 62% 34%, rgba(213, 25, 36, 0.42), transparent 34%),
+    radial-gradient(circle at 24% 78%, rgba(155, 117, 44, 0.22), transparent 42%),
+    repeating-linear-gradient(148deg, transparent 0 22px, rgba(213, 25, 36, 0.12) 22px 23px),
+    repeating-linear-gradient(58deg, transparent 0 34px, rgba(238, 228, 207, 0.05) 34px 35px),
+    linear-gradient(96deg, #0a1013 0 46%, #14191c 72%, #1b1411 100%);
+}
+
+.assetMonogram {
+  display: grid;
+  place-items: center;
+  border: 1px solid #2a3a42;
+  border-radius: 3px;
+  font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    rgba(255, 255, 255, 0.045) 6px 7px
+  );
+}
+
+.assetSlot.assetMonogram {
+  display: grid;
+  place-items: center;
+}
+
+.assetSlotCompact.assetMonogram {
+  font-size: 11px;
+}
+
+.assetSlotWide.assetMonogram {
+  font-size: clamp(20px, 2.1vw, 34px);
+}
+
+.sinnerMonogram {
+  font-size: clamp(14px, 1.5vw, 26px);
+}

@@ -393,19 +393,23 @@ describe("Phantom Blade Zero reviewed snapshot", () => {
     }
   });
 
-  it("maps every reviewed entity to a declared P0 tier-icon provenance record", () => {
-    const mappedEntityIds = new Set(
-      phantomBladeZeroAssetProvenance
-        .filter((asset) => asset.role === "tier_icon")
-        .map((asset) => asset.entityId),
+  it("ships no third-party entity icons and gives every entity a tile label", () => {
+    // The 35 pbz.gg icons were removed: pbz.gg is a third-party database and is
+    // not covered by S-GAME's "editorial use" media gallery grant.
+    expect(phantomBladeZeroAssetProvenance.filter((asset) => asset.role === "tier_icon")).toEqual(
+      [],
     );
-    expect(mappedEntityIds).toEqual(new Set(allEntities.map((entity) => entity.id)));
+    expect(allEntities.length).toBeGreaterThan(0);
+    for (const entity of allEntities) {
+      expect(entity.name.trim(), `entity: ${entity.id}`).not.toBe("");
+    }
   });
 
-  it("opens the P0 release gate only when all 36 local binaries have complete provenance", () => {
-    expect(phantomBladeZeroAssetProvenance).toHaveLength(36);
+  it("keeps the P0 release gate green for the single remaining hero asset", () => {
+    expect(phantomBladeZeroAssetProvenance).toHaveLength(1);
+    expect(phantomBladeZeroAssetProvenance[0]?.role).toBe("hero");
     const readiness = getPhantomBladeZeroReleaseReadiness();
-    expect(readiness).toMatchObject({ ready: true, required: 36, verified: 36 });
+    expect(readiness).toMatchObject({ ready: true, required: 1, verified: 1 });
     expect(readiness.missing).toHaveLength(0);
 
     for (const asset of phantomBladeZeroAssetProvenance) {

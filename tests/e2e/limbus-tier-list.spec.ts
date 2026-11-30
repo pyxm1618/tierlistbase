@@ -9,21 +9,6 @@ const limbusRouteDefinition = routeRegistry.get(route);
 const navigationLabels = navigationGames.map((game) => game.name);
 const navigationRoutes = navigationGames.map((game) => game.tierListHref);
 
-const expectedTeamArtwork = [
-  ["Sinking Team", "status-sinking"],
-  ["Bleed Team", "status-bleed"],
-  ["Burn Team", "status-burn"],
-  ["Tremor Team", "status-tremor"],
-  ["Rupture Team", "status-rupture"],
-  ["Poise Team", "status-poise"],
-  ["Charge Team", "status-charge"],
-  ["Heishou Team", "heishou-pack-mao-branch-ryoshu"],
-  ["The Middle Team", "the-middle-little-brother-meursault"],
-  ["Dieci Discard Team", "dieci-assoc-south-section-4-rodion"],
-  ["Envy Resonance Team", "mechanic-envy-resonance"],
-  ["House of Spiders Hybrid Team", "blade-of-the-house-of-spiders-ryoshu"],
-] as const;
-
 for (const width of [390, 1440]) {
   test.describe(`Limbus closeout at ${width}px`, () => {
     test.use({ viewport: { width, height: 900 } });
@@ -223,7 +208,7 @@ for (const width of [390, 1440]) {
       await expect(coreTeamPanel).toContainText("Core Members");
       await expect(coreTeamPanel).toContainText("Recommended Team");
       await expect(coreTeamPanel).toContainText("Substitutes / Alternatives");
-      await expect(coreTeamPanel.locator("img")).toHaveCount(12);
+      await expect(coreTeamPanel.locator("[data-entity-tile]")).toHaveCount(12);
 
       // 3. Key E.G.O 切换
       await egoTab.click();
@@ -232,7 +217,7 @@ for (const width of [390, 1440]) {
       await expect(egoPanel).toBeVisible();
       await expect(nextPanel).toBeHidden();
       await expect(egoPanel).toContainText("Key E.G.O");
-      await expect(egoPanel.locator("img")).toHaveCount(4);
+      await expect(egoPanel.locator("[data-entity-tile]")).toHaveCount(4);
 
       // 4. What to Get Next 切换
       await nextTab.click();
@@ -265,12 +250,14 @@ for (const width of [390, 1440]) {
         // 验证 Core & Team 角色图片渲染
         await coreTeamTab.click();
         await expect(coreTeamPanel).toBeVisible();
-        await expect(coreTeamPanel.locator("img")).toHaveCount(target.expectedIdentities);
+        await expect(coreTeamPanel.locator("[data-entity-tile]")).toHaveCount(
+          target.expectedIdentities,
+        );
 
         // 验证 Key E.G.O 存在
         await egoTab.click();
         await expect(egoPanel).toBeVisible();
-        await expect(egoPanel.locator("img")).toHaveCount(target.expectedEgo);
+        await expect(egoPanel.locator("[data-entity-tile]")).toHaveCount(target.expectedEgo);
 
         // 验证 Overview 指标切换
         await overviewTab.click();
@@ -278,82 +265,52 @@ for (const width of [390, 1440]) {
       }
     });
 
-    test("renders local Identity, E.G.O, and Team artwork without broken or hotlinked images", async ({
+    test("renders local Identity, E.G.O and Team tiles with no publisher artwork", async ({
       page,
     }) => {
+      const remoteImages: string[] = [];
+      page.on("request", (request) => {
+        const url = request.url();
+        if (/^https?:\/\//.test(url) && request.resourceType() === "image") remoteImages.push(url);
+      });
+
       await page.goto(route);
 
-      // 名称列（第 3 列）全部替换为本地素材
-      const identityArt = page.locator("#identity-tier-list tbody tr td:nth-child(3) img");
-      const egoArt = page.locator("#ego-tier-list tbody tr td:nth-child(3) img");
-      const teamArt = page.locator("#team-tier-list tbody tr td:nth-child(3) img");
-      await expect(identityArt).toHaveCount(190);
-      await expect(egoArt).toHaveCount(116);
-      await expect(teamArt).toHaveCount(12);
+      // Name column (3rd cell) now carries a letter tile instead of a portrait.
+      const identityTiles = page.locator(
+        "#identity-tier-list tbody tr td:nth-child(3) [data-entity-tile]",
+      );
+      const egoTiles = page.locator("#ego-tier-list tbody tr td:nth-child(3) [data-entity-tile]");
+      const teamTiles = page.locator("#team-tier-list tbody tr td:nth-child(3) [data-entity-tile]");
+      await expect(identityTiles).toHaveCount(190);
+      await expect(egoTiles).toHaveCount(116);
+      await expect(teamTiles).toHaveCount(12);
 
-      // Team Details 图片验证（切换 Tab 确认无破图）
-      await expect(page.locator("#team-details img")).toHaveCount(1); // Overview banner
+      // Every tile carries a short label, so no row is a blank box.
+      const labels = await identityTiles.evaluateAll((nodes) =>
+        nodes.map((node) => (node.textContent ?? "").trim()),
+      );
+      expect(labels).toHaveLength(190);
+      for (const label of labels) {
+        expect(label.length).toBeGreaterThanOrEqual(1);
+        expect(label.length).toBeLessThanOrEqual(3);
+      }
+
+      // Team detail surfaces: banner is a hatched panel, rosters are tiles.
+      await expect(page.locator("#team-details img")).toHaveCount(0);
+      await expect(page.locator("#team-details [data-team-banner]")).toHaveCount(1);
       await page.getByRole("tab", { name: "Core & Team" }).click();
-      await expect(page.locator("#team-details img")).toHaveCount(13); // banner + 12 identities
+      await expect(page.locator("#team-details [data-entity-tile]")).toHaveCount(12);
       await page.getByRole("tab", { name: "Key E.G.O" }).click();
-      await expect(page.locator("#team-details img")).toHaveCount(5); // banner + 4 ego
+      await expect(page.locator("#team-details [data-entity-tile]")).toHaveCount(4);
 
-      // Team Tier List 的 12 个 ICON placeholder 全部由 PR #98 的固定映射替换。
-      await expect(page.locator('[aria-label="Artwork asset required"]')).toHaveCount(0);
-      await expect(page.getByText("ART", { exact: true })).toHaveCount(0);
-      await expect(page.getByText("EGO", { exact: true })).toHaveCount(0);
-      await expect(page.getByText("ICON", { exact: true })).toHaveCount(0);
-
-      for (const [team, assetStem] of expectedTeamArtwork) {
-        const row = page.locator("#team-tier-list tbody tr").filter({ hasText: team });
-        await expect(row).toHaveCount(1);
-        const src = await row.locator("td:nth-child(3) img").getAttribute("src");
-        expect(decodeURIComponent(src ?? "")).toContain(assetStem);
-      }
-
-      // Identity / E.G.O / Team artwork 均为同源交付，无外链 hotlink。
-      const srcs = await page
-        .locator(
-          "#identity-tier-list tbody tr td:nth-child(3) img, #ego-tier-list tbody tr td:nth-child(3) img, #team-tier-list tbody tr td:nth-child(3) img",
-        )
-        .evaluateAll((images) =>
-          images.map((image) => (image as HTMLImageElement).getAttribute("src") ?? ""),
+      // Nothing on this page may pull an image from a third-party host. The only
+      // images left are the site's own brand mark, served from the same origin.
+      for (const url of remoteImages) {
+        expect(url, url).toMatch(
+          /^https?:\/\/(?:www\.)?(?:tierlistbase\.com|localhost|127\.0\.0\.1)/,
         );
-      expect(srcs).toHaveLength(318);
-      for (const src of srcs) {
-        expect(src.startsWith("/_next/image?url=")).toBe(true);
-        expect(src).not.toMatch(/^https?:\/\//);
       }
-
-      // 首行图片必须真正解码成功
-      await expect
-        .poll(() =>
-          page
-            .locator("#identity-tier-list tbody tr")
-            .first()
-            .locator("td")
-            .nth(2)
-            .locator("img")
-            .evaluate((image) => (image as HTMLImageElement).naturalWidth),
-        )
-        .toBeGreaterThan(0);
-
-      // 向下滚动触发懒加载后，不得存在 load 失败（complete 但 naturalWidth=0）的图片
-      for (let step = 0; step < 8; step += 1) {
-        await page.mouse.wheel(0, 1200);
-        await page.waitForTimeout(80);
-      }
-      await expect
-        .poll(() =>
-          page.locator("img").evaluateAll(
-            (images) =>
-              images.filter((image) => {
-                const element = image as HTMLImageElement;
-                return element.complete && element.naturalWidth === 0;
-              }).length,
-          ),
-        )
-        .toBe(0);
     });
   });
 }

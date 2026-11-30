@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState, type KeyboardEvent } from "react";
 
@@ -22,6 +21,8 @@ import {
   type SlayCard,
 } from "./data";
 import { formatSlayGameText } from "./game-text";
+import { entityInitials, entityMonogramStyle } from "@/platform/presentation/entity-monogram";
+
 import styles from "./slay-the-spire-2-tier-list.module.css";
 
 type RankingSection = "cards" | "relics" | "characters" | "potions";
@@ -119,15 +120,8 @@ function CardOption({
       aria-label={`${card.name}, ${card.tier} tier`}
       onClick={onSelect}
     >
-      <Image
-        src={card.image}
-        alt=""
-        width={250}
-        height={172}
-        sizes="(max-width: 620px) calc((100vw - 133px) / 2), 90px"
-        loading="lazy"
-      />
-      <span>{card.name}</span>
+      <EntityTile name={card.name} variant="card" />
+      <span data-card-name>{card.name}</span>
       <small data-card-tier={showTier ? card.tier : undefined}>
         {showTier ? `${card.tier} tier · ${card.type}` : card.type}
       </small>
@@ -135,17 +129,50 @@ function CardOption({
   );
 }
 
+/**
+ * Card / relic / potion / character tile.
+ *
+ * These entries used to render remote images from an extracted mirror of Slay
+ * the Spire 2 game art (see `assets/provenance.json` for the exact host). Mega
+ * Crit's Content Policy
+ * grants monetised *video* use and merchandise based on original art, but says
+ * nothing that covers re-hosting extracted game assets on a website — and it
+ * explicitly excludes "assets taken directly from our game or marketing
+ * materials" from the art permission it does give.
+ *
+ * So each entity renders its own initials instead. Colour comes from the name
+ * hash, which keeps a card recognisable between the grid, the filter list and the
+ * detail panel without shipping anyone else's artwork.
+ */
+function EntityTile({
+  name,
+  variant,
+}: {
+  name: string;
+  variant: "card" | "detail" | "icon" | "character";
+}) {
+  const tile = entityMonogramStyle(name);
+  return (
+    <span
+      aria-hidden="true"
+      className={[styles.artTile, styles[`artTile_${variant}`]].join(" ")}
+      data-entity-tile={variant}
+      style={{
+        backgroundColor: tile.background,
+        borderColor: tile.borderColor,
+        color: tile.color,
+      }}
+    >
+      {entityInitials(name, variant === "detail" ? 3 : 2)}
+    </span>
+  );
+}
+
 function CardDetail({ card }: { card: SlayCard }) {
   return (
     <aside className={styles.detail} aria-label="Card Detail" data-card-detail>
       <div className={styles.detailTop}>
-        <Image
-          src={card.image}
-          alt={`${card.name} card artwork`}
-          width={96}
-          height={130}
-          loading="lazy"
-        />
+        <EntityTile name={card.name} variant="detail" />
         <div>
           <p className={styles.eyebrow}>{card.poolName}</p>
           <h3>{card.name}</h3>
@@ -457,7 +484,7 @@ function RelicsPanel() {
               <div className={styles.secondaryGrid}>
                 {items.map((relic) => (
                   <article key={relic.id} className={styles.entityCard}>
-                    <Image src={relic.image} alt="" width={54} height={54} loading="lazy" />
+                    <EntityTile name={relic.name} variant="icon" />
                     <div>
                       <h4>{relic.name}</h4>
                       <p>{formatSlayGameText(relic.description)}</p>
@@ -506,7 +533,7 @@ function CharactersPanel() {
                     className={styles.characterCard}
                     data-character-id={character.id.toLocaleLowerCase("en-US")}
                   >
-                    <Image src={character.image} alt="" width={86} height={86} loading="lazy" />
+                    <EntityTile name={character.name} variant="character" />
                     <div>
                       <h4>{character.name}</h4>
                       <p>
@@ -556,7 +583,7 @@ function PotionsPanel() {
               <div className={styles.secondaryGrid}>
                 {items.map((potion) => (
                   <article key={potion.id} className={styles.entityCard}>
-                    <Image src={potion.image} alt="" width={54} height={54} loading="lazy" />
+                    <EntityTile name={potion.name} variant="icon" />
                     <div>
                       <h4>{potion.name}</h4>
                       <p>{formatSlayGameText(potion.description)}</p>
