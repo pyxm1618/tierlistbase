@@ -135,7 +135,7 @@ export const routeDefinitions = [
     class: "public_indexable",
     title: "ZZZ Tier List – Best Zenless Zone Zero Characters Ranked",
     description:
-      "Explore the Zenless Zone Zero Tier List with current character rankings, best characters and agents, team-building insights, and pull decisions.",
+      "Review the Zenless Zone Zero Tier List as a recorded Version 3.3 character ranking snapshot, with agent tiers, team-building insights, and pull-decision context.",
     searchIntent:
       "compare current ZZZ character tier rankings across game modes, teams, investment and pull decisions",
     primaryKeyword: "zzz tier list",
@@ -147,9 +147,9 @@ export const routeDefinitions = [
     h1: "ZZZ Tier List",
     pageType: "WebApplication",
     relatedRoutes: ["/", "/genshin-impact/tier-list"],
-    lastModified: "2026-11-07",
+    lastModified: "2026-11-30",
     reviewStatus: "reviewed",
-    reviewFingerprint: "02026681a52ba82d0b413d6831cfdf06f5d7142365f62e4cda7c2efbc3decb19",
+    reviewFingerprint: "1384a211d7ebb42dbb627f8eea65016e3d81e4deeee3e26cc3415194b7cf21c6",
   },
   {
     route: "/nikke/tier-list",
@@ -241,13 +241,13 @@ export const routeDefinitions = [
     secondaryKeywords: ["wild rift champion tier list"],
     title: "Wild Rift Tier List – Best Champions by Role for Ranked",
     description:
-      "Compare the current Wild Rift tier list across Baron, Jungle, Mid, Dragon and Support using ranked statistics, role-specific evidence, and reviewed meta context.",
+      "Compare the Wild Rift tier list for Patch 7.3e across Baron, Jungle, Mid, Dragon and Support using ranked statistics, role-specific evidence, and reviewed meta context.",
     h1: "Wild Rift Tier List",
     pageType: "WebApplication",
     relatedRoutes: ["/", "/privacy", "/terms"],
-    lastModified: "2026-11-09",
+    lastModified: "2026-11-30",
     reviewStatus: "reviewed",
-    reviewFingerprint: "065fcb364f9374a597f2e036f91b208debfd1f5d6d76abc1893e45954ee6578f",
+    reviewFingerprint: "27d7061ce3afb9dd130846ce56e8777a4e4c03901e0d1b1434dcd1dc8b3eaa86",
   },
   {
     route: "/slay-the-spire-2/tier-list",

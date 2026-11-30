@@ -2088,3 +2088,95 @@
     font-size: 21px;
   }
 }
+
+.provenance {
+  position: relative;
+  z-index: 1;
+  margin-top: 26px;
+  padding: 20px 22px;
+  border: 1px solid #5e5447;
+  background: rgba(5, 18, 26, 0.98);
+}
+
+.provenanceIntro h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #f4f8fa;
+}
+
+.provenanceIntro p {
+  margin: 0;
+  max-width: 92ch;
+  color: #b9c6cc;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.provenanceColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #2d4450;
+}
+
+.provenanceColumns h3 {
+  margin: 0 0 7px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f2b329;
+}
+
+.provenanceColumns ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.provenanceColumns li {
+  position: relative;
+  padding-left: 12px;
+  color: #cdd9de;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.provenanceColumns li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #62809a;
+}
+
+.provenanceColumns li a {
+  display: block;
+  color: #7fc4f0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.provenanceColumns li a:hover {
+  text-decoration: underline;
+}
+
+.provenanceColumns li span {
+  display: block;
+  margin-top: 2px;
+  color: #93a5ad;
+}
+
+@media (max-width: 900px) {
+  .provenanceColumns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

@@ -21,7 +21,7 @@ test("Wild Rift uses the shared marketing shell, correct SEO metadata, and All R
   await expect(page).toHaveTitle("Wild Rift Tier List – Best Champions by Role for Ranked");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Compare the current Wild Rift tier list across Baron, Jungle, Mid, Dragon and Support using ranked statistics, role-specific evidence, and reviewed meta context.",
+    "Compare the Wild Rift tier list for Patch 7.3e across Baron, Jungle, Mid, Dragon and Support using ranked statistics, role-specific evidence, and reviewed meta context.",
   );
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);

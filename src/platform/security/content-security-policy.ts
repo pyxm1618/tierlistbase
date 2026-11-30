@@ -4,6 +4,13 @@ export type ContentSecurityPolicyInput = Readonly<{
   production: boolean;
   analytics: Readonly<{ ga4: boolean; clarity: boolean }>;
   turnstile: boolean;
+  /**
+   * True when the page loads `adsbygoogle.js`, which is also what pulls in the
+   * Google FundingChoices consent message. That message renders inline in the
+   * publisher document (not in a frame), so its stylesheet and web fonts are
+   * governed by this policy.
+   */
+  cmp: boolean;
   vanguard?: { uploadOrigin?: string | undefined };
 }>;
 
@@ -49,6 +56,13 @@ export function buildContentSecurityPolicy(input: ContentSecurityPolicyInput): s
     "https://*.google.com",
     "https://googleads.g.doubleclick.net",
   ];
+  // Verified against the live consent message on 2026-11-30 with Google's
+  // documented `?fc=alwaysshow` trigger. The message pulls one stylesheet from
+  // fonts.googleapis.com and its woff2 files from fonts.gstatic.com; without
+  // these two origins the browser blocked 1 stylesheet and 24 font files.
+  // No other origin was blocked, so nothing else is admitted.
+  const cmpStyleOrigins = ["https://fonts.googleapis.com"];
+  const cmpFontOrigins = ["https://fonts.gstatic.com"];
 
   const scriptSources = [
     "'self'",
@@ -95,13 +109,15 @@ export function buildContentSecurityPolicy(input: ContentSecurityPolicyInput): s
     ...cmpFrameOrigins,
     ...(input.turnstile ? [turnstileOrigin] : []),
   ];
+  const styleSources = ["'self'", "'unsafe-inline'", ...(input.cmp ? cmpStyleOrigins : [])];
+  const fontSources = ["'self'", "data:", ...(input.cmp ? cmpFontOrigins : [])];
 
   return [
     "default-src 'self'",
     `script-src ${scriptSources.join(" ")}`,
-    "style-src 'self' 'unsafe-inline'",
+    `style-src ${styleSources.join(" ")}`,
     `img-src ${imageSources.join(" ")}`,
-    "font-src 'self' data:",
+    `font-src ${fontSources.join(" ")}`,
     `connect-src ${connectSources.join(" ")}`,
     `frame-src ${frameSources.join(" ")}`,
     "object-src 'none'",

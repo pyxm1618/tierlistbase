@@ -314,6 +314,54 @@ export function LimbusTierList() {
           </div>
         </section>
 
+        <section className={styles.provenance} aria-labelledby="limbus-provenance-title">
+          <div className={styles.provenanceIntro}>
+            <h2 id="limbus-provenance-title">Sources, method and limits</h2>
+            <p>
+              Every Identity and E.G.O fact on this page — rarity, sin affinities, damage types,
+              release context and current availability — is checked against the Wiki.gg master data
+              and Project Moon&apos;s official announcements for patch{" "}
+              {masterSourceMetadata.gameVersion}. Tier placements are TierListBase editorial
+              judgements built on those facts plus the reviewed competitive references below; they
+              are not publisher rankings.
+            </p>
+          </div>
+          <div className={styles.provenanceColumns}>
+            <div>
+              <h3>What this ranking does not cover</h3>
+              <ul>
+                <li>
+                  Availability is recorded as it stood on{" "}
+                  {formatSnapshotDate(masterSourceMetadata.reviewedAt)} under the Season 8 one-week
+                  dispenser rule. Later seasons change what can be extracted, sharded or is
+                  permanently unobtainable.
+                </li>
+                <li>
+                  A new Identity or E.G.O without mature competitive evidence is marked NEEDS_REVIEW
+                  instead of being given a tier, so a thin sample never becomes a confident rank.
+                </li>
+                <li>
+                  Placements describe general roster value. They do not model your existing Sinners,
+                  your current season pass, or one specific boss fight.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Sources</h3>
+              <ul className={styles.provenanceSources}>
+                {masterSourceMetadata.primarySources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url} rel="noopener noreferrer" target="_blank">
+                      {source.name}
+                    </a>
+                    <span>{source.role}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section className={styles.nextStep} aria-labelledby="next-step-title">
           <div className={styles.nextStepTitle}>
             <span aria-hidden="true">↯</span>

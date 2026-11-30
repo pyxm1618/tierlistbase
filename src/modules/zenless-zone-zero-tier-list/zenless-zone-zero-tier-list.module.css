@@ -487,15 +487,6 @@
   transform: rotate(-8deg);
 }
 
-.smallAction {
-  flex: 0 0 auto;
-  border: 1px solid #47586a;
-  border-radius: 4px;
-  padding: 6px 9px;
-  color: #eef2f7 !important;
-  font-weight: 700;
-}
-
 .pullSummaryGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

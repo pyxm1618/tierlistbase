@@ -80,15 +80,15 @@ test("ZZZ renders all released portraits/build items and every team without P0 f
     }
   }
   await primary.getByRole("tab", { name: /^Pull Advice/ }).click();
-  const summary = page.getByRole("region", { name: "Current Pull Advice", exact: true });
+  const summary = page.getByRole("region", { name: "Version 3.3 Banner Snapshot", exact: true });
   await expect(summary.locator(pending("portrait"))).toHaveCount(1);
   const pullDetail = page.getByRole("region", { name: "Pull Advice Detail", exact: true });
   await expect(pullDetail.locator(pending("portrait"))).toHaveCount(0);
   await pullDetail.getByRole("button", { name: "Close Pull Advice Detail" }).click();
-  const upcoming = summary.getByRole("button", { name: /^Upcoming/ });
-  await expect(upcoming).toHaveCount(1);
-  await upcoming.click();
-  // Only the explicitly unapproved Upcoming Agent retains a portrait fallback.
+  const announced = summary.getByRole("button", { name: /^Announced/ });
+  await expect(announced).toHaveCount(1);
+  await announced.click();
+  // Only the Agent with no approved live portrait retains a portrait fallback.
   await expect(pullDetail.locator(pending("portrait"))).toHaveCount(1);
 });
 
