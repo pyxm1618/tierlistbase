@@ -8,7 +8,7 @@ export const legalConfig = {
     supportEmail: "support@tierlistbase.com",
   },
   dataCategories: [
-    "Google account identity and session data; Vanguard public text, optional image, inscription and report records",
+    "Google account identity and session data; historical Vanguard public text, optional image, inscription and report records retained from the Vanguard event that closed on 4 November 2026",
     "request, network, and security metadata processed by hosting/security infrastructure",
     "support correspondence only when a visitor chooses to email the published support address",
     "optional analytics event and session-interaction data only when a visitor explicitly consents",
@@ -21,9 +21,9 @@ export const legalConfig = {
       privacyUrl: "https://policies.google.com/privacy",
     },
     {
-      name: "Google Privacy & Messaging",
+      name: "Google Advertising & Privacy Messaging",
       purpose:
-        "Google publisher and privacy-consent infrastructure used to present and manage visitor privacy choices. This infrastructure may receive technical request, browser, device, and network information needed to load and operate those controls. TierListBase does not currently render commercial advertising units.",
+        "Google advertising and privacy-consent infrastructure. TierListBase loads Google publisher code on its public pages so that Google can serve advertising there, and loads Google privacy messaging so visitors can accept or refuse advertising and analytics choices. Google may receive technical request, browser, device, network and cookie information needed to serve and measure advertising, present and record consent, and prevent fraud or abuse.",
       privacyUrl: "https://policies.google.com/privacy",
     },
     {
@@ -80,9 +80,9 @@ export const legalConfig = {
     {
       category: "Completed Vanguard inscriptions",
       period:
-        "retained for the permanent Monument archive, subject to privacy, legal and moderation removal",
+        "retained as the record of a closed event, subject to privacy, legal and moderation removal",
       basis:
-        "requested public inscription and community tribute; neutral Seat identity is retained after removal",
+        "the inscription was requested by its author for the Vanguard tribute; neutral Seat identity is retained after removal",
     },
     {
       category: "infrastructure request and security metadata",
@@ -94,13 +94,13 @@ export const legalConfig = {
   accountDeletion: {
     enabled: true,
     summary:
-      "Use the existing Account security and account deletion flow, or contact support for privacy or legal removal. Your public Vanguard text and images are removed or hidden; the account binding is detached. The Seat and Seat ID remain occupied as an Unavailable Plate and are never reassigned.",
+      "Use the existing Account security and account deletion flow, or contact support for privacy or legal removal. Any Vanguard text and images you submitted are removed or hidden; the account binding is detached. The Seat and Seat ID remain recorded as an Unavailable Plate and are never reassigned.",
   },
   internationalTransfers:
     "TierListBase uses infrastructure providers that operate internationally. This notice does not claim that request or security metadata remains in a single country or region.",
   documents: {
-    privacy: { version: "1.3", effectiveDate: "2026-10-27", reviewStatus: "reviewed" },
-    terms: { version: "1.3", effectiveDate: "2026-10-27", reviewStatus: "reviewed" },
+    privacy: { version: "1.4", effectiveDate: "2026-11-30", reviewStatus: "reviewed" },
+    terms: { version: "1.4", effectiveDate: "2026-11-30", reviewStatus: "reviewed" },
     acceptable_use: { version: "1.2", effectiveDate: "2026-10-19", reviewStatus: "reviewed" },
     refund_policy: { version: "1.0", effectiveDate: "2026-10-09", reviewStatus: "reviewed" },
     account_deletion: { version: "1.2", effectiveDate: "2026-10-19", reviewStatus: "reviewed" },
@@ -110,14 +110,14 @@ export const legalConfig = {
       {
         heading: "Vanguard images and reports",
         paragraphs: [
-          "Selected images are cropped and normalized, screened automatically by Cloudflare Workers AI, and published only after approval. Metadata such as EXIF and GPS is removed. Private pending R2 objects have a 24-hour deletion lifecycle; completed inscriptions use separate permanent storage. Public inscriptions remain browsable after the event closes, subject to privacy, legal and moderation removal.",
+          "Selected images are cropped and normalized, screened automatically by Cloudflare Workers AI, and published only after approval. Metadata such as EXIF and GPS is removed. Private pending R2 objects have a 24-hour deletion lifecycle; completed inscriptions used separate storage. The public Monument page was retired on 5 November 2026 and now returns a 410 Gone response, so stored inscriptions are no longer published through it; the underlying records are retained and remain subject to privacy, legal and moderation removal.",
           "Reports contain a fixed reason, Seat ID, timestamp and public Seat link and notify support through Resend. A single report does not automatically hide content. Approved images and public text may be hidden or deleted for policy, privacy or legal reasons.",
         ],
       },
       {
         heading: "Scope and service status",
         paragraphs: [
-          "TierListBase provides public game rankings and the Vanguard community Monument. Browsing is public. Vanguard participation uses Google sign-in through the existing TierListBase account system. Vanguard seats are free; no payments, subscriptions or credits are required. In production, TierListBase loads Google publisher and privacy-consent infrastructure on public marketing and legal pages so visitors can manage privacy choices; commercial advertising units are not currently rendered. Optional Google Analytics (GA4) and Microsoft Clarity analytics are available only if a visitor grants explicit consent.",
+          "TierListBase provides public game rankings and tier-list analysis. Browsing every ranking page is public and requires no account. The Vanguard tribute ran as a time-limited community event: it closed on 4 November 2026, new Seat claims are no longer accepted, and the public Monument page has been retired. Records created during the event are retained as described below, and the account deletion flow continues to apply to them. Sign-in remains available for account management only. Vanguard seats were free; no payments, subscriptions or credits are required for anything on this site. In production, TierListBase loads Google advertising and privacy-consent infrastructure on public marketing and content pages so that Google can serve advertising and so visitors can manage their privacy choices. Optional Google Analytics (GA4) and Microsoft Clarity analytics are available only if a visitor grants explicit consent.",
         ],
       },
       {
@@ -155,8 +155,8 @@ export const legalConfig = {
         heading: "Analytics and advertising",
         paragraphs: [
           "Optional Google Analytics (GA4) and Microsoft Clarity are available on TierListBase public pages only after explicit visitor consent. If consent is not granted, or if it is withdrawn, these analytics providers are not loaded. Clarity is used for session and interaction analytics, while GA4 is used for aggregate website measurement.",
-          "TierListBase currently publishes Google publisher verification or authorization metadata, including ads.txt, and loads Google publisher and Privacy & Messaging infrastructure on public marketing and legal pages in production. That infrastructure may receive technical information needed to load and operate, including IP address, browser or device identifiers, user-agent or device information, and network or request metadata. Google may use this information for publisher functionality, privacy and consent management, fraud or abuse prevention, and related reporting or measurement. TierListBase does not currently render commercial advertising units or serve display ads.",
-          "If commercial advertising is enabled later, Google or other third-party advertising technology providers involved in serving ads may place or read cookies in a visitor's browser, or use web beacons, IP addresses, browser or device identifiers, and similar technologies to deliver and measure advertising, prevent fraud or abuse, manage consent, provide publisher functionality, and produce reporting or measurement. This describes processing that may occur only after commercial advertising is enabled; it does not state that ad serving or advertising cookies are active today.",
+          "TierListBase is supported by advertising. It publishes Google publisher verification and authorization metadata, including ads.txt, embeds the Google AdSense tag on public pages, and serves advertising supplied by Google and its advertising partners on those pages. Google, as a third-party vendor, uses cookies to serve ads on this site. Google's use of advertising cookies enables it and its partners to serve ads to visitors based on their visit to this and other sites. Visitors can opt out of personalized advertising through Google Ads Settings, and can review or change their consent choice at any time with the Privacy & cookie settings control.",
+          "Third-party advertising technology providers involved in serving ads may place or read cookies in a visitor's browser, or use web beacons, IP addresses, browser or device identifiers, and similar technologies to deliver and measure advertising, limit how often an ad is shown, prevent fraud or abuse, manage consent, provide publisher functionality, and produce reporting or measurement. Advertising cookies are only set where the applicable consent choice allows them, and visitors in regions covered by the Google EU user consent policy are asked before advertising or analytics storage is used.",
           "Where consent is applicable, visitors can manage their choices through the existing Privacy & cookie settings control. Any future activation of commercial advertising requires review of the then-current provider configuration, disclosures, and consent controls before activation.",
         ],
       },
@@ -214,9 +214,9 @@ export const legalConfig = {
         ],
       },
       {
-        heading: "Accounts and Vanguard participation",
+        heading: "Accounts and closed Vanguard event",
         paragraphs: [
-          "Browsing is public. Claiming a Vanguard Seat requires Google sign-in. One account may hold only one completed Seat across both stages. A completed inscription is locked and cannot be edited by the participant.",
+          "Browsing is public and needs no account. Google sign-in remains available for account management. The Vanguard tribute closed on 4 November 2026: new Seat claims are not accepted, a completed inscription could not be edited by its participant, and each account could hold only one completed Seat. Records from the event are retained and remain covered by the account deletion flow.",
         ],
       },
       {

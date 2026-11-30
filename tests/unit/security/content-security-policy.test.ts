@@ -13,6 +13,7 @@ describe("buildContentSecurityPolicy", () => {
       production: true,
       analytics: { ga4: false, clarity: false },
       turnstile: false,
+      cmp: false,
     });
 
     const scriptDirective = csp.match(/(?:^|; )script-src ([^;]+)/)?.[1] ?? "";
@@ -32,6 +33,7 @@ describe("buildContentSecurityPolicy", () => {
       production: false,
       analytics: { ga4: true, clarity: true },
       turnstile: true,
+      cmp: false,
     });
 
     expect(csp).toContain("https://www.googletagmanager.com");
@@ -52,6 +54,7 @@ describe("buildContentSecurityPolicy", () => {
       production: true,
       analytics: { ga4: true, clarity: true },
       turnstile: false,
+      cmp: false,
     });
 
     const imageDirective = csp.match(/(?:^|; )img-src ([^;]+)/)?.[1] ?? "";
@@ -89,6 +92,7 @@ describe("Vanguard R2 upload CSP", () => {
       production: true,
       analytics: { ga4: false, clarity: false },
       turnstile: false,
+      cmp: false,
       vanguard: { uploadOrigin },
     });
     const connectDirective = csp.match(/(?:^|; )connect-src ([^;]+)/)?.[1] ?? "";
@@ -102,5 +106,33 @@ describe("Vanguard R2 upload CSP", () => {
     expect(
       vanguardR2UploadOrigin("not-an-account", "tierlistbase-vanguard-private"),
     ).toBeUndefined();
+  });
+});
+
+describe("Google consent message origins", () => {
+  const base = {
+    nonce: "nimble-nonce",
+    development: false,
+    production: true,
+    analytics: { ga4: false, clarity: false },
+    turnstile: false,
+  } as const;
+
+  it("admits the verified Google Fonts style and font origins when the CMP loads", () => {
+    const csp = buildContentSecurityPolicy({ ...base, cmp: true });
+    const styleDirective = csp.match(/(?:^|; )style-src ([^;]+)/)?.[1] ?? "";
+    const fontDirective = csp.match(/(?:^|; )font-src ([^;]+)/)?.[1] ?? "";
+
+    expect(styleDirective.split(/\s+/)).toContain("https://fonts.googleapis.com");
+    expect(fontDirective.split(/\s+/)).toContain("https://fonts.gstatic.com");
+    // The allowance stays a single explicit origin, never a Google wildcard.
+    expect(styleDirective).not.toContain("*.googleapis.com");
+    expect(fontDirective).not.toContain("*.gstatic.com");
+  });
+
+  it("keeps the fonts origins out when the CMP is not loaded", () => {
+    const csp = buildContentSecurityPolicy({ ...base, cmp: false });
+    expect(csp).not.toContain("fonts.googleapis.com");
+    expect(csp).not.toContain("fonts.gstatic.com");
   });
 });

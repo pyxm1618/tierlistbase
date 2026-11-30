@@ -12,7 +12,7 @@ const canonical = `https://www.tierlistbase.com${route}`;
 const PRIMARY = "wild rift tier list";
 const FROZEN_SECONDARY = ["wild rift champion tier list"] as const;
 const REJECTED_SECONDARY = "wild rift champions tier list";
-const PAGE_LAST_MODIFIED = "2026-11-09";
+const PAGE_LAST_MODIFIED = "2026-11-30";
 const EVIDENCE_SNAPSHOT_DATE = "2026-11-07";
 const SOURCE_REVIEW_DATE = "2026-11-09";
 
@@ -69,7 +69,7 @@ describe("Wild Rift production SEO release", () => {
     expect(definition.title).toBe("Wild Rift Tier List – Best Champions by Role for Ranked");
     expect(definition.h1).toBe("Wild Rift Tier List");
     expect(definition.description).toBe(
-      "Compare the current Wild Rift tier list across Baron, Jungle, Mid, Dragon and Support using ranked statistics, role-specific evidence, and reviewed meta context.",
+      "Compare the Wild Rift tier list for Patch 7.3e across Baron, Jungle, Mid, Dragon and Support using ranked statistics, role-specific evidence, and reviewed meta context.",
     );
   });
 

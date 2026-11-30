@@ -4,6 +4,7 @@ import { Suspense, type ReactNode } from "react";
 import { getHomepageGamePresentation, type HomepageTierListCard } from "@/config/home-games.config";
 import type { RecentRatingChangeItem } from "@/modules/meta-board";
 
+import { HomeDecisions } from "./home-decisions";
 import { HomeHeroImage } from "./home-hero-image";
 import "./game-home.css";
 
@@ -432,6 +433,8 @@ export function GameHome({
       </section>
 
       <div className="tlb-shell tlb-main-content">
+        <HomeDecisions />
+
         <section className="tlb-section" id="explore" aria-labelledby="explore-title">
           <SectionTitle
             id="explore-title"

@@ -31,6 +31,7 @@ const csp = buildContentSecurityPolicy({
     clarity: featuresConfig.analytics.enabled && featuresConfig.analytics.clarity,
   },
   turnstile: featuresConfig.auth.enabled && featuresConfig.auth.magicLink,
+  cmp: process.env.APP_ENV === "production",
 });
 for (const directive of [
   "default-src 'self'",

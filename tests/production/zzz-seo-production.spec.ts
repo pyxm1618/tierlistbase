@@ -4,7 +4,7 @@ const route = "/zenless-zone-zero/tier-list";
 const canonical = `https://www.tierlistbase.com${route}`;
 const title = "ZZZ Tier List – Best Zenless Zone Zero Characters Ranked";
 const description =
-  "Explore the Zenless Zone Zero Tier List with current character rankings, best characters and agents, team-building insights, and pull decisions.";
+  "Review the Zenless Zone Zero Tier List as a recorded Version 3.3 character ranking snapshot, with agent tiers, team-building insights, and pull-decision context.";
 
 test("ZZZ production HTML, headers, sitemap and robots release the canonical URL", async ({
   request,

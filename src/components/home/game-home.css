@@ -95,6 +95,122 @@
   line-height: 1.5;
   color: #cfdaee;
 }
+.tlb-decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tlb-decision {
+  border: 1px solid #194767;
+  background: linear-gradient(145deg, #051728, #071e31);
+  border-radius: 6px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.tlb-decision-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tlb-decision-game {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #37aefc;
+}
+.tlb-decision-version {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #cbe3ff;
+  border: 1px solid #24557a;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.tlb-decision h3 {
+  font-size: clamp(1.02rem, 1.4vw, 1.32rem);
+  font-weight: 800;
+  line-height: 1.28;
+  color: #fff;
+  letter-spacing: -0.012em;
+}
+.tlb-decision-applies {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #b9cde6;
+}
+.tlb-decision-applies span {
+  font-weight: 800;
+  color: #8fb4d8;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  margin-right: 4px;
+}
+.tlb-decision-recommendation {
+  font-size: clamp(0.83rem, 1.05vw, 0.97rem);
+  line-height: 1.62;
+  color: #e4eefc;
+}
+.tlb-decision-detail {
+  border-top: 1px solid #143f5d;
+  padding-top: 9px;
+  margin-top: 2px;
+}
+.tlb-decision-detail h4 {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #ffc85a;
+  margin-bottom: 4px;
+}
+.tlb-decision-detail ul {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tlb-decision-detail li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 0.81rem;
+  line-height: 1.52;
+  color: #cfdaee;
+}
+.tlb-decision-detail li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  height: 4px;
+  width: 4px;
+  border-radius: 50%;
+  background: #37aefc;
+}
+.tlb-decision-source {
+  font-size: 0.71rem;
+  line-height: 1.5;
+  color: #8aa4c2;
+}
+.tlb-decision-link {
+  margin-top: auto;
+  padding-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #33c3ff;
+}
+.tlb-decision-link:hover {
+  color: #7fd8ff;
+}
 .tlb-game-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -458,6 +574,9 @@
   }
   .tlb-benefit-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tlb-decision-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .tlb-hero h1 {
     font-size: clamp(3.1rem, 7vw, 5.4rem);

@@ -112,7 +112,14 @@ const BADGES = [
  * Rendered by the marketing layout after <SiteFooter /> so it remains the last
  * visible block on the homepage. The rail is permanently single-row; overflow
  * is presented as a continuous horizontal marquee instead of wrapping.
+ *
+ * Every entry is a launch-directory listing that was granted in exchange for a
+ * badge pointing back at TierListBase, so each outbound link is a reciprocal
+ * link and carries `rel="nofollow"`. None of the nine is a confirmed paid or
+ * sponsored placement, so none is marked `sponsored`.
  */
+const RECIPROCAL_LINK_REL = "nofollow";
+
 export function StartupFameBadge() {
   const pathname = usePathname();
 
@@ -135,7 +142,7 @@ export function StartupFameBadge() {
                 });
               }
         }
-        rel={badge.rel}
+        rel={`${badge.rel} ${RECIPROCAL_LINK_REL}`}
         tabIndex={clone ? -1 : undefined}
         target="_blank"
       >

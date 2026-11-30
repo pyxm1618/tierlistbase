@@ -163,12 +163,12 @@ describe("ZZZ production data", () => {
     }
   });
 
-  it("uses only current or officially allowed upcoming pull advice", () => {
+  it("labels every banner item as a closed or announced snapshot entry", () => {
     expect(pullAdvices).toHaveLength(3);
     const liveNames = new Set(agents.map((agent) => agent.name));
     const upcoming = new Set<string>(upcomingAgentNames);
     for (const advice of pullAdvices) {
-      if (advice.bannerStatus === "Current Banner") expect(liveNames.has(advice.name)).toBe(true);
+      if (advice.bannerStatus === "Closed") expect(liveNames.has(advice.name)).toBe(true);
       else expect(upcoming.has(advice.name)).toBe(true);
       expect(advice.dateLabel).not.toMatch(/2025/);
     }

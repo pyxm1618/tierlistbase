@@ -24,6 +24,9 @@ export function proxy(request: NextRequest) {
       clarity: featuresConfig.analytics.enabled && featuresConfig.analytics.clarity,
     },
     turnstile: featuresConfig.auth.enabled && featuresConfig.auth.magicLink,
+    // Mirrors the marketing layout: adsbygoogle.js (and with it the Google
+    // consent message) is only attached outside local development.
+    cmp: isProduction || process.env.CREAT_WEB_E2E_ENABLED_FEATURES === "1",
     ...(request.nextUrl.pathname === "/wow-forever/vanguard"
       ? {
           vanguard: {

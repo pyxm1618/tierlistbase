@@ -91,9 +91,9 @@ describe("ZZZ audited production asset mappings", () => {
     }
   });
 
-  it("keeps the unapproved upcoming Severian portrait unmapped", () => {
+  it("keeps the unannounced-roster Severian portrait unmapped", () => {
     expect(pullAdvices.find((advice) => advice.name === "Severian Lowell")?.bannerStatus).toBe(
-      "Upcoming",
+      "Announced",
     );
     expect(agents.some((agent) => agent.officialName === "Severian Lowell")).toBe(false);
     expect(assets.agentIcons["severian-lowell"]).toBeUndefined();

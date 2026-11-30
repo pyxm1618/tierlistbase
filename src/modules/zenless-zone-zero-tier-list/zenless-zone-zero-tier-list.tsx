@@ -878,9 +878,10 @@ export function ZenlessZoneZeroTierList() {
               </h1>
               <strong>Build better teams. Make smarter pulls.</strong>
               <span>
-                Use this ZZZ Tier List to compare current character rankings, identify the best
-                agents for your roster, and make clearer team-building and pull decisions before
-                investing resources.
+                Use this ZZZ Tier List to compare the recorded Version {gameVersion} character
+                rankings, see which agents the snapshot places highest for your roster, and make
+                clearer team-building and investment decisions. Rankings rest on the{" "}
+                {formatSnapshotDate(snapshotDate)} evidence capture.
               </span>
             </div>
             <div className={styles.heroArt}>
@@ -888,16 +889,16 @@ export function ZenlessZoneZeroTierList() {
             </div>
           </section>
 
-          <section className={styles.pullSummary} aria-label="Current Pull Advice">
+          <section className={styles.pullSummary} aria-label="Version 3.3 Banner Snapshot">
             <div className={styles.pullSummaryHeader}>
               <div className={styles.pullSummaryTitle}>
                 <span aria-hidden="true">✦</span>
-                <strong>Current Pull Advice</strong>
+                <strong>Banner Snapshot · Version {gameVersion}</strong>
               </div>
               <span className={styles.pullSummaryDescription}>
-                Based on current and upcoming banners. Get personalized pull recommendations.
+                {formatSnapshotDate(snapshotDate)} capture. Banner windows below are recorded as
+                they stood at that date, not as a live schedule.
               </span>
-              <span className={styles.smallAction}>View All Patches →</span>
             </div>
             <div className={styles.pullSummaryGrid}>
               {pullAdvices.map((advice) => (
@@ -914,7 +915,7 @@ export function ZenlessZoneZeroTierList() {
                 >
                   <span
                     className={styles.bannerBadge}
-                    data-upcoming={advice.bannerStatus === "Upcoming"}
+                    data-upcoming={advice.bannerStatus === "Announced"}
                   >
                     {advice.bannerStatus}
                   </span>
@@ -934,9 +935,9 @@ export function ZenlessZoneZeroTierList() {
                   </span>
                   <span
                     className={styles.pullCardAction}
-                    data-upcoming={advice.bannerStatus === "Upcoming"}
+                    data-upcoming={advice.bannerStatus === "Announced"}
                   >
-                    {advice.bannerStatus === "Upcoming" ? "View Details →" : "View Pull Advice →"}
+                    {advice.bannerStatus === "Announced" ? "View Details →" : "View Pull Advice →"}
                   </span>
                 </button>
               ))}
@@ -1158,9 +1159,9 @@ export function ZenlessZoneZeroTierList() {
             <section className={styles.rankingSection} aria-label="Pull Advice">
               <SectionHeading
                 eyebrow=""
-                title="Current Pull Advice"
+                title="Pull Advice Snapshot"
                 description={
-                  "Read pull advice together with the Zenless Zone Zero Character Tier List to judge roster fit, team-building value, resource cost, and whether a featured agent is worth pulling."
+                  "Read the recorded pull advice together with the Zenless Zone Zero Character Tier List to judge roster fit, team-building value and resource cost. Each entry reflects the Version 3.3 evidence capture, not a live banner schedule."
                 }
               />
             </section>

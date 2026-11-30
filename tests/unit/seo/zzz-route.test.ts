@@ -25,11 +25,11 @@ describe("ZZZ production SEO release", () => {
     expect(definition.title).toBe("ZZZ Tier List – Best Zenless Zone Zero Characters Ranked");
     expect(definition.h1).toBe("ZZZ Tier List");
     expect(definition.description).toBe(
-      "Explore the Zenless Zone Zero Tier List with current character rankings, best characters and agents, team-building insights, and pull decisions.",
+      "Review the Zenless Zone Zero Tier List as a recorded Version 3.3 character ranking snapshot, with agent tiers, team-building insights, and pull-decision context.",
     );
     expect(definition.reviewStatus).toBe("reviewed");
     expect(definition.reviewFingerprint).toBe(seoReviewFingerprint(definition));
-    expect(definition.lastModified).toBe("2026-11-07");
+    expect(definition.lastModified).toBe("2026-11-30");
     expect(routeRegistry.sitemapEntries().filter((entry) => entry.route === route)).toHaveLength(1);
   });
 

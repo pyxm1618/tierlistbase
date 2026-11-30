@@ -142,11 +142,12 @@ export function WildRiftTierList() {
 
       <div className={styles.shell}>
         <p className={styles.disclosure} data-ia-section="source-freshness" role="status">
-          Current game version: {snapshot.gameVersion}. Latest standard Ranked balance:{" "}
+          Game version at capture: {snapshot.gameVersion}. Ranked balance patch at capture:{" "}
           {snapshot.latestRankedBalance}. Verified statistics snapshot: {snapshot.snapshotDate} (
-          {snapshot.statisticsPatch}) · CN Server · Master+ · Ranked. Raw WR / PR / BR come only
-          from exact Champion × Role rows. Tiers and decision signals remain editorial assessments,
-          not Riot or Tencent official rankings.
+          {snapshot.statisticsPatch}) · CN Server · Master+ · Ranked. Every figure below describes
+          that capture; later patches are outside it. Raw WR / PR / BR come only from exact Champion
+          × Role rows. Tiers and decision signals remain editorial assessments, not Riot or Tencent
+          official rankings.
         </p>
         <WildRiftWorkspace />
 
