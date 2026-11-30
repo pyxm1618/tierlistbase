@@ -268,10 +268,25 @@ for (const width of [390, 1440]) {
     test("renders local Identity, E.G.O and Team tiles with no publisher artwork", async ({
       page,
     }) => {
+      // Art only: the ad/consent stack fires 1x1 telemetry pixels as image
+      // requests and those are not page artwork.
+      const NON_ART_HOSTS =
+        /(^|\.)(googlesyndication\.com|adtrafficquality\.google|doubleclick\.net|google\.com|google-analytics\.com|clarity\.ms)$/;
       const remoteImages: string[] = [];
       page.on("request", (request) => {
+        if (request.resourceType() !== "image") return;
         const url = request.url();
-        if (/^https?:\/\//.test(url) && request.resourceType() === "image") remoteImages.push(url);
+        if (!/^https?:\/\//.test(url)) return;
+        let hostname: string;
+        try {
+          hostname = new URL(url).hostname;
+        } catch {
+          return;
+        }
+        if (hostname === "127.0.0.1" || hostname === "localhost") return;
+        if (/(^|\.)tierlistbase\.com$/.test(hostname)) return;
+        if (NON_ART_HOSTS.test(hostname)) return;
+        remoteImages.push(url);
       });
 
       await page.goto(route);
@@ -304,13 +319,8 @@ for (const width of [390, 1440]) {
       await page.getByRole("tab", { name: "Key E.G.O" }).click();
       await expect(page.locator("#team-details [data-entity-tile]")).toHaveCount(4);
 
-      // Nothing on this page may pull an image from a third-party host. The only
-      // images left are the site's own brand mark, served from the same origin.
-      for (const url of remoteImages) {
-        expect(url, url).toMatch(
-          /^https?:\/\/(?:www\.)?(?:tierlistbase\.com|localhost|127\.0\.0\.1)/,
-        );
-      }
+      // No publisher, wiki or mirror image may load on this page.
+      expect(remoteImages).toEqual([]);
     });
   });
 }
