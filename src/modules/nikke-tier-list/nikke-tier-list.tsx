@@ -105,7 +105,7 @@ function CharacterAvatar({
     const tile = entityMonogramStyle(name);
     return (
       <div
-        aria-label={`${name} tile`}
+        aria-hidden="true"
         data-entity-tile="character"
         className={[containerClass, styles.avatarMonogram, styles[`avatarMonogram_${variant}`]]
           .filter(Boolean)

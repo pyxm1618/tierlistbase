@@ -23,10 +23,12 @@ describe("Phantom Blade Zero module integration", () => {
   it("opens the P0 release gate after all required local assets are verified", () => {
     expect(phantomBladeZeroSnapshot.mainWeapons).toHaveLength(21);
     expect(phantomBladeZeroSnapshot.phantomEdges).toHaveLength(14);
+    // The 35 pbz.gg entity icons were removed on 2026-11-30, so the gate now
+    // covers the single owner-supplied hero asset.
     expect(getPhantomBladeZeroReleaseReadiness()).toMatchObject({
       ready: true,
-      required: 36,
-      verified: 36,
+      required: 1,
+      verified: 1,
       missing: [],
     });
   });

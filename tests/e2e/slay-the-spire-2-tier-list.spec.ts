@@ -133,12 +133,24 @@ test("card pool tabs, search, filters, sort and selection stay synchronized", as
 });
 
 test("renders local entity tiles and no remote game art", async ({ page }) => {
+  // Only artwork counts here. The ad/consent stack fires 1x1 telemetry pixels as
+  // image requests, which are not page art.
+  const NON_ART_HOSTS =
+    /(^|\.)(googlesyndication\.com|adtrafficquality\.google|doubleclick\.net|google\.com|google-analytics\.com|clarity\.ms)$/;
   const remoteImages: string[] = [];
   page.on("request", (request) => {
     if (request.resourceType() !== "image") return;
     const url = request.url();
     if (!/^https?:\/\//.test(url)) return;
-    if (url.startsWith("http://127.0.0.1") || url.includes("tierlistbase.com")) return;
+    let hostname: string;
+    try {
+      hostname = new URL(url).hostname;
+    } catch {
+      return;
+    }
+    if (hostname === "127.0.0.1" || hostname === "localhost") return;
+    if (/(^|\.)tierlistbase\.com$/.test(hostname)) return;
+    if (NON_ART_HOSTS.test(hostname)) return;
     remoteImages.push(url);
   });
 

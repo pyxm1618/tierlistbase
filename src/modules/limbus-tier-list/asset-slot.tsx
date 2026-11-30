@@ -55,7 +55,7 @@ export function AssetSlot({ src, alt = "", label, compact = false, wide = false 
     const source = label ?? alt ?? "ART";
     return (
       <span
-        aria-label={alt || source}
+        aria-hidden="true"
         className={`${className} ${styles.assetMonogram}`}
         data-entity-tile="identity"
         style={monogramStyle(source)}

@@ -397,9 +397,12 @@ for (const width of [390, 768, 1440]) {
     await page.waitForTimeout(100);
 
     const metrics = await page.evaluate(() => {
+      // The hero is preloaded, so its resource entry is registered with
+      // initiatorType "link" rather than "img"; count both, otherwise the one
+      // remaining P0 asset looks like a missing request.
       const imageResources = (
         performance.getEntriesByType("resource") as PerformanceResourceTiming[]
-      ).filter((resource) => resource.initiatorType === "img");
+      ).filter((resource) => resource.initiatorType === "img" || resource.initiatorType === "link");
       const p0Images = imageResources.filter((resource) =>
         decodeURIComponent(resource.name).includes("/images/phantom-blade-zero/"),
       );

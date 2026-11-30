@@ -34,7 +34,7 @@ export function SinnerPortrait({
 }) {
   return (
     <span
-      aria-label={`${sinner} Sinner tile`}
+      aria-hidden="true"
       data-entity-tile="sinner"
       className={[
         styles.assetSlot,
