@@ -30,15 +30,21 @@ export default async function LegalLayout({ children }: Readonly<{ children: Rea
         </div>
         {/*
           The legal shell used to inline `adsbygoogle.js` as an eager <head>
-          script. That both competed with first paint and let Auto Ads place
-          units on pages with no publisher content. The shared bootstrap keeps
-          the Google consent message available, defers the third-party script,
-          and queues the page-level Auto Ads opt-out for every route in this
-          group, since none of them is on the ad allowlist.
+          script, which competed with first paint on pages that carry no ad
+          inventory. The shared deferred bootstrap keeps the Google consent
+          message available without putting a 295 KiB third-party script on the
+          critical path.
 
           Analytics stays off these pages on purpose: `<AnalyticsBoundary />` is
           deliberately not mounted here, so legal pages never load GA4 or
           Clarity even when consent was granted elsewhere.
+
+          Auto Ads on non-content URLs is NOT handled here. A production probe on
+          2026-11-30 showed Google still injects its ad container on /privacy and
+          /terms, and the documented `enable_page_level_ads: false` page-level
+          flag did not remove it (it added an empty container instead), so that
+          change was not shipped. Suppression belongs in the AdSense URL
+          exclusions for this site.
         */}
         {shouldLoadCmp ? <AdSenseBootstrap /> : null}
       </body>
