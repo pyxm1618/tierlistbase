@@ -1635,3 +1635,39 @@
     align-items: start;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Entity tiles.
+   Replaces the 35 pbz.gg-sourced entity images. Sizes are set inline from the
+   variant so the ranking row, quick picks and detail header keep their boxes.
+   --------------------------------------------------------------------------- */
+
+.entityTile {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid #3a4c56;
+  border-radius: 4px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 7px,
+    rgba(255, 255, 255, 0.05) 7px 8px
+  );
+}
+
+.entityTile_row {
+  font-size: 15px;
+}
+
+.entityTile_quick {
+  font-size: 17px;
+}
+
+.entityTile_detail {
+  font-size: 26px;
+}

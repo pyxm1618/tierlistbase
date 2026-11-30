@@ -1359,3 +1359,79 @@
     gap: 4px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Licensed-artwork replacements.
+   The page no longer ships Shift Up character art: the hero, the three mode
+   cards and every character portrait render generated panels or letter tiles.
+   --------------------------------------------------------------------------- */
+
+.heroArt {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 76% 28%, rgba(72, 178, 255, 0.3), transparent 36%),
+    radial-gradient(circle at 22% 84%, rgba(190, 66, 220, 0.22), transparent 44%),
+    repeating-linear-gradient(122deg, transparent 0 26px, rgba(72, 178, 255, 0.09) 26px 27px),
+    linear-gradient(100deg, #050c14 0 44%, #0b1d2c 70%, #101326 100%);
+}
+
+.modeArtPanel {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 255, 255, 0.05) 18px 19px),
+    linear-gradient(160deg, #0b1a26, #10222f);
+}
+
+.modeGrid button[data-tone="red"] .modeArtPanel {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 120, 120, 0.07) 18px 19px),
+    radial-gradient(circle at 78% 30%, rgba(214, 40, 57, 0.34), transparent 58%),
+    linear-gradient(160deg, #140b0e, #1e1014);
+}
+
+.modeGrid button[data-tone="blue"] .modeArtPanel {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 18px, rgba(120, 190, 255, 0.07) 18px 19px),
+    radial-gradient(circle at 78% 30%, rgba(38, 122, 214, 0.34), transparent 58%),
+    linear-gradient(160deg, #08121c, #0c1c2b);
+}
+
+.modeGrid button[data-tone="violet"] .modeArtPanel {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 18px, rgba(200, 150, 255, 0.07) 18px 19px),
+    radial-gradient(circle at 78% 30%, rgba(126, 62, 214, 0.34), transparent 58%),
+    linear-gradient(160deg, #0d0a16, #150f22);
+}
+
+.avatarMonogram {
+  display: grid;
+  place-items: center;
+  border: 1px solid #294a5f;
+  font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 7px,
+    rgba(255, 255, 255, 0.045) 7px 8px
+  );
+}
+
+.avatarMonogram_portrait {
+  font-size: clamp(18px, 1.9vw, 28px);
+}
+
+.avatarMonogram_compact {
+  font-size: 30px;
+}
+
+.avatarMonogram_feature {
+  font-size: clamp(30px, 4vw, 48px);
+}

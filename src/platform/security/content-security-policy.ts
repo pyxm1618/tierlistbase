@@ -89,8 +89,6 @@ export function buildContentSecurityPolicy(input: ContentSecurityPolicyInput): s
     "data:",
     "blob:",
     "https://media.tierlistbase.com",
-    "https://spire-codex.com",
-    "https://cdn.spire-codex.com",
     "https://startupfa.me",
     "https://www.betterlaunch.co",
     "https://shipstry.com",

@@ -1,12 +1,8 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { useMemo, useState } from "react";
 
-import bossRaidArt from "./assets/boss-raid.avif";
-import campaignTowerArt from "./assets/campaign-tower.avif";
-import heroArt from "./assets/hero.avif";
-import pvpArenaArt from "./assets/pvp-arena.avif";
 import { getCharacterAvatar } from "./character-avatars";
 import {
   characters,
@@ -24,6 +20,8 @@ import {
   type ModeKey,
   type Rating,
 } from "./data";
+import { entityInitials, entityMonogramStyle } from "@/platform/presentation/entity-monogram";
+
 import styles from "./nikke-tier-list.module.css";
 
 function formatSnapshotDate(value: string) {
@@ -42,28 +40,24 @@ const modes: Array<{
   title: string;
   description: string;
   tone: string;
-  image: StaticImageData;
 }> = [
   {
     key: "campaign",
     title: "CAMPAIGN / TOWER TIER LIST",
     description: "Best for story, normal tower and general PvE.",
     tone: "red",
-    image: campaignTowerArt,
   },
   {
     key: "boss",
     title: "BOSS / RAID TIER LIST",
     description: "Best for boss battles, interception and raids.",
     tone: "blue",
-    image: bossRaidArt,
   },
   {
     key: "pvp",
     title: "PVP / ARENA TIER LIST",
     description: "Best for rookie, special and champion arena.",
     tone: "violet",
-    image: pvpArenaArt,
   },
 ];
 
@@ -104,6 +98,28 @@ function CharacterAvatar({
       : variant === "feature"
         ? styles.featureAvatar
         : styles.characterPortrait;
+
+  if (!avatar) {
+    // No licensed portrait: a letter tile keyed on the character name keeps the
+    // grid rhythm and reads as intentional rather than as a missing asset.
+    const tile = entityMonogramStyle(name);
+    return (
+      <div
+        aria-hidden="true"
+        data-entity-tile="character"
+        className={[containerClass, styles.avatarMonogram, styles[`avatarMonogram_${variant}`]]
+          .filter(Boolean)
+          .join(" ")}
+        style={{
+          backgroundColor: tile.background,
+          borderColor: tile.borderColor,
+          color: tile.color,
+        }}
+      >
+        <span aria-hidden="true">{entityInitials(name)}</span>
+      </div>
+    );
+  }
 
   return (
     <div className={containerClass} aria-label={`${name} avatar`}>
@@ -400,15 +416,7 @@ export function NikkeTierListPage() {
   return (
     <main className={styles.page}>
       <section className={styles.hero} aria-label="NIKKE hero">
-        <Image
-          src={heroArt}
-          alt=""
-          fill
-          priority
-          unoptimized
-          sizes="100vw"
-          className={styles.heroImage}
-        />
+        <div aria-hidden="true" className={styles.heroArt} />
         <div className={styles.heroShade} aria-hidden="true" />
         <div className={styles.heroContent}>
           <div className={styles.heroTitle}>
@@ -543,14 +551,7 @@ export function NikkeTierListPage() {
                 aria-pressed={mode === item.key}
                 onClick={() => setMode(item.key)}
               >
-                <Image
-                  src={item.image}
-                  alt=""
-                  fill
-                  unoptimized
-                  sizes="(max-width: 680px) calc(100vw - 32px), 33vw"
-                  className={styles.modeArt}
-                />
+                <span aria-hidden="true" className={styles.modeArtPanel} />
                 <span className={styles.modeShade} aria-hidden="true" />
                 <span className={styles.modeContent}>
                   <span className={styles.modeIcon}>◇</span>

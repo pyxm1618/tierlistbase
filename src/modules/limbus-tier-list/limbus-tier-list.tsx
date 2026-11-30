@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 import {
   bestEgoBySinner,
   bestIdentityBySinner,
@@ -10,8 +8,6 @@ import {
   type RatingValue,
   type TierValue,
 } from "./data";
-import limbusHero from "./assets/hero.webp";
-import teamBanner from "./assets/team-banner.webp";
 import { AssetSlot } from "./asset-slot";
 import {
   egoArtwork,
@@ -103,7 +99,7 @@ export function LimbusTierList() {
   return (
     <div className={styles.page} data-limbus-page>
       <section className={styles.hero} aria-labelledby="limbus-title">
-        <Image src={limbusHero} alt="" fill priority sizes="100vw" className={styles.heroImage} />
+        <div aria-hidden="true" className={styles.heroArt} />
         <div className={styles.heroShade} />
         <div className={styles.heroNoise} />
         <div className={styles.heroCopy}>
@@ -183,15 +179,30 @@ export function LimbusTierList() {
                   <h3>{pick.sinner}</h3>
                 </div>
                 <div className={styles.sinnerPick} title={pick.bestOverall}>
-                  <AssetSlot compact src={identityArtwork[pick.bestOverall]?.src} alt="" />
+                  <AssetSlot
+                    compact
+                    src={identityArtwork[pick.bestOverall]?.src}
+                    label={pick.bestOverall}
+                    alt=""
+                  />
                   <span>{pick.bestOverall}</span>
                 </div>
                 <div className={styles.sinnerPick} title={pick.bestGeneralist}>
-                  <AssetSlot compact src={identityArtwork[pick.bestGeneralist]?.src} alt="" />
+                  <AssetSlot
+                    compact
+                    src={identityArtwork[pick.bestGeneralist]?.src}
+                    label={pick.bestGeneralist}
+                    alt=""
+                  />
                   <span>{pick.bestGeneralist}</span>
                 </div>
                 <div className={styles.sinnerPick} title={pick.bestForTeam}>
-                  <AssetSlot compact src={identityArtwork[pick.bestForTeam]?.src} alt="" />
+                  <AssetSlot
+                    compact
+                    src={identityArtwork[pick.bestForTeam]?.src}
+                    label={pick.bestForTeam}
+                    alt=""
+                  />
                   <span>{pick.bestForTeam}</span>
                 </div>
               </article>
@@ -214,7 +225,6 @@ export function LimbusTierList() {
             teamArtwork={teamArtworkSrc}
             identityArtwork={identityArtworkSrc}
             egoArtwork={egoArtworkSrc}
-            bannerImage={teamBanner}
           />
         </section>
 
@@ -253,7 +263,12 @@ export function LimbusTierList() {
                         </td>
                         <td>
                           <div className={styles.nameCell}>
-                            <AssetSlot compact src={egoArtwork[row.ego]?.src} alt="" />
+                            <AssetSlot
+                              compact
+                              src={egoArtwork[row.ego]?.src}
+                              label={row.ego}
+                              alt=""
+                            />
                             <strong>{row.ego}</strong>
                           </div>
                         </td>
@@ -296,15 +311,30 @@ export function LimbusTierList() {
                     <h3>{pick.sinner}</h3>
                     <SinnerPortrait sinner={pick.sinner} variant="ego" />
                     <div title={pick.bestOverall}>
-                      <AssetSlot compact src={egoArtwork[pick.bestOverall]?.src} alt="" />
+                      <AssetSlot
+                        compact
+                        src={egoArtwork[pick.bestOverall]?.src}
+                        label={pick.bestOverall}
+                        alt=""
+                      />
                       <span>{pick.bestOverall}</span>
                     </div>
                     <div title={pick.bestGeneralist}>
-                      <AssetSlot compact src={egoArtwork[pick.bestGeneralist]?.src} alt="" />
+                      <AssetSlot
+                        compact
+                        src={egoArtwork[pick.bestGeneralist]?.src}
+                        label={pick.bestGeneralist}
+                        alt=""
+                      />
                       <span>{pick.bestGeneralist}</span>
                     </div>
                     <div title={pick.bestForTeam}>
-                      <AssetSlot compact src={egoArtwork[pick.bestForTeam]?.src} alt="" />
+                      <AssetSlot
+                        compact
+                        src={egoArtwork[pick.bestForTeam]?.src}
+                        label={pick.bestForTeam}
+                        alt=""
+                      />
                       <span>{pick.bestForTeam}</span>
                     </div>
                   </article>

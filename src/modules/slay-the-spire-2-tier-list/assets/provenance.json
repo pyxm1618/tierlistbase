@@ -7,31 +7,10 @@
     "verification": "Non-factual atmospheric hero; no game object or card art claim."
   },
   {
-    "key": "card-art-pattern",
-    "asset": "https://spire-codex.com/static/images/cards/{card}.webp",
-    "source": "https://github.com/ptrlrd/spire-codex/tree/main/backend/static/images/cards",
+    "key": "removed-entity-art",
+    "asset": "removed",
+    "source": "https://github.com/ptrlrd/spire-codex/tree/main/backend/static/images",
     "sourceType": "Extracted Slay the Spire 2 game asset mirror",
-    "verification": "Asset path is supplied by v0.107.1 card master data."
-  },
-  {
-    "key": "relic-art-pattern",
-    "asset": "https://spire-codex.com/static/images/relics/{relic}.webp",
-    "source": "https://github.com/ptrlrd/spire-codex/tree/main/backend/static/images/relics",
-    "sourceType": "Extracted Slay the Spire 2 game asset mirror",
-    "verification": "Asset path is supplied by v0.107.1 relic master data."
-  },
-  {
-    "key": "potion-art-pattern",
-    "asset": "https://spire-codex.com/static/images/potions/{potion}.webp",
-    "source": "https://github.com/ptrlrd/spire-codex/tree/main/backend/static/images/potions",
-    "sourceType": "Extracted Slay the Spire 2 game asset mirror",
-    "verification": "Asset path is supplied by v0.107.1 potion master data."
-  },
-  {
-    "key": "character-icon-pattern",
-    "asset": "https://spire-codex.com/static/images/characters/character_icon_{character}.png",
-    "source": "https://github.com/ptrlrd/spire-codex/tree/main/backend/static/images/characters",
-    "sourceType": "Extracted Slay the Spire 2 game asset mirror",
-    "verification": "Five character identities match the v0.107.1 character master."
+    "verification": "Removed 2026-11-30. The mirror served extracted game art for 503 cards, 296 relics, 63 potions and 5 characters. Mega Crit's Content Policy (https://www.megacrit.com/content-policy/) permits monetised video content and merchandise built from original art, and explicitly excludes 'assets taken directly from our game or marketing materials' from that art permission; it grants no right to re-host extracted game assets on a website. The image field was deleted from data.generated.json and from the TypeScript record types so the hotlink cannot return silently. Entity tiles render instead."
   }
 ]

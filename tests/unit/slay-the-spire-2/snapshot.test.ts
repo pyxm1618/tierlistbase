@@ -46,7 +46,9 @@ describe("Slay the Spire 2 snapshot integrity", () => {
       expect(["S", "A", "B", "C", "D", "Needs Review"]).toContain(card.tier);
       expect(card.sourceIds).toContain("game-data-v01071");
       if (card.pool === "colorless") expect(card.tier).toBe("Needs Review");
-      expect(card.image).toMatch(/^https:\/\/spire-codex\.com\/static\/images\/cards\//);
+      // Card art is no longer mirrored from spire-codex.com: the field is gone,
+      // so a future data refresh cannot quietly re-enable the hotlink.
+      expect("image" in card).toBe(false);
     }
   });
 
@@ -91,10 +93,21 @@ describe("Slay the Spire 2 snapshot integrity", () => {
       key: string;
       asset: string;
       source: string;
+      sourceType: string;
       verification: string;
     }[];
-    expect(provenance).toHaveLength(5);
+    // One shipped asset (the site's own vector hero) plus the recorded removal of
+    // the extracted mirror art; no provenance entry may still point at game art.
+    expect(provenance).toHaveLength(2);
     expect(provenance.some((entry) => entry.key === "hero-spire")).toBe(true);
+    expect(provenance.some((entry) => entry.key === "removed-entity-art")).toBe(true);
+    expect(
+      provenance.every(
+        (entry) =>
+          entry.sourceType !== "Extracted Slay the Spire 2 game asset mirror" ||
+          entry.asset === "removed",
+      ),
+    ).toBe(true);
     expect(
       readFileSync(
         path.join(process.cwd(), "public/images/slay-the-spire-2/hero-spire.svg"),

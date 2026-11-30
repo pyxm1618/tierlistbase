@@ -21,7 +21,6 @@ export interface SlayCard {
   readonly cost: string | number | null;
   readonly description: string;
   readonly keywords: readonly string[];
-  readonly image: string;
   readonly tier: CardTier;
   readonly sourceIds: readonly string[];
   readonly context: CardContext | null;
@@ -33,7 +32,6 @@ export interface SlayRelic {
   readonly rarity: string;
   readonly pool: string;
   readonly description: string;
-  readonly image: string;
   readonly tier: RelicTier;
   readonly sourceIds: readonly string[];
 }
@@ -43,7 +41,6 @@ export interface SlayCharacter {
   readonly name: string;
   readonly rank: "Top" | "Middle" | "Last";
   readonly startingHp: number;
-  readonly image: string;
   readonly strengths: string;
   readonly limitations: string;
   readonly playstyle: string;
@@ -56,7 +53,6 @@ export interface SlayPotion {
   readonly rarity: string;
   readonly pool: string;
   readonly description: string;
-  readonly image: string;
   readonly tier: PotionTier;
   readonly sourceIds: readonly string[];
 }

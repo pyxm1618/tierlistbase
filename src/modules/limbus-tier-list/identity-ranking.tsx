@@ -158,7 +158,7 @@ export function IdentityRanking({
                 </td>
                 <td>
                   <div className={styles.nameCell}>
-                    <AssetSlot compact src={artwork[row.identity]} alt="" />
+                    <AssetSlot compact src={artwork[row.identity]} label={row.identity} alt="" />
                     <strong>{row.identity}</strong>
                   </div>
                 </td>
