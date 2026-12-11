@@ -21,8 +21,28 @@ const CODEHYPE_HREF = "https://www.codehype.ai/product/tier-list-base?utm_source
 const CODEHYPE_BADGE_SRC = "https://www.codehype.ai/badges/tier-list-base.svg?variant=find-us&v=20";
 const BESTSKY_HREF = "https://bestsky.tools?utm_source=badge";
 const BESTSKY_BADGE_SRC = "https://assets.bestsky.tools/badges/featured-light.svg";
+const LAUNCHKIWI_HREF = "https://launchkiwi.com/p/tier-list-base";
+const LAUNCHKIWI_BADGE_SRC = "https://launchkiwi.com/badge-dark.svg";
+const LAUNCHBUCK_HREF = "https://launchbuck.com/p/tierlistbase";
+const LAUNCHBUCK_BADGE_SRC = "https://launchbuck.com/badges/card-dark.png";
+const FOUNDER_BEST_HREF =
+  "https://www.founder.best/products/httpswwwtierlistbasecom?ref=founderbest&utm_source=founder.best&utm_medium=referral";
+const FOUNDER_BEST_BADGE_SRC = "https://www.founder.best/api/badge/httpswwwtierlistbasecom/dark";
+const SAAS_CUBES_HREF = "https://saascubes.com";
+const SAAS_CUBES_BADGE_SRC = "https://saascubes.com/images/badges/badge-dark.png";
 
-const BADGES = [
+type BadgeItem = Readonly<{
+  href: string;
+  rel: string;
+  src: string;
+  alt: string;
+  title?: string;
+  className: string;
+  height: number;
+  width: number;
+}>;
+
+const BADGES: readonly BadgeItem[] = [
   {
     href: STARTUP_FAME_HREF,
     rel: "noopener",
@@ -104,7 +124,44 @@ const BADGES = [
     height: 52.5,
     width: 162.5,
   },
-] as const;
+  {
+    href: LAUNCHKIWI_HREF,
+    rel: "noopener noreferrer",
+    src: LAUNCHKIWI_BADGE_SRC,
+    alt: "Featured on LaunchKiwi",
+    className: "block h-[54.25px] w-[173.25px]",
+    height: 54.25,
+    width: 173.25,
+  },
+  {
+    href: LAUNCHBUCK_HREF,
+    rel: "noopener noreferrer",
+    src: LAUNCHBUCK_BADGE_SRC,
+    alt: "TierListBase — Featured on LaunchBuck",
+    className: "block h-[53.65px] w-[175.75px]",
+    height: 53.65,
+    width: 175.75,
+  },
+  {
+    href: FOUNDER_BEST_HREF,
+    rel: "noopener noreferrer",
+    src: FOUNDER_BEST_BADGE_SRC,
+    alt: "Tier List Base - Featured on Founder.best",
+    className: "block h-[54px] w-[250px]",
+    height: 54,
+    width: 250,
+  },
+  {
+    href: SAAS_CUBES_HREF,
+    rel: "noopener noreferrer",
+    src: SAAS_CUBES_BADGE_SRC,
+    alt: "Listed on SaaS Cubes",
+    title: "Listed on SaaS Cubes",
+    className: "block h-[54px] w-[175px]",
+    height: 54,
+    width: 175,
+  },
+];
 
 /**
  * Homepage-only reciprocal-link badge rail.
@@ -115,8 +172,8 @@ const BADGES = [
  *
  * Every entry is a launch-directory listing that was granted in exchange for a
  * badge pointing back at TierListBase, so each outbound link is a reciprocal
- * link and carries `rel="nofollow"`. None of the nine is a confirmed paid or
- * sponsored placement, so none is marked `sponsored`.
+ * link and carries `rel="nofollow"`. None of the thirteen is a confirmed paid
+ * or sponsored placement, so none is marked `sponsored`.
  */
 const RECIPROCAL_LINK_REL = "nofollow";
 
@@ -145,6 +202,7 @@ export function StartupFameBadge() {
         rel={`${badge.rel} ${RECIPROCAL_LINK_REL}`}
         tabIndex={clone ? -1 : undefined}
         target="_blank"
+        title={badge.title}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- official fixed-size external badge assets intentionally stay as plain img elements */}
         <img
