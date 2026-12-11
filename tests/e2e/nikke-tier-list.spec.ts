@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import nikkeData from "../../nikke-real-data.json" with { type: "json" };
 import { routeRegistry } from "@/config/routes.config";
 import {
   snapshotDate,
@@ -12,6 +13,26 @@ const hasProjectRouteInventory = routeRegistry.routes.some((entry) => entry.rout
 
 const CURRENT_RANKING_CLAIM =
   /\bcurrent (?:character |meta )?\w*rankings?\b|\blatest (?:character )?rankings?\b/i;
+
+const rankingModes = [
+  { label: "CAMPAIGN / TOWER TIER LIST", tier: "campaignTier" },
+  { label: "BOSS / RAID TIER LIST", tier: "bossTier" },
+  { label: "PVP / ARENA TIER LIST", tier: "pvpTier" },
+] as const;
+const teamModes = [
+  { label: "Campaign Team", key: "campaign" },
+  { label: "Boss / Raid Team", key: "boss" },
+  { label: "PvP Team", key: "pvp" },
+] as const;
+const tiers = ["SSS", "SS", "S", "A", "B", "C", "D"];
+
+function tierOrderedRoster(tier: (typeof rankingModes)[number]["tier"]) {
+  return tiers.flatMap((rating) =>
+    nikkeData.characters
+      .filter((character) => character[tier] === rating)
+      .sort((a, b) => a.name.localeCompare(b.name)),
+  );
+}
 
 test("NIKKE keeps test-environment noindex with snapshot-framed metadata", async ({ page }) => {
   test.skip(
@@ -78,4 +99,178 @@ test("NIKKE page framing never claims current rankings for the recorded snapshot
   const bodyText = await page.locator("body").innerText();
   expect(bodyText).not.toMatch(CURRENT_RANKING_CLAIM);
   expect(bodyText).toContain(`${snapshotPhase} snapshot`);
+});
+
+test("NIKKE defaults to the active mode's tiers and names within each tier", async ({ page }) => {
+  await page.goto(route);
+  const list = page.getByRole("region", { name: "Character List", exact: true });
+  await expect(page.getByRole("combobox", { name: "Sort by", exact: true })).toHaveValue("Default");
+
+  for (const mode of rankingModes) {
+    await page.getByRole("button", { name: new RegExp(mode.label) }).click();
+    const expected = tierOrderedRoster(mode.tier);
+    await expect(list.locator("button > strong")).toHaveText(
+      expected.map((character) => character.name),
+    );
+    await expect(list.locator("button > span")).toHaveText(
+      expected.map((character) => character[mode.tier]),
+    );
+  }
+});
+
+test("NIKKE preserves user-selected sorting when changing modes", async ({ page }) => {
+  await page.goto(route);
+  const sort = page.getByRole("combobox", { name: "Sort by", exact: true });
+  const names = page
+    .getByRole("region", { name: "Character List", exact: true })
+    .locator("button > strong");
+  const alphabetical = nikkeData.characters
+    .map((character) => character.name)
+    .sort((a, b) => a.localeCompare(b));
+  await sort.selectOption("Name");
+  for (const mode of rankingModes) {
+    await page.getByRole("button", { name: new RegExp(mode.label) }).click();
+    await expect(sort).toHaveValue("Name");
+    await expect(names).toHaveText(alphabetical);
+  }
+  for (const option of ["Tier", "Default"]) {
+    await sort.selectOption(option);
+    await expect(names).toHaveText(tierOrderedRoster("pvpTier").map((character) => character.name));
+  }
+});
+
+test("NIKKE Burst filters include recorded stages without inferring special roles", async ({
+  page,
+}) => {
+  await page.goto(route);
+  const burst = page.getByRole("group", { name: "Burst Type", exact: true });
+  const names = page
+    .getByRole("region", { name: "Character List", exact: true })
+    .locator("button > strong");
+
+  for (const label of ["Burst I", "Burst II", "Burst III", "Burst I/II/III"]) {
+    const button = burst.getByRole("button", { name: label, exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    const expected = tierOrderedRoster("campaignTier")
+      .filter(
+        (character) => character.burstType === label || character.burstType === "Burst I/II/III",
+      )
+      .map((character) => character.name);
+    await expect(names).toHaveText(expected);
+    expect(expected).toContain("Red Hood");
+    if (label === "Burst I" || label === "Burst II")
+      expect(expected).not.toContain("Rapi: Red Hood");
+  }
+});
+
+test("NIKKE supports MG with combined filters, search and Reset All", async ({ page }) => {
+  await page.goto(route);
+  const names = page
+    .getByRole("region", { name: "Character List", exact: true })
+    .locator("button > strong");
+  const weapon = page.getByRole("group", { name: "Weapon", exact: true });
+  const mg = weapon.getByRole("button", { name: "MG", exact: true });
+  await mg.click();
+  await expect(mg).toHaveAttribute("aria-pressed", "true");
+  const mgRoster = tierOrderedRoster("campaignTier").filter(
+    (character) => character.weapon === "MG",
+  );
+  await expect(names).toHaveText(mgRoster.map((character) => character.name));
+
+  await page
+    .getByRole("group", { name: "Burst Type", exact: true })
+    .getByRole("button", { name: "Burst III", exact: true })
+    .click();
+  await expect(names).toHaveText(
+    mgRoster
+      .filter((character) => character.burstType === "Burst III")
+      .map((character) => character.name),
+  );
+  await page
+    .getByRole("group", { name: "Element", exact: true })
+    .getByRole("button", { name: "Fire", exact: true })
+    .click();
+  await page.getByRole("searchbox", { name: "Search characters", exact: true }).fill("modernia");
+  await expect(names).toHaveText(["Modernia"]);
+  await expect(page.getByRole("searchbox", { name: "Filter characters", exact: true })).toHaveValue(
+    "modernia",
+  );
+
+  await page.getByRole("button", { name: "Reset All", exact: true }).click();
+  await expect(names).toHaveText(
+    tierOrderedRoster("campaignTier").map((character) => character.name),
+  );
+  await expect(mg).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("searchbox", { name: "Search characters", exact: true })).toHaveValue(
+    "",
+  );
+  for (const label of ["Burst Type", "Weapon", "Element"]) {
+    await expect(
+      page
+        .getByRole("group", { name: label, exact: true })
+        .getByRole("button", { name: "All", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  }
+});
+
+for (const viewport of [
+  { label: "desktop", width: 1440, height: 1000 },
+  { label: "mobile", width: 390, height: 844 },
+]) {
+  test(`NIKKE switches all seven snapshot teams on ${viewport.label}`, async ({ page }) => {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto(route);
+    const teams = page.locator("#teams");
+    const choices = teams.getByRole("group", { name: "Snapshot team lineups", exact: true });
+    const members = teams.getByRole("group", { name: "Selected team members", exact: true });
+    const context = teams.getByRole("note", { name: "Team snapshot context", exact: true });
+
+    for (const mode of teamModes) {
+      const modeButton = teams.getByRole("button", { name: mode.label, exact: true });
+      await modeButton.click();
+      await expect(modeButton).toHaveAttribute("aria-pressed", "true");
+      for (const [index, team] of nikkeData.recommendedTeams[mode.key].entries()) {
+        const button = choices.getByRole("button", { name: team.teamName, exact: true });
+        if (index === 1) {
+          await button.focus();
+          await button.press("Enter");
+        } else {
+          await button.click();
+        }
+        await expect(button).toHaveAttribute("aria-pressed", "true");
+        await expect(button).toHaveAttribute("data-active", "true");
+        await expect(choices.getByRole("button", { pressed: true })).toHaveCount(1);
+        await expect(members.locator("strong")).toHaveText(team.members);
+        await expect(members.getByRole("img")).toHaveCount(team.members.length);
+        await expect(
+          teams.getByText(`Selected snapshot lineup: ${team.teamName}.`, { exact: true }),
+        ).toBeVisible();
+        await expect(context.locator("time")).toHaveAttribute("datetime", snapshotDate);
+        await expect(context).toContainText(snapshotVersion);
+        await expect(context).toContainText(/awaiting re-review/i);
+        await expect(context).toContainText("not current optimal teams");
+      }
+    }
+  });
+}
+
+test("NIKKE mode changes reset the lineup selection without a stale team index", async ({
+  page,
+}) => {
+  await page.goto(route);
+  const teams = page.locator("#teams");
+  const choices = teams.getByRole("group", { name: "Snapshot team lineups", exact: true });
+  await choices
+    .getByRole("button", { name: nikkeData.recommendedTeams.campaign[2]!.teamName, exact: true })
+    .click();
+
+  for (const mode of [teamModes[1], teamModes[2], teamModes[0]]) {
+    await teams.getByRole("button", { name: mode.label, exact: true }).click();
+    const first = nikkeData.recommendedTeams[mode.key][0]!;
+    await expect(choices.getByRole("button", { pressed: true })).toHaveText(first.teamName);
+    await expect(
+      teams.getByRole("group", { name: "Selected team members", exact: true }).locator("strong"),
+    ).toHaveText(first.members);
+  }
 });

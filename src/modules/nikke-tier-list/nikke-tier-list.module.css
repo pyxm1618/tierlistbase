@@ -1009,7 +1009,7 @@
 }
 
 .panelTabs button,
-.subtabs span {
+.subtabs button {
   flex: 1 0 auto;
   min-width: 0;
   border: 1px solid #344e60;
@@ -1021,12 +1021,13 @@
   text-align: center;
 }
 
-.panelTabs button {
+.panelTabs button,
+.subtabs button {
   cursor: pointer;
 }
 
 .panelTabs button[data-active="true"],
-.subtabs span[data-active="true"] {
+.subtabs button[data-active="true"] {
   border-color: #41a9ff;
   background: #1c5d92;
   color: white;
