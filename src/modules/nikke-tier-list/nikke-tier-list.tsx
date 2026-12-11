@@ -22,8 +22,8 @@ import {
   wishlistData,
   type Character,
   type ModeKey,
-  type Rating,
 } from "./data";
+import { matchesBurstType, sortCharacters } from "./list-controls";
 import styles from "./nikke-tier-list.module.css";
 
 function formatSnapshotDate(value: string) {
@@ -66,16 +66,6 @@ const modes: Array<{
     image: pvpArenaArt,
   },
 ];
-
-const ratingScore: Record<Rating, number> = {
-  SSS: 7,
-  SS: 6,
-  S: 5,
-  A: 4,
-  B: 3,
-  C: 2,
-  D: 1,
-};
 
 const navItems = [
   ["tier-list", "Tier List"],
@@ -266,29 +256,42 @@ function DetailPanel({ character }: { character: Character }) {
 
 function TeamPanel({ mode }: { mode: ModeKey }) {
   const teams = recommendedTeams[mode];
-  const primaryTeam = teams[0]!;
+  const [selectedTeamIndex, setSelectedTeamIndex] = useState(0);
+  const selectedTeam = teams[selectedTeamIndex] ?? teams[0]!;
   const title =
     mode === "campaign" ? "Campaign Team" : mode === "boss" ? "Boss / Raid Team" : "PvP Team";
 
   return (
     <div className={styles.teamPanel}>
       <h3>{title}</h3>
-      <div className={styles.subtabs}>
+      <div className={styles.subtabs} role="group" aria-label="Snapshot team lineups">
         {teams.map((team, index) => (
-          <span key={team.teamName} data-active={index === 0}>
+          <button
+            key={team.teamName}
+            type="button"
+            data-active={selectedTeam.teamName === team.teamName}
+            aria-pressed={selectedTeam.teamName === team.teamName}
+            onClick={() => setSelectedTeamIndex(index)}
+          >
             {team.teamName}
-          </span>
+          </button>
         ))}
       </div>
-      <div className={styles.teamLineup}>
-        {primaryTeam.members.map((name) => (
+      <div className={styles.teamLineup} role="group" aria-label="Selected team members">
+        {selectedTeam.members.map((name) => (
           <div key={name}>
             <CharacterAvatar name={name} />
             <strong>{name}</strong>
           </div>
         ))}
       </div>
-      <p>Primary verified lineup: {primaryTeam.teamName}.</p>
+      <p>Selected snapshot lineup: {selectedTeam.teamName}.</p>
+      <p role="note" aria-label="Team snapshot context">
+        Historical lineups from the{" "}
+        <time dateTime={snapshotDate}>{formatSnapshotDate(snapshotDate)}</time>{" "}
+        {snapshotPhase.toLowerCase()} snapshot ({snapshotVersion}). Awaiting re-review; these are
+        not current optimal teams.
+      </p>
     </div>
   );
 }
@@ -350,7 +353,7 @@ export function NikkeTierListPage() {
     const next = characters.filter((character) => {
       return (
         (!normalized || character.name.toLowerCase().includes(normalized)) &&
-        (burst === "All" || character.burst === burst) &&
+        matchesBurstType(character.burst, burst) &&
         (element === "All" || character.element === element) &&
         (weapon === "All" || character.weapon === weapon) &&
         (classType === "All" || character.classType === classType) &&
@@ -362,15 +365,7 @@ export function NikkeTierListPage() {
       );
     });
 
-    if (sort === "Name") return [...next].sort((a, b) => a.name.localeCompare(b.name));
-    if (sort === "Tier") {
-      return [...next].sort(
-        (a, b) =>
-          ratingScore[b.ratings[mode]] - ratingScore[a.ratings[mode]] ||
-          a.name.localeCompare(b.name),
-      );
-    }
-    return next;
+    return sortCharacters(next, mode, sort);
   }, [
     availability,
     burst,
@@ -594,7 +589,7 @@ export function NikkeTierListPage() {
               />
               <FilterButtons
                 label="Weapon"
-                values={["All", "AR", "SMG", "SG", "SR", "RL"]}
+                values={["All", "AR", "SMG", "SG", "SR", "RL", "MG"]}
                 value={weapon}
                 onChange={setWeapon}
               />
@@ -798,7 +793,7 @@ export function NikkeTierListPage() {
                 </button>
               </div>
             </div>
-            <TeamPanel mode={teamMode} />
+            <TeamPanel key={teamMode} mode={teamMode} />
           </div>
 
           <section className={styles.panel}>
