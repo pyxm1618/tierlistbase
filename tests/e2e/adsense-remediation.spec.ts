@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 /**
  * Regression cover for the AdSense remediation:
  * - the homepage decision notes must exist in the first server response,
- * - the reciprocal directory badges must be nofollow,
+ * - the reciprocal directory badges must keep noopener noreferrer,
  * - the archived ZZZ banner copy must never read as live again,
  * - non-content pages must keep the consent script but opt out of Auto Ads.
  */
@@ -72,7 +72,7 @@ for (const width of [390, 1440]) {
   });
 }
 
-test("reciprocal directory badges are nofollow", async ({ page }) => {
+test("reciprocal directory badges keep noopener noreferrer without nofollow", async ({ page }) => {
   await page.goto("/");
   const rail = page.locator(".tlb-badge-marquee-viewport");
   await expect(rail).toHaveCount(1);
@@ -87,8 +87,9 @@ test("reciprocal directory badges are nofollow", async ({ page }) => {
     const rel = (await anchor.getAttribute("rel")) ?? "";
     if (!href || seen.has(href)) continue;
     seen.add(href);
-    expect(rel, href).toContain("nofollow");
+    expect(rel, href).not.toContain("nofollow");
     expect(rel.split(/\s+/), href).toContain("noopener");
+    expect(rel.split(/\s+/), href).toContain("noreferrer");
     expect(await anchor.getAttribute("target"), href).toBe("_blank");
   }
   expect(seen.size).toBeGreaterThanOrEqual(9);
