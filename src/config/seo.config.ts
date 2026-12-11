@@ -12,6 +12,6 @@ export const seoConfig = {
   titleTemplate: "%s | TierListBase",
   defaultDescription:
     "The evidence-based Game Meta Board for World of Warcraft: Forever. Multi-source consensus, patch tracking, and transparent tier changes.",
-  defaultOgImage: "/og/default.svg",
+  defaultOgImage: "/og/default.png",
   releaseStatus: "reviewed",
 } as const satisfies SiteSeoConfig;

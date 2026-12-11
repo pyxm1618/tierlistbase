@@ -48,7 +48,7 @@ export function TeamWorkspace({
   teamArtwork: Readonly<Record<string, string>>;
   identityArtwork: Readonly<Record<string, string>>;
   egoArtwork: Readonly<Record<string, string>>;
-  bannerImage: StaticImageData;
+  bannerImage?: StaticImageData | undefined;
 }) {
   const [selectedTeamId, setSelectedTeamId] = useState<string>("status-bleed");
   const [activeTab, setActiveTab] = useState<DetailTab>("Overview");
@@ -85,7 +85,7 @@ export function TeamWorkspace({
                   </td>
                   <td>
                     <div className={styles.nameCell}>
-                      <AssetSlot compact src={teamArtwork[row.id]} />
+                      <AssetSlot compact src={teamArtwork[row.id]} label={row.team} />
                       <button
                         type="button"
                         className={styles.teamSelectBtn}
@@ -132,13 +132,19 @@ export function TeamWorkspace({
           <a href="#team-tier-list">View All Teams →</a>
         </div>
         <div className={styles.teamDetailHero}>
-          <Image
-            src={bannerImage}
-            alt=""
-            fill
-            sizes="(max-width: 760px) calc(100vw - 28px), 420px"
-            className={styles.teamBannerImage}
-          />
+          {bannerImage ? (
+            <Image
+              src={bannerImage}
+              alt=""
+              fill
+              sizes="(max-width: 760px) calc(100vw - 28px), 420px"
+              className={styles.teamBannerImage}
+            />
+          ) : (
+            // No licensed team artwork: keep the existing hatched panel rather
+            // than a blank rectangle. Same absolute box as the image was.
+            <div aria-hidden="true" className={styles.teamBannerAsset} data-team-banner="tile" />
+          )}
           <div className={styles.teamBannerShade} />
           <div className={styles.teamDetailTitle}>
             <h3>{selectedTeam.team}</h3>

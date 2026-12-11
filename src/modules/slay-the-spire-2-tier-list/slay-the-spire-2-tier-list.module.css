@@ -943,3 +943,52 @@
     height: 68px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Entity tiles.
+   Replaces every `spire-codex.com` extracted game image (503 cards, 296 relics,
+   5 characters, potions). Sizes mirror the <img> boxes they replace so the grids
+   keep their existing rhythm.
+   --------------------------------------------------------------------------- */
+
+.artTile {
+  display: grid;
+  place-items: center;
+  border: 1px solid #2a414b;
+  border-radius: 3px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 7px,
+    rgba(255, 255, 255, 0.05) 7px 8px
+  );
+}
+
+.cardButton .artTile_card {
+  width: 100%;
+  aspect-ratio: 1.45 / 1;
+  font-size: 22px;
+}
+
+.detail .artTile_detail {
+  width: 96px;
+  height: 130px;
+  flex: 0 0 auto;
+  font-size: 26px;
+}
+
+.entityCard .artTile_icon {
+  width: 54px;
+  height: 54px;
+  font-size: 15px;
+}
+
+.characterCard .artTile_character {
+  width: 86px;
+  height: 86px;
+  font-size: 22px;
+}

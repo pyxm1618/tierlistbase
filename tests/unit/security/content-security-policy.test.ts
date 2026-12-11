@@ -64,8 +64,9 @@ describe("buildContentSecurityPolicy", () => {
     expect(tokens).toContain("data:");
     expect(tokens).toContain("blob:");
     expect(tokens).toContain("https://media.tierlistbase.com");
-    expect(tokens).toContain("https://spire-codex.com");
-    expect(tokens).toContain("https://cdn.spire-codex.com");
+    // The Slay the Spire 2 mirror is no longer loaded, so its hosts are gone too.
+    expect(tokens).not.toContain("https://spire-codex.com");
+    expect(tokens).not.toContain("https://cdn.spire-codex.com");
 
     expect(tokens).not.toContain("*");
     expect(tokens).not.toContain("https:");

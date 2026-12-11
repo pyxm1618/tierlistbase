@@ -3,21 +3,27 @@ import { expect, test, type Locator } from "@playwright/test";
 
 const route = "/slay-the-spire-2/tier-list";
 
-async function expectLoadedImage(image: Locator) {
-  await image.scrollIntoViewIfNeeded();
+/**
+ * The page used to load extracted game art from a third-party mirror. Every card,
+ * relic, character and potion now renders an initials tile, so the checks assert
+ * tiles instead of decoded images.
+ */
+async function expectTile(tile: Locator) {
+  await tile.scrollIntoViewIfNeeded();
+  await expect(tile).toHaveCount(1);
   await expect
     .poll(() =>
-      image.evaluate((element) => {
-        const img = element as HTMLImageElement;
-        return img.complete && img.naturalWidth > 0;
+      tile.evaluate((element) => {
+        const text = (element.textContent ?? "").trim();
+        return text.length >= 1 && text.length <= 3;
       }),
     )
     .toBe(true);
 }
 
-async function expectLoadedImageSample(images: Locator, count: number) {
-  await expect(images).toHaveCount(count);
-  for (let index = 0; index < count; index += 1) await expectLoadedImage(images.nth(index));
+async function expectTileSample(tiles: Locator, count: number) {
+  await expect(tiles).toHaveCount(count);
+  for (let index = 0; index < count; index += 1) await expectTile(tiles.nth(index));
 }
 
 test("Slay the Spire 2 uses the shared shell, real snapshot and complete ranking systems", async ({
@@ -37,8 +43,8 @@ test("Slay the Spire 2 uses the shared shell, real snapshot and complete ranking
 
   const csp = response?.headers()["content-security-policy"] ?? "";
   const imageDirective = csp.match(/(?:^|; )img-src ([^;]+)/)?.[1] ?? "";
-  expect(imageDirective.split(/\s+/)).toContain("https://spire-codex.com");
-  expect(imageDirective.split(/\s+/)).toContain("https://cdn.spire-codex.com");
+  expect(imageDirective.split(/\s+/)).not.toContain("https://spire-codex.com");
+  expect(imageDirective.split(/\s+/)).not.toContain("https://cdn.spire-codex.com");
 
   const tabs = page.getByRole("tablist", { name: "Slay the Spire 2 ranking systems" });
   for (const name of ["Cards", "Relics", "Characters", "Potions"])
@@ -100,7 +106,7 @@ test("card pool tabs, search, filters, sort and selection stay synchronized", as
   const nameGrid = page.locator("[data-name-sort-grid]");
   await expect(nameGrid).toBeVisible();
   await expect(page.locator("[data-tier-row]")).toHaveCount(0);
-  const names = await nameGrid.locator("[data-card-id] > span").allTextContents();
+  const names = await nameGrid.locator("[data-card-id] [data-card-name]").allTextContents();
   expect(names.length).toBeGreaterThan(10);
   for (let index = 1; index < names.length; index += 1)
     expect(names[index - 1]!.localeCompare(names[index]!, "en-US")).toBeLessThanOrEqual(0);
@@ -126,25 +132,47 @@ test("card pool tabs, search, filters, sort and selection stay synchronized", as
   );
 });
 
-test("representative remote artwork loads under the enforced CSP", async ({ page }) => {
-  test.setTimeout(120_000);
+test("renders local entity tiles and no remote game art", async ({ page }) => {
+  // Only artwork counts here. The ad/consent stack fires 1x1 telemetry pixels as
+  // image requests, which are not page art.
+  const NON_ART_HOSTS =
+    /(^|\.)(googlesyndication\.com|adtrafficquality\.google|doubleclick\.net|google\.com|google-analytics\.com|clarity\.ms)$/;
+  const remoteImages: string[] = [];
+  page.on("request", (request) => {
+    if (request.resourceType() !== "image") return;
+    const url = request.url();
+    if (!/^https?:\/\//.test(url)) return;
+    let hostname: string;
+    try {
+      hostname = new URL(url).hostname;
+    } catch {
+      return;
+    }
+    if (hostname === "127.0.0.1" || hostname === "localhost") return;
+    if (/(^|\.)tierlistbase\.com$/.test(hostname)) return;
+    if (NON_ART_HOSTS.test(hostname)) return;
+    remoteImages.push(url);
+  });
+
   await page.goto(route);
 
   for (let index = 0; index < 5; index += 1)
-    await expectLoadedImage(page.locator("[data-card-id] img").nth(index));
-  await expectLoadedImage(page.locator("[data-card-detail] img"));
+    await expectTile(page.locator("[data-card-id] [data-entity-tile]").nth(index));
+  await expectTile(page.locator("[data-card-detail] [data-entity-tile]"));
 
   const tabs = page.getByRole("tablist", { name: "Slay the Spire 2 ranking systems" });
   await tabs.getByRole("tab", { name: /^Relics/ }).click();
   for (let index = 0; index < 5; index += 1)
-    await expectLoadedImage(page.locator("[data-relic-tier] img").nth(index));
+    await expectTile(page.locator("[data-relic-tier] [data-entity-tile]").nth(index));
 
   await tabs.getByRole("tab", { name: /^Characters/ }).click();
-  await expectLoadedImageSample(page.locator("[data-character-id] img"), 5);
+  await expectTileSample(page.locator("[data-character-id] [data-entity-tile]"), 5);
 
   await tabs.getByRole("tab", { name: /^Potions/ }).click();
   for (let index = 0; index < 5; index += 1)
-    await expectLoadedImage(page.locator("[data-potion-tier] img").nth(index));
+    await expectTile(page.locator("[data-potion-tier] [data-entity-tile]").nth(index));
+
+  expect(remoteImages).toEqual([]);
 });
 
 test("secondary ranking systems use source-native labels and readable game text", async ({

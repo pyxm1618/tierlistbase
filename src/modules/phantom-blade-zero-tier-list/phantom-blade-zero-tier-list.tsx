@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 import {
   getPhantomBladeZeroReleaseReadiness,
@@ -10,6 +10,8 @@ import {
   type ReviewStatus,
 } from "./data";
 import { phantomBladeZeroAssetProvenance } from "./asset-provenance";
+import { entityInitials, entityMonogramStyle } from "@/platform/presentation/entity-monogram";
+
 import styles from "./phantom-blade-zero-tier-list.module.css";
 
 type WorkspaceKind = "main_weapon" | "phantom_edge";
@@ -18,53 +20,46 @@ const tierOrder: readonly ReviewStatus[] = ["S", "A", "B", "C", "Needs Review", 
 
 const heroAsset = phantomBladeZeroAssetProvenance.find((asset) => asset.role === "hero");
 
-function entityAsset(entityId: string) {
-  return phantomBladeZeroAssetProvenance.find(
-    (asset) => asset.role === "tier_icon" && asset.entityId === entityId,
+/**
+ * Entity tile for the ranking rows.
+ *
+ * These slots used to lazy-load a 56px copy of a pbz.gg entity image. pbz.gg is a
+ * third-party database and is not covered by S-GAME's "editorial use" media
+ * gallery grant, so the icons were removed and each row now shows the entity's
+ * own initials. `data-tier-image-slot` is kept so existing layout tests keep
+ * measuring the same boxes.
+ */
+function EntityTile({
+  name,
+  variant,
+}: {
+  readonly name: string;
+  readonly variant: "row" | "quick" | "detail";
+}) {
+  const tile = entityMonogramStyle(name);
+  const size = variant === "detail" ? 96 : variant === "quick" ? 64 : 56;
+  return (
+    <span
+      aria-hidden="true"
+      className={[styles.entityTile, styles[`entityTile_${variant}`]].join(" ")}
+      data-entity-tile={variant}
+      style={{
+        backgroundColor: tile.background,
+        borderColor: tile.borderColor,
+        color: tile.color,
+        width: size,
+        height: size,
+      }}
+    >
+      {entityInitials(name, variant === "row" ? 2 : 3)}
+    </span>
   );
 }
 
-function LazyTierIcon({ entityId }: { readonly entityId: string }) {
-  const asset = entityAsset(entityId);
-  const slotRef = useRef<HTMLSpanElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-
-  useEffect(() => {
-    const slot = slotRef.current;
-    if (!slot || shouldLoad) return;
-
-    if (!("IntersectionObserver" in window)) {
-      const timeoutId = setTimeout(() => setShouldLoad(true), 0);
-      return () => clearTimeout(timeoutId);
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        setShouldLoad(true);
-        observer.disconnect();
-      },
-      { rootMargin: "160px 0px" },
-    );
-
-    observer.observe(slot);
-    return () => observer.disconnect();
-  }, [shouldLoad]);
-
+function LazyTierIcon({ entityId, name }: { readonly entityId: string; readonly name: string }) {
   return (
-    <span ref={slotRef} className={styles.tierImageSlot} data-tier-image-slot={entityId}>
-      {shouldLoad && asset?.localPath ? (
-        <Image
-          src={asset.localPath}
-          alt=""
-          width={56}
-          height={56}
-          sizes="56px"
-          className={styles.tierImage}
-          data-p0-role="tier-icon"
-          data-entity-id={entityId}
-        />
-      ) : null}
+    <span className={styles.tierImageSlot} data-tier-image-slot={entityId}>
+      <EntityTile name={name} variant="row" />
     </span>
   );
 }
@@ -88,24 +83,11 @@ function placementLabel(entity: ReviewedRankingEntity, sourceId: string) {
 }
 
 function EntityDetail({ entity }: { readonly entity: ReviewedRankingEntity }) {
-  const asset = entityAsset(entity.id);
-
   return (
     <article className={styles.detail} aria-live="polite" data-testid="entity-detail">
       <div className={styles.detailHeading}>
         <div className={styles.detailIdentity}>
-          {asset?.localPath ? (
-            <Image
-              src={asset.localPath}
-              alt=""
-              width={96}
-              height={96}
-              sizes="96px"
-              className={styles.detailImage}
-              data-p0-role="detail"
-              data-entity-id={entity.id}
-            />
-          ) : null}
+          <EntityTile name={entity.name} variant="detail" />
           <div>
             <p className={styles.eyebrow}>
               {entity.kind === "main_weapon" ? "Main Weapon" : "Phantom Edge"}
@@ -347,18 +329,7 @@ export function PhantomBladeZeroTierListPage() {
                 if (!entity) return null;
                 return (
                   <article key={pick.label} className={styles.quickCard}>
-                    {entityAsset(entity.id)?.localPath ? (
-                      <Image
-                        src={entityAsset(entity.id)!.localPath!}
-                        alt=""
-                        width={64}
-                        height={64}
-                        sizes="64px"
-                        className={styles.quickImage}
-                        data-p0-role="quick-pick"
-                        data-entity-id={entity.id}
-                      />
-                    ) : null}
+                    <EntityTile name={entity.name} variant="quick" />
                     <span>{pick.label}</span>
                     <strong>{entity.name}</strong>
                     <p>{pick.reason}</p>
@@ -453,7 +424,7 @@ export function PhantomBladeZeroTierListPage() {
                             aria-pressed={selected?.id === entity.id}
                             onClick={() => setSelectedId(entity.id)}
                           >
-                            <LazyTierIcon entityId={entity.id} />
+                            <LazyTierIcon entityId={entity.id} name={entity.name} />
                             <span className={styles.entityText}>
                               <span>{entity.name}</span>
                               <small>{entity.independentSourceCount} sources</small>

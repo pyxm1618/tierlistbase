@@ -4006,5 +4006,22 @@
         "sha256": "05a09dc33b70a70d2b50ef6864fd2d1fb1d91df885641c1ebc46c5e5132bd51f"
       }
     ]
+  },
+  "removal": {
+    "removedAt": "2026-11-30",
+    "removedFiles": 306,
+    "removedCounts": {
+      "identities": 190,
+      "ego": 116
+    },
+    "alsoRemoved": ["sinners/*.png (12)", "teams/*.png (8)", "hero.webp", "team-banner.webp"],
+    "sourceUsed": "https://limbuscompany.wiki.gg (community wiki mirror of Project Moon assets)",
+    "publisher": "Project Moon",
+    "applicableTerms": "Project Moon Fanwork Guidelines (Steam, Project Moon developer post): 'You can not use the official image resources that are the work of ProjectMoon.' Permitted exceptions are personal collection and decorative use on personal tweets, blogs and headers. The guidelines exist 'to prevent people from using the 2nd generation to make unfair commercial gains'.",
+    "additionalSignal": "Limbus Company Steam announcement 'Notice: ProjectMoon Fanwork Guidelines will be Updated' cites 'unauthorized sharing of relevant resources' and states confirmed cases may be reported from 2025-10-13.",
+    "secondBasis": "The wiki's own fair-use note states it is 'not used for commercial purposes', which stops applying once the page carries advertising.",
+    "verdict": "Not licensed for an advertising-funded site.",
+    "replacement": "Every identity, E.G.O, Sinner and team slot renders a local letter tile derived from the entity name (src/platform/presentation/entity-monogram.ts). Hero and team banner render generated gradient panels. Ranking data, filters, tabs and detail panels are unchanged.",
+    "restore": "If Project Moon grants written permission, re-add the files under assets/ and re-populate the maps in artwork.ts; no call site changes."
   }
 }

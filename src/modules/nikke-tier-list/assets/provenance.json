@@ -1,0 +1,21 @@
+{
+  "removal": {
+    "removedAt": "2026-11-30",
+    "removedFiles": 207,
+    "removedCounts": {
+      "characterAvatars": 203,
+      "sceneArt": 4
+    },
+    "removedSceneFiles": ["hero.avif", "campaign-tower.avif", "boss-raid.avif", "pvp-arena.avif"],
+    "sourceUsed": "Official NIKKE character illustrations, cropped to square portraits and re-encoded as WebP/AVIF; no per-file source URL was ever recorded.",
+    "publisher": "SHIFT UP CORP.",
+    "applicableTerms": "Shift Up Secondary Creative Activities Guideline (https://policy.shiftup.co.kr/ip/en/index.html), section 2(1): 'Commercial use of Secondary Creative Works is prohibited. However, advertising or sponsorship revenue from the Secondary Creative Works posted on content platforms such as YouTube and Twitch are allowed...' Section 1(4): copying an official illustration with no meaningful adaptation is not a secondary creative work. Section 3(1): no distribution beyond fan activity.",
+    "verdict": "Not licensed for a standalone advertising-funded website. The ad-revenue allowance is scoped to content platforms (YouTube/Twitch), not to a site that serves display advertising.",
+    "gaps": [
+      "No per-file source URL, author or capture date was recorded for any of the 203 portraits, so provenance cannot be reconstructed from the repository.",
+      "The four scene images had no provenance record at all."
+    ],
+    "replacement": "Character portraits render a local letter tile from the character name; the hero and the three mode cards render generated gradient panels keyed to their existing tone.",
+    "restore": "Requires written permission from Shift Up plus a per-file provenance record; then re-add files and re-populate character-avatars.ts."
+  }
+}
