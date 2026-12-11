@@ -45,7 +45,7 @@ type BadgeItem = Readonly<{
 const BADGES: readonly BadgeItem[] = [
   {
     href: STARTUP_FAME_HREF,
-    rel: "noopener",
+    rel: "noopener noreferrer",
     src: STARTUP_FAME_BADGE_SRC,
     alt: "Tier List Base - Featured on Startup Fame",
     className: "block h-[36px] w-[240px]",
@@ -54,7 +54,7 @@ const BADGES: readonly BadgeItem[] = [
   },
   {
     href: BETTER_LAUNCH_HREF,
-    rel: "noopener",
+    rel: "noopener noreferrer",
     src: BETTER_LAUNCH_BADGE_SRC,
     alt: "View Tier List Base on Better Launch",
     className: "block h-[56px] w-[200px]",
@@ -171,11 +171,9 @@ const BADGES: readonly BadgeItem[] = [
  * is presented as a continuous horizontal marquee instead of wrapping.
  *
  * Every entry is a launch-directory listing that was granted in exchange for a
- * badge pointing back at TierListBase, so each outbound link is a reciprocal
- * link and carries `rel="nofollow"`. None of the thirteen is a confirmed paid
- * or sponsored placement, so none is marked `sponsored`.
+ * badge pointing back at TierListBase. None of the thirteen is a confirmed
+ * paid or sponsored placement, so none is marked `sponsored`.
  */
-const RECIPROCAL_LINK_REL = "nofollow";
 
 export function StartupFameBadge() {
   const pathname = usePathname();
@@ -199,7 +197,7 @@ export function StartupFameBadge() {
                 });
               }
         }
-        rel={`${badge.rel} ${RECIPROCAL_LINK_REL}`}
+        rel={badge.rel}
         tabIndex={clone ? -1 : undefined}
         target="_blank"
         title={badge.title}
