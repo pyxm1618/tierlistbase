@@ -71,7 +71,8 @@ const requireFull = process.argv.includes("--require-full");
 const requireMechanicsChecks = process.argv.includes("--require-mechanics-checks");
 const failsCoverage = requireCoverage && !coverageComplete;
 const failsFull = requireFull && (!full || reviewDue);
-const failsMechanicsChecks = requireMechanicsChecks && checkedNames.size !== review.assessments.length;
+const mechanicsCoverageComplete = checkedNames.size === review.assessments.length;
+const failsMechanicsChecks = requireMechanicsChecks && !mechanicsCoverageComplete;
 if (errors.length || failsCoverage || failsFull || failsMechanicsChecks) {
   process.exitCode = 1;
 }
