@@ -37,6 +37,22 @@
     "community": {
       "name": "December 10 player discussion",
       "url": "https://www.reddit.com/r/Genshin_Impact/comments/1yheag1/daily_questions_megathread_december_10_2026/"
+    },
+    "odette": {
+      "name": "KQM Odette mechanics (7.0)",
+      "url": "https://keqingmains.com/q/odette-quickguide/"
+    },
+    "illuga": {
+      "name": "KQM Illuga mechanics (7.1)",
+      "url": "https://keqingmains.com/q/illuga-quickguide/"
+    },
+    "vodyanitsa": {
+      "name": "KQM Vodyanitsa mechanics (7.1)",
+      "url": "https://keqingmains.com/q/vodyanitsa-quickguide/"
+    },
+    "stygianRecords": {
+      "name": "Stygian community encounter records",
+      "url": "https://stygian.moe/"
     }
   },
   "newCharacters": [
@@ -47,10 +63,7 @@
       "rarity": 5,
       "role": "On-field or off-field damage",
       "note": "His charged-attack and off-field core playstyles have different field-time and talent priorities. A Cryo partner is necessary for Stellar-Conduct. Relative rating not yet assessed.",
-      "sources": [
-        "update",
-        "mitya"
-      ]
+      "sources": ["update", "mitya"]
     },
     {
       "name": "Valeriy",
@@ -59,31 +72,20 @@
       "rarity": 4,
       "role": "Shielding and Electro support",
       "note": "Compare his shield and active-character buffs at the constellation actually owned; his C6 reaction benefits must not be assumed at C0. Relative rating not yet assessed.",
-      "sources": [
-        "update",
-        "valeriy"
-      ]
+      "sources": ["update", "valeriy"]
     }
   ],
   "abyss": {
     "reviewBy": "2026-12-16",
     "title": "Spiral Abyss — November 16 cycle",
-    "description": "Floor 12 first half rewards Lunar-Crystallize; the second half grants Elemental Mastery. Assign a team to each side, not the highest four characters overall. The cycle changes on December 16.",
-    "sources": [
-      "update",
-      "zibai",
-      "linnea",
-      "mitya"
-    ]
+    "description": "Floor 12 first half rewards Lunar-Crystallize; the second half grants Elemental Mastery. Assign a team to each side, not the highest four characters overall. The cycle changes on December 16. Keep eight distinct team slots; prioritize reaction access, energy and survivability before adding vertical investment.",
+    "sources": ["update", "zibai", "linnea", "mitya"]
   },
   "theater": {
     "reviewBy": "2027-01-01",
     "title": "Imaginarium Theater — December season",
-    "description": "Build enough eligible characters to preserve your best carries for difficult acts. Pyro, Hydro and Geo are the required elements. Opening units: Arlecchino, Bennett, Furina, Xingqiu, Navia and Illuga. Special guests: Chasca, Varesa, Kinich and Iansan. Check in-game eligibility and difficulty; do not interpret a low Overall tier as a reason to exclude a useful roster slot.",
-    "sources": [
-      "update",
-      "community"
-    ]
+    "description": "Build enough eligible characters to preserve your best carries for difficult acts. Pyro, Hydro and Geo are the required elements. Opening units: Arlecchino, Bennett, Furina, Xingqiu, Navia and Illuga. Special guests: Chasca, Varesa, Kinich and Iansan. Check in-game eligibility and difficulty; do not interpret a low Overall tier as a reason to exclude a useful roster slot. Fill roster requirements with eligible low-cost units before upgrading another premium carry; prioritize enough independent damage and sustain for later acts.",
+    "sources": ["update", "community"]
   },
   "bosses": {
     "reviewBy": "2026-12-15",
@@ -91,49 +93,21 @@
     "teams": [
       {
         "boss": "Wavebinder: Stormfang",
-        "members": [
-          "Mitya",
-          "Odette",
-          "Valeriy",
-          "Sucrose"
-        ],
+        "members": ["Mitya", "Odette", "Valeriy", "Sucrose"],
         "reason": "Use repeated Electro and Stellar-Conduct damage to counter its Courage and resistance mechanic. Valeriy supplies shielding; choose Mitya's on-field mode. If replacing Sucrose, check energy, reaction uptime and survival.",
-        "sources": [
-          "stygian",
-          "bossCrosscheck",
-          "mitya",
-          "valeriy"
-        ]
+        "sources": ["stygian", "bossCrosscheck", "mitya", "valeriy"]
       },
       {
         "boss": "Emperor of Fire and Iron",
-        "members": [
-          "Neuvillette",
-          "Furina",
-          "Vodyanitsa",
-          "Escoffier"
-        ],
+        "members": ["Neuvillette", "Furina", "Vodyanitsa", "Escoffier"],
         "reason": "Keep reliable Hydro application for the Pyro horns and spawned crabs. Healing supports Furina and recovery; avoid spending these same characters on the other bosses. Adjust for interruption resistance and available healing.",
-        "sources": [
-          "stygian",
-          "bossCrosscheck"
-        ]
+        "sources": ["stygian", "bossCrosscheck"]
       },
       {
         "boss": "Radiant Moongecko",
-        "members": [
-          "Zibai",
-          "Columbina",
-          "Linnea",
-          "Illuga"
-        ],
+        "members": ["Zibai", "Columbina", "Linnea", "Illuga"],
         "reason": "Geo helps break the anchor; healing to full removes the cocoon penalty. Linnea combines sustained Geo utility and recovery, while Zibai needs a usable Hydro aura. Do not substitute a shield alone for the required healing.",
-        "sources": [
-          "stygian",
-          "bossCrosscheck",
-          "zibai",
-          "linnea"
-        ]
+        "sources": ["stygian", "bossCrosscheck", "zibai", "linnea"]
       }
     ]
   },
@@ -146,25 +120,92 @@
         "name": "Zibai",
         "advice": "Consider if you lack a Geo carry and can sustain Hydro and suitable Geo support. Skip or defer if an existing carry already solves that content. Test the rotation before spending on a signature weapon or constellations.",
         "investment": "Prioritize the Skill-driven damage setup and sufficient DEF/CRIT; solve team and Hydro requirements before vertical investment.",
-        "sources": [
-          "wishes",
-          "zibai"
-        ]
+        "sources": ["wishes", "zibai"]
       },
       {
         "name": "Linnea",
         "advice": "Consider if a Lunar-Crystallize team needs off-field damage, Geo support or healing. She is not a universal replacement for every healer; value outside that archetype is more limited.",
         "investment": "Prioritize Skill and level-based DEF. Level Burst for the healing actually needed; Normal Attacks are low priority in the standard off-field role.",
-        "sources": [
-          "wishes",
-          "linnea"
-        ]
+        "sources": ["wishes", "linnea"]
       }
     ],
-    "sources": [
-      "wishes",
-      "zibai",
-      "linnea"
+    "sources": ["wishes", "zibai", "linnea"]
+  },
+  "comparisons": {
+    "reviewBy": "2026-12-16",
+    "title": "Role-based investment comparisons",
+    "assumptions": "5-star C0 without signature; 4-star C6 with an accessible weapon. Use the constellation you actually own for account decisions. Priority is conditional on the named role and a missing team function, not a cross-roster tier. Historical mechanics guides are supporting references, not fresh combat measurements.",
+    "records": [
+      {
+        "name": "Mitya",
+        "baseline": "C0",
+        "context": "Stellar-Conduct damage",
+        "status": "Provisional",
+        "priority": "Conditional core",
+        "reason": "Choose on-field if you need an Electro carry, or tap Skill for off-field value if a carry already occupies field time. Unlike Odette, he fills an Electro slot. Compare both modes with the same Cryo partner before investing vertically.",
+        "investment": "Secure reaction access and EM before optimizing damage stats; talent needs depend on playstyle.",
+        "sources": ["update", "mitya", "odette"]
+      },
+      {
+        "name": "Valeriy",
+        "baseline": "C6; C0 caveat",
+        "context": "Electro Stellar-Conduct protection",
+        "status": "Provisional",
+        "priority": "Conditional support",
+        "reason": "His shield and Electro-focused buff make him a candidate when a team lacks protection. Odette fills the Cryo enabler slot rather than the shield slot. His C6 buff is not available at C0; evaluate the actual shield and rotation before replacing another sustain unit.",
+        "investment": "Build ATK and rotation reliability for his support function; do not chase C6 solely from this comparison.",
+        "sources": ["update", "valeriy", "odette"]
+      },
+      {
+        "name": "Zibai",
+        "baseline": "C0",
+        "context": "Lunar-Crystallize on-field damage",
+        "status": "Mechanics-based editorial",
+        "priority": "Conditional core",
+        "reason": "Prioritize her over an additional off-field Geo unit when the missing slot is an on-field carry. Linnea complements rather than substitutes for her normal rotation. Hydro-incompatible encounters reduce her value.",
+        "investment": "Level Skill first; reach level 90 for DEF and reaction scaling. Normal Attack talent is not a priority for Skill-state damage.",
+        "sources": ["zibai", "linnea"]
+      },
+      {
+        "name": "Linnea",
+        "baseline": "C0",
+        "context": "Lunar-Crystallize sustain and off-field damage",
+        "status": "Mechanics-based editorial",
+        "priority": "Conditional core",
+        "reason": "Prioritize her over another carry if Zibai is already built and the team lacks healing or sustained Geo utility. Her short-field-time role also leaves the carry's rotation intact; the quickswap nuke is a different use case.",
+        "investment": "Develop Skill and level-based DEF; increase Burst healing to the actual survival requirement.",
+        "sources": ["linnea", "zibai"]
+      },
+      {
+        "name": "Illuga",
+        "baseline": "C6",
+        "context": "Lunar-Crystallize and Geo amplification",
+        "status": "Mechanics-based editorial",
+        "priority": "Conditional support",
+        "reason": "Useful when the carry can already trigger Lunar-Crystallize and has sustain. He supplies damage buffs, not independent reaction access or healing. Do not replace Linnea for a healing-required boss merely because both occupy Geo slots.",
+        "investment": "Secure Burst availability and appropriate buff scaling before spending on personal damage; check owned constellations.",
+        "sources": ["illuga", "linnea", "zibai"]
+      },
+      {
+        "name": "Odette",
+        "baseline": "C0",
+        "context": "Cryo access to Stellar-Conduct or Stellar Swirl",
+        "status": "Mechanics-based editorial",
+        "priority": "Conditional core",
+        "reason": "A missing reaction enabler can have greater account value than a second damage dealer. Odette opens both named archetypes; Mitya instead fills Electro damage or support. Do not assume higher-constellation effects at C0.",
+        "investment": "Build for reliable off-field reaction support and damage before optional constellation upgrades.",
+        "sources": ["odette", "mitya"]
+      },
+      {
+        "name": "Vodyanitsa",
+        "baseline": "C0",
+        "context": "Hydro / Cryo sustain and Stellar Swirl support",
+        "status": "Mechanics-based editorial",
+        "priority": "Conditional support",
+        "reason": "Choose when healing and compatible damage buffs are missing. Unlike Odette she does not unlock Stellar Swirl; Hydro application may disrupt the reaction pattern. Check Cryo uptime before combining them.",
+        "investment": "Prioritize Skill and character level for support; avoid high Burst investment unless the chosen rotation warrants it.",
+        "sources": ["vodyanitsa", "odette"]
+      }
     ]
   }
 }

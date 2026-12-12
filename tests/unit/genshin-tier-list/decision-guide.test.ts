@@ -5,6 +5,7 @@ import snapshot from "../../../src/modules/genshin-tier-list/archived-snapshots/
 import evidence from "../../../data/editorial/genshin-impact/7.1/evidence.json";
 import master from "../../../data/editorial/genshin-impact/7.1/character-master.json";
 import { presentArchivedCharacters } from "../../../src/modules/genshin-tier-list/archive-presentation";
+import { decisionReviewStatus } from "../../../src/modules/genshin-tier-list/decision-review-status";
 import type { Character } from "../../../src/modules/genshin-tier-list/characters";
 
 describe("Genshin dated player decisions and archived evidence", () => {
@@ -61,6 +62,7 @@ describe("Genshin dated player decisions and archived evidence", () => {
       data.abyss,
       data.theater,
       ...data.bosses.teams,
+      ...data.comparisons.records,
       ...data.pulls.options,
       data.pulls,
     ];
@@ -70,7 +72,20 @@ describe("Genshin dated player decisions and archived evidence", () => {
     }
     for (const source of Object.values(data.sourceLinks))
       expect(new URL(source.url).protocol).toBe("https:");
-    for (const record of [data.abyss, data.theater, data.bosses, data.pulls])
+    for (const record of [data.abyss, data.theater, data.bosses, data.comparisons, data.pulls])
       expect(record.reviewBy > data.reviewedOn).toBe(true);
+  });
+  it("keeps role comparisons conditional and marks review checkpoints without a live API", () => {
+    expect(data.comparisons.records).toHaveLength(7);
+    expect(new Set(data.comparisons.records.map((record) => record.name)).size).toBe(7);
+    expect(data.comparisons.records.filter((record) => record.status === "Provisional")).toHaveLength(
+      2,
+    );
+    expect(data.comparisons.records.every((record) => record.priority.startsWith("Conditional"))).toBe(
+      true,
+    );
+    expect(decisionReviewStatus("2026-12-16", "2026-12-15")).toBe("dated");
+    expect(decisionReviewStatus("2026-12-16", "2026-12-16")).toBe("review-due");
+    expect(decisionReviewStatus("2026-12-16", "2026-12-17")).toBe("review-due");
   });
 });
