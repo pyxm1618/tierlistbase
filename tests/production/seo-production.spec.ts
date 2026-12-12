@@ -128,7 +128,7 @@ test("WoW production SEO keeps the approved registry and structured data contrac
   if (wow.class !== "public_indexable") throw new Error("WoW route must remain indexable");
   expect(wow.primaryKeyword).toBe("wow tier list");
   expect(wow.secondaryKeywords).toContain("wow forever tier list");
-  expect(wow.title).toBe("WoW Tier List – WoW Forever Dungeon Spec Rankings");
+  expect(wow.title).toBe("WoW Tier List – WoW Forever Level 60 & Spec Rankings");
   expect(wow.h1).toBe("WoW Tier List");
 
   await page.goto("/wow-forever/tier-list", { waitUntil: "networkidle" });
@@ -249,13 +249,27 @@ test("production legal surfaces remain noindex and outside the sitemap", async (
   }
 });
 
-test("WoW query filters preserve the base canonical and fixed Beta scope", async ({ page }) => {
+test("WoW query filters preserve the base canonical, live Level 60 guide and isolated Beta scope", async ({
+  page,
+}) => {
   await page.goto("/wow-forever/tier-list");
   const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
   expect(canonical).toBeTruthy();
   await page.goto("/wow-forever/tier-list?role=tank&mode=pvp&level=60&build=old");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical!);
   await expect(page.locator("h1")).toHaveText("WoW Tier List");
-  await expect(page.locator("main")).toContainText("Level 30 Beta");
-  await expect(page.locator("main")).not.toContainText("Level 60");
+
+  // Live Phase 2 Level 60 section exists independently from the frozen Beta board.
+  const liveGuide = page.locator("[data-wow-live-guide]");
+  await expect(liveGuide).toBeVisible();
+  await expect(liveGuide).toContainText("Level 60");
+
+  // Archived Beta context and workspace stay strictly locked to Level 30 Beta without query bleed.
+  const betaContext = page.locator('section[aria-labelledby="wow-context-heading"]');
+  const betaWorkspace = page.locator("[data-wow-workspace]");
+  await expect(betaContext).toContainText("30 Beta");
+  await expect(betaContext).not.toContainText("PvP");
+  await expect(betaWorkspace).toContainText("Level 30 Beta");
+  await expect(betaWorkspace).not.toContainText("Level 60");
+  await expect(betaWorkspace).not.toContainText("PvP");
 });

@@ -647,6 +647,415 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
 }
+.liveGuide {
+  padding: 18px;
+  margin-top: 14px;
+  border: 1px solid #357ca5;
+  border-radius: 10px;
+  background: #071724;
+}
+.liveGuide h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+  color: #ffe1a2;
+}
+.liveGuide details {
+  padding: 10px 12px;
+  border: 1px solid #34536c;
+  border-radius: 5px;
+}
+.liveGuide summary {
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.page .liveGuide a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.liveGuide p {
+  font-size: 12px;
+  color: #c5d3df;
+}
+.liveClassGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+.liveGuideTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px 18px;
+  margin-bottom: 12px;
+}
+.liveSourceLinks {
+  margin: 0;
+  white-space: normal;
+}
+.liveStatusStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.liveStatusItem {
+  border: 1px solid #2e536d;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #0a1f30;
+}
+.liveStatusItem strong {
+  display: block;
+  font-size: 12px;
+  color: #ffe1a2;
+  margin-bottom: 4px;
+}
+.liveStatusItem p {
+  margin: 0;
+  font-size: 11px;
+  color: #c8d8e6;
+}
+.liveTabBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid #3c6079;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.liveTabBtn {
+  padding: 8px 14px;
+  border: 1px solid #3c627a;
+  border-radius: 6px;
+  background: #091d2d;
+  color: #e8f1fc;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.liveTabBtn[aria-pressed="true"] {
+  border-color: #dfae4f;
+  background: #463619;
+  color: #ffe2a4;
+}
+.liveBoardPanel,
+.liveSubPanel {
+  display: block !important;
+}
+.livePanelHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+.livePanelHeader h3,
+.liveSubPanel h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #ffe1a2;
+}
+.livePanelHeader p {
+  margin: 0;
+  max-width: 780px;
+}
+.liveLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.badgeLog,
+.badgeEditorial,
+.badgeUnrated,
+.badgePending {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+.badgeLog {
+  background: #103229;
+  border-color: #2f7d64;
+  color: #a9f4d7;
+}
+.badgeEditorial {
+  background: #2f2345;
+  border-color: #775ea8;
+  color: #e3d4ff;
+}
+.badgeUnrated {
+  background: #152b40;
+  border-color: #467294;
+  color: #cce6ff;
+}
+.badgePending {
+  background: #2b3440;
+  border-color: #67788d;
+  color: #dde5ef;
+}
+.liveControlsBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.liveControlGroup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.liveToggleBtn {
+  padding: 7px 12px;
+  border: 1px solid #3b6279;
+  border-radius: 5px;
+  background: #081a28;
+  color: #e8f1fc;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.liveToggleBtn[aria-pressed="true"] {
+  border-color: #e2b355;
+  background: #463619;
+  color: #ffe2a4;
+}
+.liveBoardBody {
+  display: grid;
+  gap: 12px;
+}
+.liveScopeMeta {
+  border: 1px solid #2b4e68;
+  border-radius: 8px;
+  background: #091c2c;
+  padding: 12px 14px;
+}
+.liveScopeMeta h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: #f6d992;
+}
+.liveScopeMeta > div > p {
+  margin: 0 0 10px;
+}
+.liveScopeFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 0 0 10px;
+}
+.liveScopeFacts dt {
+  font-size: 11px;
+  color: #b4c8d9;
+}
+.liveScopeFacts dd {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #edf3fa;
+}
+.liveCaveat {
+  margin: 0;
+  font-size: 11px;
+  color: #c1d1e0;
+}
+.liveFilterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.liveSelectLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #d6e3ef;
+}
+.liveSelectLabel select {
+  background: #091d2d;
+  color: #edf3fa;
+  border: 1px solid #3f6780;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.liveRuleSummary {
+  font-size: 11px;
+  color: #c5d4e2;
+  margin-left: auto;
+}
+.liveMetricList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.liveMetricCard {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #31526b;
+  border-radius: 7px;
+  background: #0a1f30;
+  overflow-wrap: anywhere;
+}
+.liveRowHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.liveTierBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-weight: 800;
+  font-size: 13px;
+  background: #253445;
+  color: #e4ebf5;
+  border: 1px solid #51687e;
+}
+.liveTierBadge[data-tier="S"] {
+  background: #5b182c;
+  border-color: #c44a6a;
+  color: #ffb0c3;
+}
+.liveTierBadge[data-tier="A"] {
+  background: #543714;
+  border-color: #b77f31;
+  color: #ffd890;
+}
+.liveTierBadge[data-tier="B"] {
+  background: #473e15;
+  border-color: #a69538;
+  color: #fff0ad;
+}
+.liveTierBadge[data-tier="C"] {
+  background: #0d4b3f;
+  border-color: #2f967f;
+  color: #9df7dc;
+}
+.liveSpecName {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.liveSpecName strong {
+  font-size: 13px;
+  color: #ffffff;
+}
+.liveSpecName small {
+  font-size: 11px;
+  color: #bdd0e0;
+}
+.liveRowStats {
+  margin-left: auto;
+  text-align: right;
+  display: grid;
+  gap: 2px;
+  font-size: 11px;
+  color: #c7d8e8;
+}
+.liveRowStats strong {
+  font-size: 12px;
+  color: #f6d992;
+}
+.liveRowDetail {
+  padding: 6px 8px !important;
+  border: 1px solid #2b4a62 !important;
+  background: #071624;
+}
+.liveRowDetail p {
+  margin: 6px 0 0;
+}
+.liveCohortHeading {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #f6d992;
+}
+.livePartialSection {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed #40637d;
+}
+.livePartialSection > p {
+  margin: 0 0 10px;
+}
+.liveCoverageBreakdown {
+  margin: 0;
+  font-size: 11px;
+  color: #bdd0e0;
+}
+.liveExcludedBox {
+  border: 1px solid #3b5367;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #091927;
+  font-size: 11px;
+  color: #c5d4e2;
+}
+.liveEditorialSection {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #32526a;
+}
+.liveEditorialSection h4,
+.liveRaceSection h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: #ffe1a2;
+}
+.liveRoleCard {
+  border: 1px solid #34536c;
+  border-radius: 6px;
+  background: #091d2e;
+  padding: 12px;
+}
+.liveRoleCard h4,
+.liveRoleCard h5 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #ffffff;
+}
+.liveRoleFocus {
+  color: #f6d992 !important;
+  font-weight: 600;
+  margin: 0 0 8px !important;
+}
+.liveRoleCard p {
+  margin: 4px 0;
+}
+.liveAttribution {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+.liveEndgameFooter {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #2d4c63;
+}
+.liveRaceSection {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #32526a;
+}
+.liveRaceHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
 .methodology details {
   padding: 12px;
   border: 1px solid #34536c;
@@ -656,6 +1065,10 @@
   font-size: 12px;
   cursor: pointer;
   font-weight: 600;
+}
+.page .methodology a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .methodology p {
   font-size: 12px;
@@ -830,6 +1243,21 @@
   }
   .methodology > div {
     grid-template-columns: 1fr;
+  }
+  .liveGuide {
+    padding: 12px;
+  }
+  .liveStatusStrip,
+  .liveScopeFacts,
+  .liveMetricList {
+    grid-template-columns: 1fr;
+  }
+  .liveRowStats {
+    margin-left: 0;
+    text-align: left;
+  }
+  .liveRuleSummary {
+    margin-left: 0;
   }
   .performance dd {
     font-size: 19px;

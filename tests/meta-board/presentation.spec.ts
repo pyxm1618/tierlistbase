@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { seedWowPresentationFixtures } from "./wow-fixtures";
 
-// Scope changed from the old generic PvP/Overall/Level-60 board to the approved Dungeon/30 page.
+// Keep the Beta Dungeon/30 board isolated from the new live leveling guide.
 // Preserve SSR, context isolation, unknown states, responsive and full drawer accessibility coverage.
 test.beforeAll(seedWowPresentationFixtures);
 test("SSR contains default dungeon ranking and modules in order without foreign data", async ({
@@ -27,9 +27,6 @@ test("SSR contains default dungeon ranking and modules in order without foreign 
     "FOREIGN EVIDENCE",
     "Community Data",
     "sources agree",
-    "Level 60",
-    "Best for New Players",
-    "Strong for Leveling",
   ])
     expect(html).not.toContain(text);
   const order = [
@@ -45,6 +42,48 @@ test("SSR contains default dungeon ranking and modules in order without foreign 
   await expect(page.getByRole("button", { name: /Arms Warrior, DPS, S tier/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /Frost Mage, DPS, Pending tier/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /Agree|Disagree|Vote/ })).toHaveCount(0);
+});
+test("live Level 60 boards, leveling tiers, race availability and PvP work cleanly separate from archive", async ({
+  page,
+}) => {
+  await page.goto("/wow-forever/tier-list");
+  const guide = page.locator("[data-wow-live-guide]");
+  await expect(guide).toBeVisible();
+  await expect(guide).toContainText("Level 55-60 Core Dungeons · Standard");
+  await expect(guide).toContainText("Elemental Shaman");
+
+  // Switch live board to Raid DPS and verify Standard vs Boss-Only scope toggle
+  await guide.getByRole("button", { name: "Level 60 Raids", exact: true }).click();
+  await expect(guide).toContainText("Level 60 Raids (10/20/40-Player) · Standard");
+  await expect(guide).toContainText("Assassination Rogue");
+  await guide.getByRole("button", { name: "Boss-Target Damage (Excl. Adds)", exact: true }).click();
+  await expect(guide).toContainText("Level 60 Raids (10/20/40-Player) · Boss-Only");
+
+  // Switch live board to Tank and verify descriptive DTPS + Mechanic Editorial separation
+  await guide.getByRole("button", { name: "Tank", exact: true }).click();
+  await expect(guide).toContainText("Raid Tank Mechanic Editorial Evaluation");
+  await expect(guide).toContainText("Lower DTPS does not equal a stronger tank");
+
+  // Switch live board to Healer and verify descriptive HPS + separate partial Discipline Priest
+  await guide.getByRole("button", { name: "Healer", exact: true }).click();
+  await expect(guide).toContainText("Raid Healer Mechanic Editorial Evaluation");
+  await expect(guide).toContainText("Partial Coverage · Excluded from Main Rank");
+
+  // Switch to Class, Leveling & Races view
+  await guide.getByRole("button", { name: "Class, Leveling & Races", exact: true }).click();
+  await expect(guide).toContainText("not measured speed");
+  await expect(guide.getByText("Hunter · Beast Mastery", { exact: true })).toBeVisible();
+  await guide.getByText("Hunter · Beast Mastery", { exact: true }).click();
+  await expect(guide).toContainText("After obtaining a pet");
+  await expect(guide).toContainText("Skyborne requires a Heroic Pack");
+
+  // Switch to PvP Objectives view
+  await guide.getByRole("button", { name: "PvP Objectives (Unrated)", exact: true }).click();
+  await expect(guide).toContainText("PvP Objectives · Unrated");
+  await expect(guide).toContainText("Flag carrying and escape");
+
+  // Archived Beta section remains strictly Level 30 Beta
+  await expect(page.locator("#wow-context-heading").locator("..")).toContainText("30 Beta");
 });
 test("role links navigate real contexts and isolate spec performance, evidence and history", async ({
   page,
@@ -114,7 +153,9 @@ test("unsupported query dimensions cannot introduce another scope and invalid ro
 }) => {
   await page.goto("/wow-forever/tier-list?mode=pvp&level=60&build=historical");
   await expect(page.getByRole("button", { name: /Arms Warrior, DPS/ })).toBeVisible();
-  await expect(page.locator("main")).not.toContainText(/Level 60|Historical|PvP|FOREIGN/);
+  await expect(page.locator("#wow-context-heading").locator("..")).not.toContainText(/PvP|FOREIGN/);
+  await expect(page.locator("#wow-context-heading").locator("..")).toContainText("30 Beta");
+  await expect(page.locator("main")).not.toContainText("FOREIGN");
   await page.goto("/wow-forever/tier-list?role=unknown");
   await expect(
     page.getByText("No recorded data for this Ranking Context.", { exact: false }),
