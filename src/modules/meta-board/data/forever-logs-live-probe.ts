@@ -89,6 +89,7 @@ export async function probeForeverLogs(input: {
     retrievedAt: retrievedAt.toISOString(),
     phase: { number: phase.id, name: phase.name },
     locations,
+    selectedLocation: input.location ?? null,
     samples,
     publicationEligible: false as const,
     limitation: "Discovery only: no verified level cap, role map, patch separation or ranks.",

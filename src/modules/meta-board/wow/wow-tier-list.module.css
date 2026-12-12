@@ -652,6 +652,19 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   gap: 9px;
 }
+.liveMetricList {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.liveMetricList li {
+  display: grid;
+  gap: 3px;
+  padding: 8px;
+  border-bottom: 1px solid #34536c;
+  overflow-wrap: anywhere;
+}
 .methodology details {
   padding: 12px;
   border: 1px solid #34536c;

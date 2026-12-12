@@ -14,6 +14,7 @@ import {
   wowEligibleRaces,
 } from "./live-decision-data";
 import styles from "./wow-tier-list.module.css";
+import { WowLivePerformanceView } from "./live-performance-view";
 
 function EvidenceLinks({ sources }: { sources: readonly (keyof typeof WOW_LIVE_SOURCES)[] }) {
   return (
@@ -132,6 +133,7 @@ export function WowLiveDecisionGuide() {
         );
       })}
       <EndgameRoleGuide />
+      <WowLivePerformanceView />
       <h3>Preparing for endgame</h3>
       <p>
         Near-cap dungeon examples: {WOW_LIVE_DUNGEON_EXAMPLES.join(", ")}.{" "}
@@ -156,7 +158,7 @@ export function WowLiveDecisionGuide() {
       <p>
         <a href={WOW_LIVE_SOURCES.warcraftLogs}>Warcraft Logs</a> is an external reference only.
       </p>
-      <p>Live endgame grades remain pending. Archival scores are not substitutes.</p>
+      <p>Archival scores are not substitutes for level-60 comparisons.</p>
     </section>
   );
 }

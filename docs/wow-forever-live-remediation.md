@@ -64,3 +64,42 @@ Provider phase alone does not establish level cap, patch window or eligible role
   never route live data into the frozen Beta archive.
 - Complete exact-head CI, independent product/data/code Audit 2 and owner merge,
   then Main/production verification. This in-progress change is not MERGE SAFE.
+
+## Reviewed snapshot production
+
+A local, offline builder now accepts a reviewed scope plus one real diagnostic
+receipt per selected location. It rejects mismatched phase, query, time, mode,
+unreviewed role taxonomy, repeated observations and incomplete receipt sets.
+Review each eligible and explicitly excluded spec; never infer the taxonomy
+from the metric alone. A raid location must be a verified encounter, not a
+whole raid aggregate. The current provider contract may not expose these
+encounters or the required cap-specific scope. In that case leave that board
+empty rather than guessing.
+
+```bash
+bun scripts/build-wow-live-board.ts /private/review-and-probes.json > /tmp/wow-board.json
+```
+
+Input: an object with `review` and `probes`. Review fields:
+`mode` dungeon/raid; `role` dps/tank/healer; exact `phase` number/name;
+`levelCap` 60; `checkedAt` UTC ISO; `officialSourceUrl`; `scopeReason`;
+`locationKind` dungeon/raid-encounter; exact `locations` (at least two);
+`eligibleSpecs` and `excludedSpecs` in Class::Spec form;
+`sourceTermsReviewed` and `scopeVerified` true only after actual review.
+Use complete outputs from the updated diagnostic as the probes; preserve them
+privately. No raw log or per-location median table is committed.
+
+Compare the same full-coverage cohort with an equal weight per location.
+Minimum five parses per location and twenty total; these are conservative
+product thresholds, not a claim of statistical significance. DPS bands are
+relative output, not overall PvE strength. HPS and DTPS are descriptive only.
+The builder labels phase-wide aggregates explicitly; it does not claim that
+retrieval time is a post-hotfix combat window. If phase-wide data mixes patches,
+review whether it is useful or withhold the board. No invented time filters.
+
+After content review, place each accepted derived board in the JSON array at
+`src/modules/meta-board/wow/live-performance-snapshots.json`, one per mode/role,
+then run targeted tests and exact-head CI. The checked-in array is deliberately
+empty until genuine data is accepted. The page already renders each available
+board and explicit Pending states. All changed patch or scope contexts require
+a new review and regenerated snapshot, not copying previous grades.

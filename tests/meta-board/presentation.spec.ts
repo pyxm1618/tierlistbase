@@ -54,6 +54,8 @@ test("live leveling grades, race restrictions and pending endgame are distinct f
   await expect(guide).toContainText("After obtaining a pet");
   await expect(guide).toContainText("Skyborne requires a Heroic Pack");
   await expect(guide.getByText("Level 60 raids · Pending", { exact: true })).toBeVisible();
+  await expect(guide.getByText("Dungeon DPS · Pending", { exact: true })).toBeVisible();
+  await expect(guide.getByText("Raid HEALER · Pending", { exact: true })).toBeVisible();
   await expect(page.locator("#wow-context-heading").locator("..")).toContainText("30 Beta");
 });
 test("role links navigate real contexts and isolate spec performance, evidence and history", async ({

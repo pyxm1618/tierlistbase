@@ -84,6 +84,7 @@ export default async function WowForeverTierListPage({ searchParams }: PageProps
             <h1 id="wow-unavailable-heading">{route.h1}</h1>
             <p role="status">WoW ranking data is currently unavailable. Please try again later.</p>
           </section>
+          <WowLiveDecisionGuide />
         </main>
       </div>
     );
