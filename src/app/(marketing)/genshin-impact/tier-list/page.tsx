@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { routeRegistry } from "@/config/routes.config";
 import {
   buildVersionReview,
+  decisionTransitionStatus,
   versionReview,
   loadGenshinData,
   GenshinChanges,
@@ -67,7 +68,11 @@ export default async function GenshinImpactTierListPage() {
     );
   const { data } = result;
   const reviewCharacters = data.version === "7.1" ? buildVersionReview(data.characters) : null;
-  const reviewDue = new Date().toISOString() >= versionReview.reviewByUtc;
+  const reviewDue =
+    decisionTransitionStatus(
+      { earliestEndUtc: versionReview.reviewByUtc, latestEndUtc: versionReview.reviewByUtc },
+      new Date().toISOString(),
+    ) !== "dated";
   const reviewLabel = `${versionReview.version} editorial review`;
   const reviewHeading = `Version ${versionReview.version} Editorial Review`;
   const archiveHeading = `Version ${data.version} Archive`;
