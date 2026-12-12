@@ -110,5 +110,7 @@ describe("WoW reviewed live performance", () => {
     board.rows[0]!.tier = "S";
     expect(() => parseWowLiveBoards([board])).toThrow("Grade without evidence");
     expect(() => parseWowLiveBoards([board, board])).toThrow("Duplicate public mode/role");
+    const raw = { ...buildWowLiveBoard(fixture(), now), probes: fixture().probes };
+    expect(() => parseWowLiveBoards([raw])).toThrow();
   });
 });

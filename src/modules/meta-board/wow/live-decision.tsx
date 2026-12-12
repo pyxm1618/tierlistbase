@@ -7,10 +7,10 @@ import {
   WOW_LEVELING_EVALUATIONS,
   WOW_LEVELING_TIERS,
   WOW_LIVE_DUNGEON_EXAMPLES,
-  WOW_LIVE_PERFORMANCE_STATUS,
   WOW_LIVE_RAIDS,
   WOW_LIVE_REVIEWED_AT,
   WOW_LIVE_SOURCES,
+  WOW_PVP_DECISIONS,
   wowEligibleRaces,
 } from "./live-decision-data";
 import styles from "./wow-tier-list.module.css";
@@ -65,9 +65,9 @@ function LevelingCard({ wowClass }: { wowClass: WowClass }) {
 function EndgameRoleGuide() {
   return (
     <>
-      <h3>Choosing a tank or healer</h3>
+      <h3>Choosing an endgame specialization</h3>
       <p>Mechanic-based comparisons, not ranked performance or a complete provider taxonomy.</p>
-      {(["Tank", "Healer"] as const).map((role) => {
+      {(["DPS", "Tank", "Healer"] as const).map((role) => {
         const decisions = WOW_ENDGAME_ROLE_DECISIONS.filter((entry) => entry.role === role);
         return (
           <section key={role} aria-label={`${role} decisions`}>
@@ -143,11 +143,21 @@ export function WowLiveDecisionGuide() {
         Level 60 raids opened December 9: {raidSummary}.{" "}
         <a href={WOW_LIVE_SOURCES.raids}>Raid overview and attunement</a>.
       </p>
-      <div>
-        {WOW_LIVE_PERFORMANCE_STATUS.map((entry) => (
-          <details key={entry.mode}>
-            <summary>{`${entry.mode} · ${entry.status}`}</summary>
-            <p>{entry.reason}</p>
+      <h3>PvP objectives · Unrated</h3>
+      <p>
+        The December survivability changes increased health and recovery. Choose for the
+        battleground objective and team, not one universal class grade.
+      </p>
+      <p>
+        <a href={WOW_LIVE_SOURCES.pvpPatch}>Official balance changes</a> ·{" "}
+        <a href={WOW_LIVE_SOURCES.pvpGuides}>Class mechanics reference</a>
+      </p>
+      <div className={styles.liveClassGrid}>
+        {WOW_PVP_DECISIONS.map((entry) => (
+          <details key={entry.objective}>
+            <summary>{entry.objective}</summary>
+            <p>{entry.choice}</p>
+            <p>{entry.condition}</p>
           </details>
         ))}
       </div>

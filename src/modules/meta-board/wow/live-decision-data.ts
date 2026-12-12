@@ -6,20 +6,24 @@ export const WOW_LIVE_REVIEWED_AT = "2026-12-12";
 export const WOW_LIVE_SOURCES = {
   classes:
     "https://news.blizzard.com/en-us/article/24304075/create-the-hero-you-want-to-be-in-world-of-warcraft-forever",
-  launch:
-    "https://worldofwarcraft.blizzard.com/en-us/news/24315820/world-of-warcraft-forever-now-live",
+  launch: "https://news.blizzard.com/en-gb/article/24315820/world-of-warcraft-forever-now-live",
   dungeons: "https://worldofwarcraft.blizzard.com/en-us/news/24301455",
   raids:
-    "https://worldofwarcraft.blizzard.com/en-us/news/24303009/resumen-de-las-bandas-de-world-of-warcraft-forever-ubicaciones-tama%C3%B1o-de-las-bandas-y-armonizaci%C3%B3n",
+    "https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live",
   hotfixes:
     "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-10-2026",
   levelingPatch: "https://maxdps.com/forever/patch-notes/2026-12-11",
   clientGuides: "https://foreverwow.com/class-guides/",
+  talentChanges: "https://foreverwow.com/class-changes/",
+  pvpPatch:
+    "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-10-2026",
+  pvpGuides: "https://wowhonor.com/guides/classes/",
+  simulation: "https://github.com/wowsims/forever",
   petFeedback: "https://us.forums.blizzard.com/en/wow/t/hunter-community-pulse-128/2443838",
   raceAccess:
-    "https://worldofwarcraft.blizzard.com/en-us/news/24315643/regresa-a-azeroth-en-world-of-warcraft-forever",
+    "https://news.blizzard.com/en-us/article/24315643/return-to-azeroth-in-world-of-warcraft-forever",
   classTuning:
-    "https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-%E2%80%93-december-4-7/2438971",
+    "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026",
   leveling: "https://overgear.com/guides/wow-forever/best-leveling-class/",
   playerExperience:
     "https://www.reddit.com/r/wowforever/comments/1yif46f/some_notes_on_early_leveling_with_different/",
@@ -294,7 +298,7 @@ export const WOW_LEVELING_DEFINITIONS: Readonly<Record<LevelingTier, string>> = 
 };
 
 type EndgameRoleDecision = {
-  readonly role: "Tank" | "Healer";
+  readonly role: "DPS" | "Tank" | "Healer";
   readonly spec: string;
   readonly dungeon: string;
   readonly raid: string;
@@ -304,6 +308,172 @@ type EndgameRoleDecision = {
 
 // Functional comparisons from class mechanics. No implied ordering or measured grades.
 export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
+  {
+    role: "DPS",
+    spec: "Balance Druid",
+    dungeon: "Ranged spell damage and control let you contribute when melee access is limited.",
+    raid: "Compare sustained spell uptime with fights that require frequent movement.",
+    limit:
+      "Mana use and the revised Eclipse and Dreamstate talents matter; do not use Classic-era assumptions.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Feral Druid (Cat)",
+    dungeon: "Mobile melee damage and access to forms suit changing pack situations.",
+    raid: "Consider melee uptime and the loss of damage while using defensive or support forms.",
+    limit: "A cat build is not a bear tank evaluation; gear and talent differences matter.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Beast Mastery Hunter",
+    dungeon: "A pet can maintain pressure while the player manages range and traps.",
+    raid: "Check pet uptime and survival as well as player damage in boss mechanics.",
+    limit: "December pet hit, damage and health fixes make pre-fix comparisons unreliable.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Marksmanship Hunter",
+    dungeon: "Ranged direct damage is useful when targets must be reached from a distance.",
+    raid: "Account for movement and line of sight when comparing direct ranged output.",
+    limit: "Petless and pet-based builds must not be pooled as identical configurations.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Survival Hunter",
+    dungeon: "Traps and close-range tools suit a group that can maintain controlled packs.",
+    raid: "Compare melee and ranged configurations separately on bosses.",
+    limit:
+      "Recent trap fixes and damage tuning affect the evidence; avoid treating all Survival builds alike.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Arcane Mage",
+    dungeon: "Timed spell bursts can help with priority targets in short pulls.",
+    raid: "Choose sustained or burst sequences around movement and fight length.",
+    limit: "Mana constraints and recovery opportunities affect repeatable output.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Fire Mage",
+    dungeon: "Direct spell damage and target switching can help focus dangerous enemies.",
+    raid: "Consider windows for sustained damage, critical effects and boss movement.",
+    limit: "Do not transfer optimized single-target simulations directly to multi-target runs.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Frost Mage",
+    dungeon: "Range and slows can reduce pressure on the party during controlled pulls.",
+    raid: "Assess boss susceptibility to control separately from raw spell damage.",
+    limit: "Defensive and control value does not imply the highest raid DPS.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Retribution Paladin",
+    dungeon: "Melee damage comes with blessings and situational defensive support.",
+    raid: "Consider available blessings, melee uptime and the needs of the raid.",
+    limit: "December tuning changed damage and threat-related effects; avoid old Beta grades.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Shadow Priest",
+    dungeon:
+      "Sustained Shadow pressure is useful where targets live long enough for periodic damage.",
+    raid: "Shadow effects and support value depend on the encounter and the group's composition.",
+    limit: "December Shadow tuning changes the comparison; mana remains a consideration.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Assassination Rogue",
+    dungeon: "Poisons and focused attacks suit durable priority targets.",
+    raid: "Compare poison uptime and target switches on each boss.",
+    limit: "December Rogue damage tuning invalidates simple launch-week carryover.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Combat Rogue",
+    dungeon: "Weapon-focused attacks and interrupts support controlled melee pulls.",
+    raid: "Assess sustained melee uptime and weapon availability.",
+    limit: "Weapon upgrades and the duration of each target can change results.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Subtlety Rogue",
+    dungeon: "Stealth-based opening tools help select and control priority targets.",
+    raid: "Compare sustained boss uptime rather than only opening burst.",
+    limit: "Different opener opportunities and December tuning require separate evidence.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Elemental Shaman",
+    dungeon:
+      "Ranged spell attacks and totems support parties that can remain within effective range.",
+    raid: "Consider spell uptime, mana and the group's elemental support needs.",
+    limit: "December Elemental mana and cooldown changes affect sustained performance.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Enhancement Shaman",
+    dungeon: "Melee weapon damage and totems fit parties with reliable melee access.",
+    raid: "Assess weapon-dependent output, movement and party utility together.",
+    limit:
+      "December spell changes require fresh data; do not infer strength from old weapon builds.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Affliction Warlock",
+    dungeon: "Periodic damage suits longer pulls with multiple durable targets.",
+    raid: "Compare damage-over-time uptime on bosses and target transitions.",
+    limit: "Short-lived targets and movement change the value of long-duration effects.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Demonology Warlock",
+    dungeon:
+      "A demon offers continuing pressure while the player handles control or repositioning.",
+    raid: "Compare both demon and player uptime on encounters with movement.",
+    limit: "Pet mechanics and survival must be part of any comparable build assumptions.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Destruction Warlock",
+    dungeon: "Direct spell damage supports focused priority targets.",
+    raid: "Consider spell uptime and mana across the encounter length.",
+    limit: "Burst potential is not a substitute for measured sustained performance.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Arms Warrior",
+    dungeon: "A two-handed weapon and stance tools suit targeted melee pressure.",
+    raid: "Evaluate melee uptime, weapon quality and the encounter's damage opportunities.",
+    limit: "Rage availability and weapon investment materially change output.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
+  {
+    role: "DPS",
+    spec: "Fury Warrior",
+    dungeon: "Repeated weapon attacks reward reliable contact with enemies.",
+    raid: "Assess sustained uptime and equipment before comparing melee builds.",
+    limit: "Do not compare well-equipped dual-weapon builds with ordinary leveling gear.",
+    sources: ["clientGuides", "talentChanges", "classTuning"],
+  },
   {
     role: "Tank",
     spec: "Protection Warrior",
@@ -369,3 +539,26 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     sources: ["classes", "clientGuides", "healerMechanics"],
   },
 ];
+
+export const WOW_PVP_DECISIONS = [
+  {
+    objective: "Flag carrying and escape",
+    choice: "Consider Druid forms or other mobility and recovery tools.",
+    condition: "Practice route and healer coordination; mobility does not guarantee a capture.",
+  },
+  {
+    objective: "Defending an objective",
+    choice: "Consider Rogue stealth and interrupts, or Hunter traps and ranged pressure.",
+    condition: "Control and delaying a capture can matter more than the damage meter.",
+  },
+  {
+    objective: "Team-fight pressure",
+    choice: "Compare Mage control, Warlock periodic pressure and melee uptime.",
+    condition: "Your group's control, dispels and target calls matter more than a duel result.",
+  },
+  {
+    objective: "Supporting a group",
+    choice: "Consider Priest shields, Paladin defensive support and mobile healing choices.",
+    condition: "Test range, protection, mana and coordination with the team's intended objective.",
+  },
+] as const;

@@ -32,9 +32,9 @@ describe("WoW live source discovery", () => {
     const request = probeForeverLogs({ apiKey: fixtureCredential, fetcher: ambiguous });
     await expect(request).rejects.toThrow("exactly one active phase");
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ phases: [active] }));
-    await expect(
-      probeForeverLogs({ apiKey: fixtureCredential, fetcher, location: "Other dungeon" }),
-    ).rejects.toThrow("absent from the active phase");
+    const location = "Other dungeon";
+    const unknown = probeForeverLogs({ apiKey: fixtureCredential, fetcher, location });
+    await expect(unknown).rejects.toThrow("absent from the active phase");
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
@@ -93,12 +93,12 @@ describe("WoW live source discovery", () => {
   });
 
   it("rejects mismatched statistics rather than producing a candidate rank", async () => {
-    const fetcher = vi.fn<typeof fetch>()
-      .mockResolvedValueOnce(Response.json({ phases: [active] }))
-      .mockResolvedValueOnce(Response.json({ success: true, metric: "avg_dps", phase: 99 }));
-    await expect(
-      probeForeverLogs({ apiKey: fixtureCredential, fetcher, location: "Test dungeon" }),
-    ).rejects.toThrow("context validation");
+    const fetcher = vi.fn<typeof fetch>();
+    fetcher.mockResolvedValueOnce(Response.json({ phases: [active] }));
+    fetcher.mockResolvedValueOnce(Response.json({ success: true, metric: "avg_dps", phase: 99 }));
+    const location = "Test dungeon";
+    const request = probeForeverLogs({ apiKey: fixtureCredential, fetcher, location });
+    await expect(request).rejects.toThrow("context validation");
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
 });

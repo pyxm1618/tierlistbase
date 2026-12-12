@@ -1,5 +1,8 @@
 import { readFile } from "node:fs/promises";
-import { buildWowLiveBoard, parseWowLiveBoards } from "../src/modules/meta-board/wow/live-performance";
+import {
+  buildWowLiveBoard,
+  parseWowLiveBoards,
+} from "../src/modules/meta-board/wow/live-performance";
 
 const path = process.argv[2];
 if (!path || process.argv.length !== 3) {

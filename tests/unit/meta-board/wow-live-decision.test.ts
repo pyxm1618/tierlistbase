@@ -7,6 +7,7 @@ import {
   WOW_LEVELING_EVALUATIONS,
   WOW_LEVELING_TIERS,
   WOW_LIVE_PERFORMANCE_STATUS,
+  WOW_PVP_DECISIONS,
   WOW_LIVE_RAIDS,
   WOW_LIVE_SOURCES,
   WOW_RACE_OPTIONS,
@@ -44,6 +45,8 @@ describe("WoW Forever live decision data", () => {
   it("keeps endgame mechanic guidance separate from measured ranks", () => {
     const tanks = WOW_ENDGAME_ROLE_DECISIONS.filter((entry) => entry.role === "Tank");
     const healers = WOW_ENDGAME_ROLE_DECISIONS.filter((entry) => entry.role === "Healer");
+    const damage = WOW_ENDGAME_ROLE_DECISIONS.filter((entry) => entry.role === "DPS");
+    expect(damage).toHaveLength(20);
     expect(tanks).toHaveLength(3);
     expect(healers).toHaveLength(5);
     const specs = WOW_ENDGAME_ROLE_DECISIONS.map((entry) => entry.spec);
@@ -71,6 +74,8 @@ describe("WoW Forever live decision data", () => {
 
   it("does not publish unverified performance grades or confuse raid sizes", () => {
     expect(WOW_LIVE_RAIDS.map((raid) => raid.players)).toEqual([10, 20, 40]);
+    expect(WOW_PVP_DECISIONS).toHaveLength(4);
+    expect(WOW_PVP_DECISIONS.every((entry) => !Object.hasOwn(entry, "tier"))).toBe(true);
     expect(WOW_LIVE_PERFORMANCE_STATUS.map((entry) => entry.status)).toEqual([
       "Pending",
       "Pending",

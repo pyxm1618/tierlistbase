@@ -61,7 +61,7 @@ const inputSchema = z.object({
   probes: z.array(probeSchema).min(2),
 });
 
-const rowSchema = z.object({
+const rowSchema = z.strictObject({
   spec: specKey,
   coverage: z.number().int().nonnegative(),
   sampleCount: z.number().int().nonnegative(),
@@ -69,7 +69,7 @@ const rowSchema = z.object({
   tier: z.enum(["S", "A", "B", "C", "Pending", "Unrated"]),
 });
 
-const boardSchema = z.object({
+const boardSchema = z.strictObject({
   schemaVersion: z.literal(1),
   source: z.literal("Forever Logs"),
   sourceUrl: z.literal("https://foreverlogs.gg/"),
@@ -172,7 +172,8 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
       throw new Error("Phase mismatch");
     }
     const captured = Date.parse(probe.retrievedAt);
-    if (captured > now.getTime() || Math.abs(captured - reviewTime) > MAX_REVIEW_AGE) {
+    const age = now.getTime() - captured;
+    if (age < 0 || age > MAX_REVIEW_AGE || Math.abs(captured - reviewTime) > MAX_REVIEW_AGE) {
       throw new Error("Receipt time does not match review");
     }
     latest = Math.max(latest, captured);
@@ -273,8 +274,13 @@ export function parseWowLiveBoards(value: unknown): WowLiveBoard[] {
       "public spec",
     );
     if (board.metric !== metricByRole[board.role]) throw new Error("Public metric mismatch");
+    const age = Math.abs(Date.parse(board.capturedAt) - Date.parse(board.checkedAt));
+    if (age > MAX_REVIEW_AGE) throw new Error("Public review time mismatch");
     for (const row of board.rows) {
       if (row.coverage > board.locations.length) throw new Error("Invalid public coverage");
+      if (row.sampleCount < row.coverage * MIN_LOCATION_PARSES) {
+        throw new Error("Invalid public sample count");
+      }
       if (row.index === null) {
         if (row.tier !== "Pending") throw new Error("Grade without evidence");
         continue;

@@ -5,6 +5,12 @@ import styles from "./wow-tier-list.module.css";
 const modes = ["dungeon", "raid"] as const;
 const roles = ["dps", "tank", "healer"] as const;
 const metricLabels = { dps: "DPS", healer: "HPS", tank: "DTPS" } as const;
+const MAX_DISPLAY_AGE = 7 * 24 * 60 * 60 * 1000;
+
+function isStale(board: WowLiveBoard) {
+  const age = Date.now() - Date.parse(board.capturedAt);
+  return age < 0 || age > MAX_DISPLAY_AGE;
+}
 
 function Board({ board }: { board: WowLiveBoard }) {
   return (
@@ -16,6 +22,7 @@ function Board({ board }: { board: WowLiveBoard }) {
       <p>{board.scopeReason}</p>
       <p>Scope: {board.locations.join(", ")}</p>
       <p>Phase-wide aggregate: may include pre-hotfix logs; not a verified post-hotfix ranking.</p>
+      {isStale(board) && <p>Historical observation only. A fresh review is required.</p>}
       <p>
         100 = median of the fully covered comparison cohort within each location, with equal
         location weights. Counts are included parses, not distinct players.
@@ -63,7 +70,8 @@ export function WowLivePerformanceView() {
           roles.map((role) => {
             const board = boards.find((entry) => entry.mode === mode && entry.role === role);
             const label = mode === "dungeon" ? "Dungeon" : "Raid";
-            const status = board ? "Data" : "Pending";
+            let status = "Pending";
+            if (board) status = isStale(board) ? "Historical" : "Phase aggregate";
             const title = label + " " + role.toUpperCase() + " · " + status;
             return (
               <details key={mode + ":" + role}>

@@ -58,8 +58,9 @@ Provider phase alone does not establish level cap, patch window or eligible role
 - Add reviewed spec-level rankings and decision detail when supported; keep
   preliminary and pending states distinct. Leveling grades are editorial only;
   spec-level comparative speed and PvP remain without adequate evidence.
-- Mechanism-based role guidance covers three standard tank builds and five healer
-  builds, without claiming a complete provider taxonomy or raid/Dungeon grade.
+- Mechanism-based role guidance covers 20 standard damage builds, three standard tank
+  builds and five healer builds; these are not a certified provider taxonomy or ranks.
+  PvP adds four objective-based decisions without cross-mode grades.
 - Establish repeatable snapshot generation with official changes as review triggers;
   never route live data into the frozen Beta archive.
 - Complete exact-head CI, independent product/data/code Audit 2 and owner merge,
@@ -101,5 +102,10 @@ After content review, place each accepted derived board in the JSON array at
 `src/modules/meta-board/wow/live-performance-snapshots.json`, one per mode/role,
 then run targeted tests and exact-head CI. The checked-in array is deliberately
 empty until genuine data is accepted. The page already renders each available
-board and explicit Pending states. All changed patch or scope contexts require
+board and explicit Pending states, with snapshots older than seven days labeled
+historical (a product guardrail, not a guarantee of freshness). All changed patch or scope contexts require
 a new review and regenerated snapshot, not copying previous grades.
+
+WoWSims Forever (https://github.com/wowsims/forever) is MIT-licensed, with a
+requested visible link for reuse. It is an optional future simulation method,
+not an implemented dependency or a source of measured combat observations.
