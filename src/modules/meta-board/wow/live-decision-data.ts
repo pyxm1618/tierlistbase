@@ -25,6 +25,9 @@ export const WOW_LIVE_SOURCES = {
     "https://www.reddit.com/r/wowforever/comments/1yif46f/some_notes_on_early_leveling_with_different/",
   foreverLogs: "https://foreverlogs.gg/",
   warcraftLogs: "https://forever.warcraftlogs.com/",
+  tankMechanics: "https://www.wowhead.com/forever/guide/classes/tier-lists/tank-pve-rankings",
+  healerMechanics: "https://www.wowhead.com/forever/guide/classes/tier-lists/healer-pve-rankings",
+  sourceTerms: "https://foreverlogs.gg/docs/api",
 } as const;
 
 type DecisionSource = keyof typeof WOW_LIVE_SOURCES;
@@ -51,7 +54,7 @@ export const WOW_CLASS_DECISIONS: Readonly<Record<WowClass, ClassDecision>> = {
     leveling: "Retribution for questing; consider Protection with a regular dungeon group.",
     solo: "Defensive tools make recovery from a bad pull a meaningful part of the choice.",
     group: "Choose the build for the role: damage, tanking or Holy healing.",
-    caveat: "December tuning changed both threat and mitigation; damage alone cannot rank tanks.",
+    caveat: "December tuning changed threat generation; damage alone cannot rank tanks.",
     sources: ["classes", "leveling", "classTuning"],
   },
   Hunter: {
@@ -243,8 +246,9 @@ export const WOW_LEVELING_EVALUATIONS: Readonly<Record<WowClass, LevelingEvaluat
     tier: "A",
     build: "Affliction",
     reason: "Demons, damage over time and health-to-mana conversion support sustained questing.",
-    condition: "Manage pet survival and health while using Life Tap; do not assume safe large pulls.",
-    sources: ["clientGuides", "levelingPatch", "petFeedback"],
+    condition:
+      "Manage pet survival and health while using Life Tap; do not assume safe large pulls.",
+    sources: ["clientGuides", "leveling", "levelingPatch", "petFeedback"],
   },
   Mage: {
     tier: "A",
@@ -288,3 +292,80 @@ export const WOW_LEVELING_DEFINITIONS: Readonly<Record<LevelingTier, string>> = 
   A: "Useful sustained questing with a material execution or resource constraint.",
   B: "More sensitive to equipment and recovery; a partner can change the comparison.",
 };
+
+type EndgameRoleDecision = {
+  readonly role: "Tank" | "Healer";
+  readonly spec: string;
+  readonly dungeon: string;
+  readonly raid: string;
+  readonly limit: string;
+  readonly sources: readonly DecisionSource[];
+};
+
+// Functional comparisons from class mechanics. No implied ordering or measured grades.
+export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
+  {
+    role: "Tank",
+    spec: "Protection Warrior",
+    dungeon: "Shield-based mitigation, interrupts and target control suit planned pulls.",
+    raid: "Shield Wall and Last Stand are tools for dangerous damage windows.",
+    limit: "Compare rage, cooldown availability, threat and actual damage taken.",
+    sources: ["classes", "clientGuides", "tankMechanics"],
+  },
+  {
+    role: "Tank",
+    spec: "Protection Paladin",
+    dungeon: "Consecration and other Holy attacks help establish threat across a pack.",
+    raid: "Assess Holy threat, defensive cooldowns and the encounter damage profile.",
+    limit: "December Righteous Fury threat increased while several damage effects decreased.",
+    sources: ["classTuning", "clientGuides", "tankMechanics"],
+  },
+  {
+    role: "Tank",
+    spec: "Feral Druid (Bear)",
+    dungeon: "Armor and health support sustained physical damage; manage pack threat.",
+    raid: "Consider steady incoming hits and swap or off-tank responsibilities.",
+    limit: "December armor and dodge increased while several threat multipliers decreased.",
+    sources: ["classTuning", "clientGuides", "tankMechanics"],
+  },
+  {
+    role: "Healer",
+    spec: "Holy Paladin",
+    dungeon: "Direct healing supports focused damage on the tank and emergency saves.",
+    raid: "Consider assigned tank healing instead of comparing raw group HPS alone.",
+    limit: "Check movement, raid-wide healing demand and mana on long encounters.",
+    sources: ["classTuning", "clientGuides", "healerMechanics"],
+  },
+  {
+    role: "Healer",
+    spec: "Discipline Priest",
+    dungeon: "Absorption can prevent a dangerous hit before direct healing is needed.",
+    raid: "Plan mitigation and shielding around predictable incoming damage.",
+    limit: "Separate prevented damage and actual healing; avoid comparing only HPS.",
+    sources: ["classes", "clientGuides", "healerMechanics"],
+  },
+  {
+    role: "Healer",
+    spec: "Holy Priest",
+    dungeon: "Direct heals and group recovery offer tools for varied party damage.",
+    raid: "Assign single-target or group recovery according to encounter mechanics.",
+    limit: "Mana, overhealing and positioning determine the value of actual output.",
+    sources: ["classes", "clientGuides", "healerMechanics"],
+  },
+  {
+    role: "Healer",
+    spec: "Restoration Shaman",
+    dungeon: "Chain Heal and totems support groups that remain within effective range.",
+    raid: "Choose assignments where chained healing and party utility can reach allies.",
+    limit: "Spread players or long movement windows can reduce the value of these tools.",
+    sources: ["classes", "clientGuides", "healerMechanics"],
+  },
+  {
+    role: "Healer",
+    spec: "Restoration Druid",
+    dungeon: "Healing over time can cover expected damage while supporting other allies.",
+    raid: "Prepare healing effects for ongoing group damage and use Wild Growth as needed.",
+    limit: "Check mana, cast timing and direct recovery needs; HPS is not a universal grade.",
+    sources: ["classes", "clientGuides", "healerMechanics"],
+  },
+];

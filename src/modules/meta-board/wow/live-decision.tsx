@@ -1,6 +1,8 @@
 import { WOW_CLASSES } from "@/platform/games/wow-classes";
 import {
+  type WowClass,
   WOW_CLASS_DECISIONS,
+  WOW_ENDGAME_ROLE_DECISIONS,
   WOW_LEVELING_DEFINITIONS,
   WOW_LEVELING_EVALUATIONS,
   WOW_LEVELING_TIERS,
@@ -27,7 +29,75 @@ function EvidenceLinks({ sources }: { sources: readonly (keyof typeof WOW_LIVE_S
   );
 }
 
+function LevelingCard({ wowClass }: { wowClass: WowClass }) {
+  const grade = WOW_LEVELING_EVALUATIONS[wowClass];
+  const decision = WOW_CLASS_DECISIONS[wowClass];
+  const sources = [...new Set([...grade.sources, ...decision.sources])];
+  const alliance = wowEligibleRaces(wowClass, "Alliance").join(", ");
+  const horde = wowEligibleRaces(wowClass, "Horde").join(", ");
+  return (
+    <details>
+      <summary>{`${wowClass} · ${grade.build}`}</summary>
+      <p>{grade.reason}</p>
+      <p>{grade.condition}</p>
+      <p>{decision.leveling}</p>
+      <p>
+        <strong>Solo:</strong> {decision.solo}
+      </p>
+      <p>
+        <strong>Group:</strong> {decision.group}
+      </p>
+      <p>
+        <strong>Patch context:</strong> {decision.caveat}
+      </p>
+      <p>
+        <strong>Alliance:</strong> {alliance}
+      </p>
+      <p>
+        <strong>Horde:</strong> {horde}
+      </p>
+      <EvidenceLinks sources={sources} />
+    </details>
+  );
+}
+
+function EndgameRoleGuide() {
+  return (
+    <>
+      <h3>Choosing a tank or healer</h3>
+      <p>Mechanic-based comparisons, not ranked performance or a complete provider taxonomy.</p>
+      {(["Tank", "Healer"] as const).map((role) => {
+        const decisions = WOW_ENDGAME_ROLE_DECISIONS.filter((entry) => entry.role === role);
+        return (
+          <section key={role} aria-label={`${role} decisions`}>
+            <h4>{role}</h4>
+            <div className={styles.liveClassGrid}>
+              {decisions.map((entry) => (
+                <details key={entry.spec}>
+                  <summary>{entry.spec}</summary>
+                  <p>
+                    <strong>Dungeon:</strong> {entry.dungeon}
+                  </p>
+                  <p>
+                    <strong>Raid:</strong> {entry.raid}
+                  </p>
+                  <p>{entry.limit}</p>
+                  <EvidenceLinks sources={entry.sources} />
+                </details>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+      <p>Experimental tank builds require separate role and encounter evidence.</p>
+    </>
+  );
+}
+
 export function WowLiveDecisionGuide() {
+  const raidSummary = WOW_LIVE_RAIDS.map((raid) => `${raid.name} (${raid.players} players)`).join(
+    ", ",
+  );
   return (
     <section className={styles.methodology} aria-labelledby="wow-live-guide-heading">
       <h2 id="wow-live-guide-heading">Live Game: Class &amp; Leveling Decisions</h2>
@@ -45,52 +115,30 @@ export function WowLiveDecisionGuide() {
         Skyborne requires a Heroic Pack or higher upgrade.{" "}
         <a href={WOW_LIVE_SOURCES.raceAccess}>Access requirements</a>.
       </p>
-      {WOW_LEVELING_TIERS.map((tier) => (
-        <section key={tier} aria-label={`Leveling tier ${tier}`}>
-          <h3>{tier} tier</h3>
-          <p>{WOW_LEVELING_DEFINITIONS[tier]}</p>
-          <div className={styles.liveClassGrid}>
-            {WOW_CLASSES.filter((wowClass) => WOW_LEVELING_EVALUATIONS[wowClass].tier === tier).map(
-              (wowClass) => {
-                const grade = WOW_LEVELING_EVALUATIONS[wowClass];
-                const decision = WOW_CLASS_DECISIONS[wowClass];
-                return (
-                  <details key={wowClass}>
-                    <summary>{`${wowClass} · ${grade.build}`}</summary>
-                    <p>{grade.reason}</p>
-                    <p>{grade.condition}</p>
-                    <p>{decision.leveling}</p>
-                    <p>
-                      <strong>Solo:</strong> {decision.solo}
-                    </p>
-                    <p>
-                      <strong>Group:</strong> {decision.group}
-                    </p>
-                    <p>
-                      <strong>Patch context:</strong> {decision.caveat}
-                    </p>
-                    <p>
-                      <strong>Alliance:</strong> {wowEligibleRaces(wowClass, "Alliance").join(", ")}
-                    </p>
-                    <p>
-                      <strong>Horde:</strong> {wowEligibleRaces(wowClass, "Horde").join(", ")}
-                    </p>
-                    <EvidenceLinks sources={[...new Set([...grade.sources, ...decision.sources])]} />
-                  </details>
-                );
-              },
-            )}
-          </div>
-        </section>
-      ))}
+      {WOW_LEVELING_TIERS.map((tier) => {
+        const classes = WOW_CLASSES.filter(
+          (wowClass) => WOW_LEVELING_EVALUATIONS[wowClass].tier === tier,
+        );
+        return (
+          <section key={tier} aria-label={`Leveling tier ${tier}`}>
+            <h3>{tier} tier</h3>
+            <p>{WOW_LEVELING_DEFINITIONS[tier]}</p>
+            <div className={styles.liveClassGrid}>
+              {classes.map((wowClass) => (
+                <LevelingCard key={wowClass} wowClass={wowClass} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+      <EndgameRoleGuide />
       <h3>Preparing for endgame</h3>
       <p>
         Near-cap dungeon examples: {WOW_LIVE_DUNGEON_EXAMPLES.join(", ")}.{" "}
         <a href={WOW_LIVE_SOURCES.dungeons}>Dungeon overview</a>.
       </p>
       <p>
-        Level 60 raids opened December 9:{" "}
-        {WOW_LIVE_RAIDS.map((raid) => `${raid.name} (${raid.players} players)`).join(", ")}.{" "}
+        Level 60 raids opened December 9: {raidSummary}.{" "}
         <a href={WOW_LIVE_SOURCES.raids}>Raid overview and attunement</a>.
       </p>
       <div>
@@ -103,7 +151,10 @@ export function WowLiveDecisionGuide() {
       </div>
       <p>
         <a href={WOW_LIVE_SOURCES.foreverLogs}>Forever Logs</a> ·{" "}
-        <a href={WOW_LIVE_SOURCES.warcraftLogs}>Warcraft Logs</a>
+        <a href={WOW_LIVE_SOURCES.sourceTerms}>API attribution and terms</a>
+      </p>
+      <p>
+        <a href={WOW_LIVE_SOURCES.warcraftLogs}>Warcraft Logs</a> is an external reference only.
       </p>
       <p>Live endgame grades remain pending. Archival scores are not substitutes.</p>
     </section>

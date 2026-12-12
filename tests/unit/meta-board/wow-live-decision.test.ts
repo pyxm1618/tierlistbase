@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { WOW_CLASSES } from "@/platform/games/wow-classes";
 import {
   WOW_CLASS_DECISIONS,
+  WOW_ENDGAME_ROLE_DECISIONS,
   WOW_LEVELING_EVALUATIONS,
   WOW_LEVELING_TIERS,
   WOW_LIVE_PERFORMANCE_STATUS,
@@ -38,6 +39,22 @@ describe("WoW Forever live decision data", () => {
     }
     expect(WOW_LEVELING_EVALUATIONS.Hunter.tier).toBe("S");
     expect(WOW_LEVELING_EVALUATIONS.Warrior.tier).toBe("B");
+  });
+
+  it("keeps endgame mechanic guidance separate from measured ranks", () => {
+    const tanks = WOW_ENDGAME_ROLE_DECISIONS.filter((entry) => entry.role === "Tank");
+    const healers = WOW_ENDGAME_ROLE_DECISIONS.filter((entry) => entry.role === "Healer");
+    expect(tanks).toHaveLength(3);
+    expect(healers).toHaveLength(5);
+    const specs = WOW_ENDGAME_ROLE_DECISIONS.map((entry) => entry.spec);
+    expect(new Set(specs).size).toBe(specs.length);
+    for (const entry of WOW_ENDGAME_ROLE_DECISIONS) {
+      expect(entry.dungeon).not.toBe(entry.raid);
+      expect(entry.limit.length).toBeGreaterThan(20);
+      expect(entry.sources.length).toBeGreaterThanOrEqual(2);
+      expect(entry).not.toHaveProperty("tier");
+      expect(entry).not.toHaveProperty("rank");
+    }
   });
 
   it("preserves Forever-only faction combinations", () => {

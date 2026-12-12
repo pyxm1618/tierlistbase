@@ -17,7 +17,8 @@ NIKKE V1.0 demand/product/data/implementation/independent-audit/production seque
   and https://www.reddit.com/r/wowforever/comments/1ye1n8y/will_all_healer_classes_be_wanted_in_raid_groups/.
 - PvP remains unrated pending mode-specific evidence; do not use a universal grade.
 - No new keyword selection, paid API, copied competitor grades, or new unrelated page.
-  Historical search volumes have not been re-obtained; no fabricated volume.
+  Historical search volumes have not been recovered from the earlier conversation
+  or project records; no fabricated volume or new Semrush API requests.
 - December 10 official hotfix changes raid difficulty and Hunter traps. December 11
   client-file comparison (MaxDPS) reports low-rank spell changes, not a certified
   official note or max-rank change. Existing Beta data is not current.
@@ -27,9 +28,12 @@ NIKKE V1.0 demand/product/data/implementation/independent-audit/production seque
 ## Live source gate
 
 Forever Logs documents a free authenticated API and attribution requirement:
-https://foreverlogs.gg/docs/api. No bulk redistribution. Warcraft Logs documents
-OAuth client credentials: https://www.warcraftlogs.com/api/docs. Actual Forever
-client access, usage conditions and data scope remain unverified. The current chat
+https://foreverlogs.gg/docs/api. No bulk redistribution. Forever Logs explicitly permits aggregate data for tier lists with attribution:
+https://foreverlogs.gg/faq. Warcraft Logs requires prior approval for commercial
+applications (including ads):
+https://www.archon.gg/wow-forever/articles/help/rpg-logs-api-terms-of-service.
+Do not make Warcraft Logs an implementation or launch dependency; external reader
+link only, no scraping or reuse of its data without the required approval. The current chat
 does not have the previously configured server-side Forever Logs credential.
 
 Read-only diagnostic, using the existing securely configured environment:
@@ -54,6 +58,8 @@ Provider phase alone does not establish level cap, patch window or eligible role
 - Add reviewed spec-level rankings and decision detail when supported; keep
   preliminary and pending states distinct. Leveling grades are editorial only;
   spec-level comparative speed and PvP remain without adequate evidence.
+- Mechanism-based role guidance covers three standard tank builds and five healer
+  builds, without claiming a complete provider taxonomy or raid/Dungeon grade.
 - Establish repeatable snapshot generation with official changes as review triggers;
   never route live data into the frozen Beta archive.
 - Complete exact-head CI, independent product/data/code Audit 2 and owner merge,
