@@ -7,6 +7,33 @@ const specKey = z.string().regex(/^[^:]+::[^:]+$/);
 const date = z.iso.datetime();
 const phase = z.object({ number: z.number().int().positive(), name: z.string().min(1) });
 const url = z.url();
+const selector = z.string().min(1).refine((value) => value.trim() === value);
+const filtersSchema = z.strictObject({
+  difficulty: selector,
+  bracket: selector,
+  damageMode: selector,
+});
+
+export type WowLiveFilters = z.infer<typeof filtersSchema>;
+export const DEFAULT_WOW_LIVE_FILTERS: WowLiveFilters = {
+  difficulty: "all",
+  bracket: "all",
+  damageMode: "standard",
+};
+
+export function parseWowLiveFilters(value: unknown): WowLiveFilters {
+  return filtersSchema.parse(value);
+}
+
+function filterKey(filters: WowLiveFilters) {
+  return JSON.stringify([filters.difficulty, filters.bracket, filters.damageMode]);
+}
+
+function requireComparableScope(mode: string, filters: WowLiveFilters) {
+  if (mode === "raid" && (filters.bracket === "all" || filters.difficulty === "all")) {
+    throw new Error("Raid requires a specific reviewed bracket and difficulty");
+  }
+}
 const officialUrl = url.refine((value) => {
   const parsed = new URL(value);
   return (
@@ -21,6 +48,7 @@ const reviewSchema = z.object({
   mode: modes,
   role: roles,
   phase,
+  filters: filtersSchema,
   levelCap: z.literal(60),
   checkedAt: date,
   officialSourceUrl: officialUrl,
@@ -32,6 +60,13 @@ const reviewSchema = z.object({
   sourceTermsReviewed: z.literal(true),
   scopeVerified: z.literal(true),
 });
+
+export function parseWowLiveReview(value: unknown) {
+  const review = reviewSchema.parse(value);
+  requireComparableScope(review.mode, review.filters);
+  assertUnique(review.locations, "reviewed location");
+  return review;
+}
 
 const statisticSchema = z.object({
   spec: specKey,
@@ -50,6 +85,7 @@ const sampleSchema = z.object({
 const probeSchema = z.object({
   retrievedAt: date,
   phase,
+  filters: filtersSchema,
   locations: z.array(z.string().min(1)),
   selectedLocation: z.string().min(1),
   samples: z.array(sampleSchema),
@@ -78,6 +114,7 @@ const boardSchema = z.strictObject({
   role: roles,
   metric: metrics,
   phase,
+  filters: filtersSchema,
   checkedAt: date,
   capturedAt: date,
   officialSourceUrl: officialUrl,
@@ -119,14 +156,19 @@ function dpsTier(index: number): WowLiveRow["tier"] {
   return "C";
 }
 
-function expectedPath(number: number, location: string, role: WowLiveBoard["role"]) {
+function expectedPath(
+  number: number,
+  location: string,
+  role: WowLiveBoard["role"],
+  filters: WowLiveFilters,
+) {
   const params = new URLSearchParams({
     phase: String(number),
     location,
     metric: metricByRole[role],
-    difficulty: "all",
-    bracket: "all",
-    damageMode: "standard",
+    difficulty: filters.difficulty,
+    bracket: filters.bracket,
+    damageMode: filters.damageMode,
   });
   if (role !== "healer") params.set("role", role);
   return "/api/public/v1/statistics?" + params.toString();
@@ -138,8 +180,8 @@ function expectedPath(number: number, location: string, role: WowLiveBoard["role
  * Equal location weights and the same fully covered comparison cohort avoid mixing encounters.
  */
 export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoard {
-  const { review, probes } = inputSchema.parse(value);
-  assertUnique(review.locations, "reviewed location");
+  const { probes, review: rawReview } = inputSchema.parse(value);
+  const review = parseWowLiveReview(rawReview);
   assertUnique(review.eligibleSpecs, "eligible spec");
   assertUnique(review.excludedSpecs, "excluded spec");
   assertUnique(
@@ -171,6 +213,9 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
     if (probe.phase.number !== review.phase.number || probe.phase.name !== review.phase.name) {
       throw new Error("Phase mismatch");
     }
+    if (filterKey(probe.filters) !== filterKey(review.filters)) {
+      throw new Error("Receipt filters mismatch");
+    }
     const captured = Date.parse(probe.retrievedAt);
     const age = now.getTime() - captured;
     if (age < 0 || age > MAX_REVIEW_AGE || Math.abs(captured - reviewTime) > MAX_REVIEW_AGE) {
@@ -184,7 +229,7 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
     }
     const rows = new Map<string, Statistic>();
     const seen = new Set<string>();
-    const path = expectedPath(review.phase.number, location, review.role);
+    const path = expectedPath(review.phase.number, location, review.role, review.filters);
     for (const stat of sample.statistics) {
       if (seen.has(stat.spec)) throw new Error("Duplicate spec observation");
       seen.add(stat.spec);
@@ -250,6 +295,7 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
     role: review.role,
     metric,
     phase: review.phase,
+    filters: review.filters,
     checkedAt: review.checkedAt,
     capturedAt: new Date(latest).toISOString(),
     officialSourceUrl: review.officialSourceUrl,
@@ -261,13 +307,18 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
 }
 
 /** Validate the reviewed public registry again before rendering, without accepting raw receipts. */
+export function wowLiveBoardKey(board: WowLiveBoard) {
+  return JSON.stringify([board.mode, board.role, filterKey(board.filters)]);
+}
+
 export function parseWowLiveBoards(value: unknown): WowLiveBoard[] {
   const boards = z.array(boardSchema).parse(value);
   assertUnique(
-    boards.map((board) => board.mode + ":" + board.role),
-    "public mode/role",
+    boards.map(wowLiveBoardKey),
+    "public mode/role/scope",
   );
   for (const board of boards) {
+    requireComparableScope(board.mode, board.filters);
     assertUnique(board.locations, "public location");
     assertUnique(
       board.rows.map((row) => row.spec),

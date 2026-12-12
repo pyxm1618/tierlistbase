@@ -1,5 +1,10 @@
 import { parseForeverLogsStatisticsPayload } from "../domain/forever-logs-data-ranking";
 import { requireActivePhase } from "../domain/forever-logs-publication";
+import {
+  DEFAULT_WOW_LIVE_FILTERS,
+  parseWowLiveFilters,
+  type WowLiveFilters,
+} from "../wow/live-performance";
 
 const BASE = "https://foreverlogs.gg/api/public/v1";
 
@@ -8,12 +13,14 @@ const BASE = "https://foreverlogs.gg/api/public/v1";
 export async function probeForeverLogs(input: {
   readonly apiKey: string;
   readonly location?: string;
+  readonly filters?: WowLiveFilters;
   readonly fetcher?: typeof fetch;
   readonly now?: Date;
 }) {
   if (!input.apiKey.trim()) throw new Error("FOREVER_LOGS_API_KEY is required");
   const fetcher = input.fetcher ?? fetch;
   const retrievedAt = input.now ?? new Date();
+  const filters = parseWowLiveFilters(input.filters ?? DEFAULT_WOW_LIVE_FILTERS);
 
   async function get(path: string) {
     const response = await fetcher(BASE + path, {
@@ -48,9 +55,9 @@ export async function probeForeverLogs(input: {
         phase: String(phase.id),
         location: input.location,
         metric,
-        difficulty: "all",
-        bracket: "all",
-        damageMode: "standard",
+        difficulty: filters.difficulty,
+        bracket: filters.bracket,
+        damageMode: filters.damageMode,
       });
       if (metric === "avg_dps") params.set("role", "dps");
       if (metric === "avg_dtps") params.set("role", "tank");
@@ -63,9 +70,9 @@ export async function probeForeverLogs(input: {
           phase: phase.id,
           location: input.location,
           metric,
-          difficulty: "all",
-          bracket: "all",
-          damageMode: "standard",
+          difficulty: filters.difficulty,
+          bracket: filters.bracket,
+          damageMode: filters.damageMode,
         },
       });
       if (parsed.issues.length) {
@@ -88,6 +95,7 @@ export async function probeForeverLogs(input: {
   return {
     retrievedAt: retrievedAt.toISOString(),
     phase: { number: phase.id, name: phase.name },
+    filters,
     locations,
     selectedLocation: input.location ?? null,
     samples,

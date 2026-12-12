@@ -1,5 +1,5 @@
 import { getWowLiveBoards } from "./live-performance-registry";
-import type { WowLiveBoard } from "./live-performance";
+import { type WowLiveBoard, wowLiveBoardKey } from "./live-performance";
 import styles from "./wow-tier-list.module.css";
 
 const modes = ["dungeon", "raid"] as const;
@@ -21,6 +21,10 @@ function Board({ board }: { board: WowLiveBoard }) {
       </p>
       <p>{board.scopeReason}</p>
       <p>Scope: {board.locations.join(", ")}</p>
+      <p>
+        Difficulty: {board.filters.difficulty} · Bracket: {board.filters.bracket} · Damage metric
+        mode: {board.filters.damageMode}
+      </p>
       <p>Phase-wide aggregate: may include pre-hotfix logs; not a verified post-hotfix ranking.</p>
       {isStale(board) && <p>Historical observation only. A fresh review is required.</p>}
       <p>
@@ -68,15 +72,23 @@ export function WowLivePerformanceView() {
       <div className={styles.liveClassGrid}>
         {modes.flatMap((mode) =>
           roles.map((role) => {
-            const board = boards.find((entry) => entry.mode === mode && entry.role === role);
+            const scoped = boards.filter((entry) => entry.mode === mode && entry.role === role);
             const label = mode === "dungeon" ? "Dungeon" : "Raid";
-            let status = "Pending";
-            if (board) status = isStale(board) ? "Historical" : "Phase aggregate";
+            const status = scoped.length === 0 ? "Pending" : scoped.length + " reviewed scopes";
             const title = label + " " + role.toUpperCase() + " · " + status;
             return (
               <details key={mode + ":" + role}>
                 <summary>{title}</summary>
-                {board ? <Board board={board} /> : <p>No reviewed live snapshot available.</p>}
+                {scoped.length === 0 ? (
+                  <p>No reviewed live snapshot available.</p>
+                ) : (
+                  scoped.map((board) => (
+                    <section key={wowLiveBoardKey(board)}>
+                      <h4>{board.filters.bracket + " · " + board.filters.difficulty}</h4>
+                      <Board board={board} />
+                    </section>
+                  ))
+                )}
               </details>
             );
           }),

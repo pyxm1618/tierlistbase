@@ -20,6 +20,7 @@ describe("WoW live source discovery", () => {
     expect(result.phase).toEqual({ number: 2, name: "Test phase" });
     expect(result.locations).toEqual(["Test dungeon"]);
     expect(result.selectedLocation).toBeNull();
+    expect(result.filters).toEqual({ difficulty: "all", bracket: "all", damageMode: "standard" });
     expect(result.samples).toEqual([]);
     expect(result.publicationEligible).toBe(false);
     expect(JSON.stringify(result)).not.toContain(fixtureCredential);

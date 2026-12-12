@@ -74,21 +74,27 @@ unreviewed role taxonomy, repeated observations and incomplete receipt sets.
 Review each eligible and explicitly excluded spec; never infer the taxonomy
 from the metric alone. A raid location must be a verified encounter, not a
 whole raid aggregate. The current provider contract may not expose these
-encounters or the required cap-specific scope. In that case leave that board
+encounters, exact raid bracket/difficulty, or the required cap-specific scope. In that case leave that board
 empty rather than guessing.
 
 ```bash
+bun scripts/probe-wow-forever-live-data.ts --review /private/review.json > /private/review-and-probes.json
 bun scripts/build-wow-live-board.ts /private/review-and-probes.json > /tmp/wow-board.json
 ```
 
 Input: an object with `review` and `probes`. Review fields:
 `mode` dungeon/raid; `role` dps/tank/healer; exact `phase` number/name;
 `levelCap` 60; `checkedAt` UTC ISO; `officialSourceUrl`; `scopeReason`;
+`filters` with exact provider-supported `difficulty`, `bracket`, `damageMode`;
 `locationKind` dungeon/raid-encounter; exact `locations` (at least two);
 `eligibleSpecs` and `excludedSpecs` in Class::Spec form;
 `sourceTermsReviewed` and `scopeVerified` true only after actual review.
-Use complete outputs from the updated diagnostic as the probes; preserve them
-privately. No raw log or per-location median table is committed.
+Use the review-only JSON with the `--review` command to collect the reviewed
+locations sequentially. It emits a private review-and-probes receipt, which can
+be reused offline. The diagnostic default remains all/all/standard for discovery;
+raid publication requires a specific reviewed bracket and difficulty, and the
+actual response must echo the requested filters. Do not guess provider values.
+Keep complete diagnostic outputs private. No raw log or per-location median table is committed.
 
 Compare the same full-coverage cohort with an equal weight per location.
 Minimum five parses per location and twenty total; these are conservative
@@ -99,7 +105,7 @@ retrieval time is a post-hotfix combat window. If phase-wide data mixes patches,
 review whether it is useful or withhold the board. No invented time filters.
 
 After content review, place each accepted derived board in the JSON array at
-`src/modules/meta-board/wow/live-performance-snapshots.json`, one per mode/role,
+`src/modules/meta-board/wow/live-performance-snapshots.json`, one per mode/role/filter scope,
 then run targeted tests and exact-head CI. The checked-in array is deliberately
 empty until genuine data is accepted. The page already renders each available
 board and explicit Pending states, with snapshots older than seven days labeled
