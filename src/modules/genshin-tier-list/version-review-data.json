@@ -170,9 +170,9 @@
       "strengths": ["Shield and Electro buff", "Low rarity"],
       "limitations": ["C6 not guaranteed", "Electro-specific"],
       "context": "Stellar-Conduct",
-      "investment": "Prioritize Normal Attack for the special Charged Attack buff, then Skill for shield strength. Burst mainly supports the resource cycle; obtain rotation energy before increasing its damage talent. Build ATK.",
+      "investment": "Prioritize the Normal Attack talent for his special Charged Attack buff, then Skill for shield strength. Build ATK and enough energy for the actual resource cycle; Burst talent is secondary.",
       "url": "https://www.hoyolab.com/article/47329297",
-      "additionalUrls": ["https://gamewith.net/genshin-impact/article/show/78081"]
+      "additionalUrls": ["https://gamewith.net/genshin-impact/article/show/76469"]
     },
     {
       "name": "Vesna",
@@ -616,7 +616,7 @@
       "strengths": ["Off-field Electro", "Scroll"],
       "limitations": ["Trigger conditions", "No dedicated sustain"],
       "context": "Electro-Charged / Nightsoul",
-      "investment": "Prioritize Burst uptime and off-field damage; trigger required reactions for Scroll.",
+      "investment": "Level 90 for relevant reaction damage, then Burst and Skill. Secure energy and trigger the appropriate reaction for Scroll.",
       "url": "https://keqingmains.com/q/ororon-quickguide/",
       "additionalUrls": []
     },
@@ -681,7 +681,7 @@
       "strengths": ["Persistent Dendro", "Low field time"],
       "limitations": ["Burning-dependent"],
       "context": "Burning / Kinich",
-      "investment": "Prioritize Skill and Burst for off-field damage; confirm persistent Burning.",
+      "investment": "Skill first, then Burst for off-field damage. Maintain Burning; do not build EM as though she were primarily the Burning trigger.",
       "url": "https://keqingmains.com/q/emilie-quickguide/",
       "additionalUrls": []
     },
@@ -694,7 +694,7 @@
       "strengths": ["Mobile damage", "Self-healing"],
       "limitations": ["Dedicated field time", "Competition"],
       "context": "Aggravate / Overload",
-      "investment": "Skill and Burst according to rotation; build reaction or ATK stats for actual team.",
+      "investment": "Level 90 for Aggravate and Skill first for Skill-state attacks, then Burst. Ordinary Normal Attack talent is not required for her main rotation.",
       "url": "https://keqingmains.com/q/clorinde-quickguide/",
       "additionalUrls": []
     },
@@ -720,7 +720,7 @@
       "strengths": ["Healing", "Skill-damage buff"],
       "limitations": ["Limited Hydro application"],
       "context": "Furina / off-field Skill",
-      "investment": "Skill and HP first; avoid high Burst investment in healer role.",
+      "investment": "Level 90 and HP, then Skill for healing. Her support passive depends on HP rather than Burst level; leave Burst low unless using on-field damage.",
       "url": "https://keqingmains.com/q/sigewinne-quickguide/",
       "additionalUrls": []
     },
@@ -881,7 +881,7 @@
       "tier": "B",
       "status": "Provisional",
       "role": "Support",
-      "reason": "Anemo resistance reduction and Burst taunt help budget compositions. C6 gives on-field driving, but Sucrose shares EM and has a stronger reaction-specific role, so Lynette is a second-team option.",
+      "reason": "Viridescent Venerer elemental resistance reduction and Burst taunt help budget compositions. C6 enables on-field Anemo driving; Sucrose offers a distinct EM-sharing role, making Lynette a flexible second-team option.",
       "strengths": ["VV", "Taunt", "C6 driving"],
       "limitations": ["Energy", "Limited buffing"],
       "context": "Budget Anemo",
@@ -948,7 +948,11 @@
       "role": "Support",
       "reason": "Damage mitigation and interruption protection can preserve a carry's attack window while supplying slow Pyro; her protection is not complete healing and Thoma or a specialized support may offer more relevant buffs.",
       "strengths": ["Interruption protection", "Off-field Pyro"],
-      "limitations": ["Limited mitigation uptime", "Slow application"],
+      "limitations": [
+        "Limited mitigation uptime",
+        "Slow application",
+        "Burst attacks do not activate ordinary Normal Attack coordinated attacks"
+      ],
       "context": "Burning / Melt support",
       "investment": "Skill and survivability first; invest in Burst only for a deliberate damage role.",
       "url": "https://keqingmains.com/q/dehya-quickguide/",
@@ -963,7 +967,7 @@
       "strengths": ["Healing", "Physical and speed buff"],
       "limitations": ["Narrow archetype"],
       "context": "Physical carry",
-      "investment": "Burst healing, Skill buff and energy; no Normal Attack priority.",
+      "investment": "Burst for healing and energy; Skill for attack speed. Physical damage buff stacks are governed by his kit, not higher Skill talent levels.",
       "url": "https://keqingmains.com/q/mika-quickguide/",
       "additionalUrls": []
     },
@@ -1119,7 +1123,7 @@
       "strengths": ["Quickswap damage", "Accessible bow"],
       "limitations": ["Single-target emphasis", "Needs Quicken"],
       "context": "Spread",
-      "investment": "Level and Normal Attack/Burst first; leave Skill damage low unless the chosen build needs it.",
+      "investment": "Level 90 for Spread, then Normal Attack and Burst. Skill is primarily for enabling the short Charged Shot window.",
       "url": "https://keqingmains.com/q/tighnari-quickguide/",
       "additionalUrls": []
     },
@@ -1158,7 +1162,7 @@
       "strengths": ["Off-field Hydro", "Damage buff"],
       "limitations": ["Energy as solo Hydro", "Normal Attack triggers"],
       "context": "Vaporize / Hydro core",
-      "investment": "HP, CRIT and Burst uptime first; coordinate with the carry's attack pattern.",
+      "investment": "Level 90 for HP scaling, Burst and ER first, then Skill. Ordinary Normal Attack talent is unnecessary for standard off-field play.",
       "url": "https://keqingmains.com/q/yelan-quickguide/",
       "additionalUrls": []
     },
@@ -1262,7 +1266,7 @@
       "strengths": ["Cryo burst", "Ranged utility"],
       "limitations": ["No constellations", "Infusion consistency"],
       "context": "Niche Cryo",
-      "investment": "Only invest in the actual burst or infusion role if the account already needs it.",
+      "investment": "For the niche Cryo burst role, prioritize Burst and Skill. Level ordinary attacks only if intentionally building an infusion playstyle.",
       "url": "https://keqingmains.com/q/aloy-quickguide/",
       "additionalUrls": []
     },
@@ -1288,7 +1292,7 @@
       "strengths": ["Energy support", "Two distinct builds"],
       "limitations": ["Burst-window reliance", "Team cost"],
       "context": "Burst carry / Hyperbloom",
-      "investment": "Burst and ER for carry; level 90 and EM for Hyperbloom, where talent damage is secondary.",
+      "investment": "For carry, prioritize Burst then Skill and meet ER needs. For Hyperbloom or Overloaded triggering, prioritize level 90 and EM; Skill levels do not raise transformative reaction damage.",
       "url": "https://keqingmains.com/q/raiden-quickguide/",
       "additionalUrls": []
     },
@@ -1301,7 +1305,7 @@
       "strengths": ["Area Hydro", "Healing", "Driver option"],
       "limitations": ["Stationary jellyfish", "Lower direct damage"],
       "context": "Bloom / Hydro sustain",
-      "investment": "Skill and HP; build Burst uptime only for refresh or on-field driving.",
+      "investment": "Level 90 and Skill for healing; raise Burst for on-field damage and healing. Off-field healer builds can leave Burst low while using it for refresh when needed.",
       "url": "https://keqingmains.com/q/kokomi-quickguide/",
       "additionalUrls": []
     },
@@ -1314,7 +1318,7 @@
       "strengths": ["Front-loaded Cryo", "Freeze"],
       "limitations": ["Burst positioning", "Energy"],
       "context": "Freeze / conventional Cryo",
-      "investment": "Burst first with enough ER; then Normal Attack and Skill for rotation damage.",
+      "investment": "Burst first with enough ER. Prioritize Normal Attack next for on-field play or Skill next for quickswap.",
       "url": "https://keqingmains.com/q/ayaka-quickguide/",
       "additionalUrls": []
     },
@@ -1327,7 +1331,7 @@
       "strengths": ["Healing", "Anemo utility"],
       "limitations": ["Burst energy", "Field-time tradeoff"],
       "context": "Budget Anemo healer",
-      "investment": "ER and Burst for healing, then ATK or EM according to owned constellations and role.",
+      "investment": "Off-field: Burst and ER first. Rolling reaction driver: level 90, EM and Skill priority. Use ATK or EM according to role and constellations.",
       "url": "https://keqingmains.com/q/sayu-quickguide/",
       "additionalUrls": []
     },
@@ -1431,7 +1435,7 @@
       "strengths": ["Off-field Geo", "Low field time"],
       "limitations": ["Construct placement", "No sustain"],
       "context": "Geo / Hexerei",
-      "investment": "Skill and DEF first; confirm construct can survive the intended enemy.",
+      "investment": "Complete the relevant Witch's Homework quests; prioritize Skill and level 90 for DEF scaling. Burst is optional if omitted from the rotation.",
       "url": "https://keqingmains.com/q/albedo-quickguide/",
       "additionalUrls": []
     },
@@ -1603,11 +1607,11 @@
       "tier": "A",
       "status": "Provisional",
       "role": "Support",
-      "reason": "Teamwide healing and Anemo resistance reduction are a practical combination for Furina and conventional elemental teams. Xianyun adds Plunge enabling and Kazuha adds grouping, so Jean is most useful when healing is the missing role.",
+      "reason": "Teamwide healing and Viridescent Venerer elemental resistance reduction are practical for Furina and conventional elemental teams. Xianyun adds Plunge enabling and Kazuha adds grouping, so Jean is most useful when healing is the missing role.",
       "strengths": ["Party healing", "Anemo utility"],
       "limitations": ["Limited grouping", "Energy"],
       "context": "Furina / Anemo sustain",
-      "investment": "Burst and energy for team healing; build ATK and Skill damage only after sustain works.",
+      "investment": "Meet ER and level Burst and Skill for support. Level 90 is especially valuable for Sunfire reaction damage; ordinary Normal Attack talent can remain low.",
       "url": "https://keqingmains.com/q/jean-quickguide/",
       "additionalUrls": []
     },
@@ -1685,7 +1689,7 @@
       "strengths": ["Ranged Geo", "Quickswap damage"],
       "limitations": ["Single-target focus", "Low utility"],
       "context": "Budget Geo",
-      "investment": "Normal Attack and Burst for carry, Burst and Skill for quickswap; test before pursuing premium gear.",
+      "investment": "Burst first for quickswap; at C6 raise Normal Attack alongside Burst for the carry build. Skill is secondary but contributes damage.",
       "url": "https://keqingmains.com/q/ningguang-quickguide/",
       "additionalUrls": []
     },
@@ -1694,11 +1698,11 @@
       "tier": "B+",
       "status": "Provisional",
       "role": "Main DPS",
-      "reason": "At C6, healing, shield and Geo damage combine into a durable carry, useful with Furina. Energy generation and long field time require external support, and below C6 the damage case is substantially weaker.",
+      "reason": "At C6, healing, shield and Geo damage combine into a durable carry, useful with Furina. Recent Lunar mechanics add options in appropriate teams. Energy generation and field time still matter; this does not establish a current comparative rank.",
       "strengths": ["Healing and shield", "C6 carry"],
       "limitations": ["Energy", "C6 dependence"],
       "context": "Geo / Furina driver",
-      "investment": "DEF and Normal Attack/Burst for C6; solve team particle generation before damage investment.",
+      "investment": "Prioritize Normal Attack and Burst, then level 90 for DEF and eligible Lunar effects. Raise Skill for needed healing and shield strength.",
       "url": "https://keqingmains.com/q/noelle-quickguide/",
       "additionalUrls": []
     },

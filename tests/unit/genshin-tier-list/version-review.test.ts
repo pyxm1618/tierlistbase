@@ -43,6 +43,7 @@ describe("Genshin versioned editorial review", () => {
   it("binds mechanics source checks to a dated, actually referenced guide", () => {
     expect(checks.targetVersion).toBe(review.version);
     expect(checks.checkedOn).toBe(review.checkedAt);
+    expect(checks.checks).toHaveLength(review.assessments.length);
     expect(new Set(checks.checks.map((check) => check.name)).size).toBe(checks.checks.length);
     for (const check of checks.checks) {
       const entry = entries.find((character) => character.name === check.name);

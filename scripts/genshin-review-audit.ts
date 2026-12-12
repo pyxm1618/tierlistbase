@@ -59,6 +59,7 @@ const report = {
   total: entries.length,
   counts,
   mechanicsSourcesChecked: checkedNames.size,
+  mechanicsSourcesRemaining: review.assessments.length - checkedNames.size,
   reviewDue,
   coverageComplete,
   full,
@@ -67,8 +68,10 @@ const report = {
 console.log(JSON.stringify(report, null, 2));
 const requireCoverage = process.argv.includes("--require-coverage");
 const requireFull = process.argv.includes("--require-full");
+const requireMechanicsChecks = process.argv.includes("--require-mechanics-checks");
 const failsCoverage = requireCoverage && !coverageComplete;
 const failsFull = requireFull && (!full || reviewDue);
-if (errors.length || failsCoverage || failsFull) {
+const failsMechanicsChecks = requireMechanicsChecks && checkedNames.size !== review.assessments.length;
+if (errors.length || failsCoverage || failsFull || failsMechanicsChecks) {
   process.exitCode = 1;
 }
