@@ -51,7 +51,9 @@ const historicalCharacters: Character[] = rawData.characters.map(
     name: character.name,
     rarity: character.rarity as Character["rarity"],
     burst: character.name === "Rapi: Red Hood" ? "Burst I/III" : character.burstType,
-    cooldown: catalogFieldCorrections[character.name]?.cooldown ?? (character.burstCooldown as Character["cooldown"]),
+    cooldown:
+      catalogFieldCorrections[character.name]?.cooldown ??
+      (character.burstCooldown as Character["cooldown"]),
     element: character.element as Character["element"],
     weapon: character.weapon as Character["weapon"],
     classType: character.class as Character["classType"],
@@ -69,7 +71,9 @@ const historicalCharacters: Character[] = rawData.characters.map(
     burstNote: burstMechanics[character.name]?.note ?? null,
     sources: [
       ...(burstMechanics[character.name] ? [burstMechanics[character.name]!.source] : []),
-      ...(catalogFieldCorrections[character.name] ? [catalogFieldCorrections[character.name]!.source] : []),
+      ...(catalogFieldCorrections[character.name]
+        ? [catalogFieldCorrections[character.name]!.source]
+        : []),
     ],
     roles: [],
     newPlayer: character.newPlayerValue,

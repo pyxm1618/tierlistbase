@@ -3,6 +3,7 @@
   "sourceRevision": "71cdf67cdfc30d98e0f18be6f3d5c34e0642216d",
   "sourceUrl": "https://github.com/Sancti0n/nikke-utils/blob/71cdf67cdfc30d98e0f18be6f3d5c34e0642216d/src/data/characters.js",
   "limitations": "Comparison of recorded factual fields, not official roster certification or ranking evidence.",
+  "checkedOn": "2026-12-12T01:23:31.197Z",
   "sdkRows": 207,
   "catalogRows": 209,
   "records": [
@@ -516,8 +517,14 @@
         "manufacturer",
         "favoriteItem"
       ],
-      "differences": [],
-      "status": "match"
+      "differences": [
+        {
+          "field": "cooldown",
+          "local": "20s",
+          "source": "40s"
+        }
+      ],
+      "status": "review"
     },
     {
       "character": "iDoll Sun",
@@ -953,8 +960,14 @@
         "manufacturer",
         "favoriteItem"
       ],
-      "differences": [],
-      "status": "match"
+      "differences": [
+        {
+          "field": "cooldown",
+          "local": "20s",
+          "source": "40s"
+        }
+      ],
+      "status": "review"
     },
     {
       "character": "Rapunzel",
@@ -1086,8 +1099,14 @@
         "manufacturer",
         "favoriteItem"
       ],
-      "differences": [],
-      "status": "match"
+      "differences": [
+        {
+          "field": "cooldown",
+          "local": "20s",
+          "source": "40s"
+        }
+      ],
+      "status": "review"
     },
     {
       "character": "Soldier OW",
@@ -2232,8 +2251,14 @@
         "manufacturer",
         "favoriteItem"
       ],
-      "differences": [],
-      "status": "match"
+      "differences": [
+        {
+          "field": "cooldown",
+          "local": "20s",
+          "source": "40s"
+        }
+      ],
+      "status": "review"
     },
     {
       "character": "Bay",

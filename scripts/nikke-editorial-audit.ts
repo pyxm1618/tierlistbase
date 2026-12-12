@@ -21,18 +21,25 @@ const byMode = modes.map((mode) => {
   };
 });
 const allGrades = editorialProfiles.flatMap((profile) => profile.grades);
-console.log(JSON.stringify({
-  editorialDate,
-  editorialUpdate,
-  catalogCount: characters.length,
-  favoriteItemCount: characters.filter((character) => character.favoriteItem).length,
-  stateCount: editorialProfiles.length,
-  stateModeGradeCount: allGrades.length,
-  evidence: {
-    editorial: allGrades.filter((grade) => grade.kind === "Editorial").length,
-    battleSupported: allGrades.filter((grade) => grade.kind === "Battle-supported").length,
-    provisional: allGrades.filter((grade) => grade.kind === "Provisional").length,
-  },
-  byMode,
-  limitations: "Editorial grades are judgments. Observed records support conditional usage, not controlled roster-wide comparisons.",
-}, null, 2));
+console.log(
+  JSON.stringify(
+    {
+      editorialDate,
+      editorialUpdate,
+      catalogCount: characters.length,
+      favoriteItemCount: characters.filter((character) => character.favoriteItem).length,
+      stateCount: editorialProfiles.length,
+      stateModeGradeCount: allGrades.length,
+      evidence: {
+        editorial: allGrades.filter((grade) => grade.kind === "Editorial").length,
+        battleSupported: allGrades.filter((grade) => grade.kind === "Battle-supported").length,
+        provisional: allGrades.filter((grade) => grade.kind === "Provisional").length,
+      },
+      byMode,
+      limitations:
+        "Editorial grades are judgments. Observed records support conditional usage, not controlled roster-wide comparisons.",
+    },
+    null,
+    2,
+  ),
+);

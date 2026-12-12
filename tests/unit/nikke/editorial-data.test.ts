@@ -76,13 +76,23 @@ describe("NIKKE winter editorial evidence", () => {
     expect(editorialProfiles).toHaveLength(272);
     expect(characters.filter((row) => row.favoriteItem)).toHaveLength(21);
     for (const character of characters) {
-      const phases = character.favoriteItem ? (["Base", "Phase 1", "Phase 2", "Phase 3"] as const) : (["Base"] as const);
+      const phases = character.favoriteItem
+        ? (["Base", "Phase 1", "Phase 2", "Phase 3"] as const)
+        : (["Base"] as const);
       for (const phase of phases) {
-        expect(getEditorialProfile(character.name, phase, character.favoriteItem)?.phase).toBe(phase);
-        expect(Object.values(editorialRatings(character.name, phase, character.favoriteItem))).not.toContain("NR");
+        expect(getEditorialProfile(character.name, phase, character.favoriteItem)?.phase).toBe(
+          phase,
+        );
+        expect(
+          Object.values(editorialRatings(character.name, phase, character.favoriteItem)),
+        ).not.toContain("NR");
       }
     }
-    expect(editorialProfiles.flatMap((profile) => profile.grades).filter((grade) => grade.kind === "Provisional")).toHaveLength(6);
+    expect(
+      editorialProfiles
+        .flatMap((profile) => profile.grades)
+        .filter((grade) => grade.kind === "Provisional"),
+    ).toHaveLength(6);
   });
 
   it("keeps team members distinct and avoids reusing characters across a multi-team allocation", () => {

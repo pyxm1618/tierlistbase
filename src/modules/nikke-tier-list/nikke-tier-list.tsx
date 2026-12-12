@@ -137,7 +137,7 @@ function CharacterAvatar({
   }
 
   return (
-    <div className={containerClass}>
+    <div className={containerClass} role="group" aria-label={`${name} avatar`}>
       <Image
         src={getCharacterAvatar(name)}
         alt={name}
@@ -492,7 +492,9 @@ function BannerPanel() {
             <p>
               <a href={banner.source}>Recruitment announcement</a>
               {" · "}
-              <a href={getEditorialProfile(banner.character, "Base", false)?.source}>Skill evidence</a>
+              <a href={getEditorialProfile(banner.character, "Base", false)?.source}>
+                Skill evidence
+              </a>
             </p>
           </div>
         </div>
