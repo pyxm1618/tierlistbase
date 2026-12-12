@@ -135,9 +135,9 @@ export default async function GenshinImpactTierListPage() {
                 <h1>Genshin Tier List</h1>
                 <p>{editionHeading}</p>
                 <p className={styles.subtitle}>
-                  Compare characters for endgame play under shared assumptions, with clear tier
-                  explanations and linked evidence. Editorial and provisional grades are not
-                  measured damage rankings.
+                  Use this Genshin Tier List to compare endgame characters under shared assumptions,
+                  with tier explanations and linked evidence. Editorial and provisional grades are
+                  not measured damage rankings.
                 </p>
               </div>
             </div>

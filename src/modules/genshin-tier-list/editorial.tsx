@@ -24,7 +24,7 @@ const faq = [
     "This archived ranking snapshot uses database version {version}; it is not presented as the live Genshin version.",
   ],
   [
-    "What endgame content is considered?",
+    "What endgame content does this Genshin Tier List cover?",
     "The scope is Endgame Overall. Reference encounters and team contexts are recorded in each character’s reviewed Best-use Context.",
   ],
   [

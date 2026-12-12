@@ -46,7 +46,7 @@ export function GenshinDecisionGuide() {
         Version {data.version} reference · checked{" "}
         <time dateTime={data.reviewedOn}>{data.reviewedOn}</time>. These dated mechanics-based
         examples are separate from the 7.1 archived rankings. They are not measured clear-time
-        claims or a complete new ranking.
+        claims. This guide is not a complete new ranking.
       </p>
       <div className={styles.decisionGrid}>
         <article className={styles.decisionCard} aria-label="New 7.2 characters">
