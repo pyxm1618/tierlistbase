@@ -284,11 +284,19 @@ test("NIKKE exposes catalog additions and nominal cooldown without inventing gra
   const list = page.getByRole("region", { name: "Character List", exact: true });
   await expect(list.locator("button > strong")).toHaveText(["Quiry: Blind Rudolph"]);
   await expect(list.locator("button > span")).toHaveText(["NR"]);
-  await page.getByRole("group", { name: "Burst Cooldown (nominal)" }).getByRole("button", { name: "20s", exact: true }).click();
+  await page
+    .getByRole("group", { name: "Burst Cooldown (nominal)" })
+    .getByRole("button", { name: "20s", exact: true })
+    .click();
   await expect(list.locator("button > strong")).toHaveCount(0);
-  await page.getByRole("group", { name: "Burst Cooldown (nominal)" }).getByRole("button", { name: "40s", exact: true }).click();
+  await page
+    .getByRole("group", { name: "Burst Cooldown (nominal)" })
+    .getByRole("button", { name: "40s", exact: true })
+    .click();
   await list.getByRole("button", { name: /Quiry: Blind Rudolph/ }).click();
-  await expect(page.getByRole("complementary", { name: "Character Detail" })).toContainText("NR is not a low tier");
+  await expect(page.getByRole("complementary", { name: "Character Detail" })).toContainText(
+    "NR is not a low tier",
+  );
   await expect(page.locator("#banner-advice")).toContainText("Bready: Santa Stollen");
   await expect(page.locator("#banner-advice")).toContainText("Quiry: Blind Rudolph");
 });

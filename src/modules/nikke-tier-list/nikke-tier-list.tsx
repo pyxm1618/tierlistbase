@@ -218,7 +218,9 @@ function DetailPanel({ character, mode }: { character: Character; mode: ModeKey 
       </div>
 
       <div className={styles.detailSubnav}>
-        <strong>{character.rankingStatus === "Historical" ? "Historical Tier Ratings" : "Not rated"}</strong>
+        <strong>
+          {character.rankingStatus === "Historical" ? "Historical Tier Ratings" : "Not rated"}
+        </strong>
         <span>Overview</span>
       </div>
 
@@ -253,7 +255,10 @@ function DetailPanel({ character, mode }: { character: Character; mode: ModeKey 
           </>
         ) : null}
         {character.favoriteItem ? (
-          <p>Favorite Item states must be reviewed separately. The archived grade does not establish a Phase 3 grade.</p>
+          <p>
+            Favorite Item states must be reviewed separately. The archived grade does not establish
+            a Phase 3 grade.
+          </p>
         ) : null}
         {character.acquisition ? <p>{character.acquisition}</p> : null}
         {character.burstNote ? <p>{character.burstNote}</p> : null}
@@ -352,7 +357,7 @@ function subscribeBannerClock(callback: () => void) {
 function BannerPanel() {
   const now = useSyncExternalStore(
     subscribeBannerClock,
-    () => Math.floor(Date.now() / 1000),
+    () => Math.floor(Date.now() / 60000),
     () => -1,
   );
   return (
@@ -364,19 +369,29 @@ function BannerPanel() {
           <CharacterAvatar name={banner.character} />
           <div>
             <div className={styles.bannerBadges}>
-              <span>{now < 0 ? "Checking schedule" : bannerStatus(banner, now * 1000)}</span>
+              <span>{now < 0 ? "Checking schedule" : bannerStatus(banner, now * 60000)}</span>
               <span>{banner.rerun ? "Limited rerun" : "Limited / evaluation pending"}</span>
             </div>
             <strong>{banner.character}</strong>
             <p>
-              Until <time dateTime={banner.closes}>{banner.closes.slice(0, 16).replace("T", " ")}</time> UTC+9 (exclusive).
+              Until{" "}
+              <time dateTime={banner.closes}>
+                {banner.closes.slice(0, 16).replace("T", " ")}
+              </time>{" "}
+              UTC+9 (exclusive).
               Check in-game availability before spending.
             </p>
-            <p><a href={banner.source}>Recruitment announcement</a></p>
+            <p>
+              <a href={banner.source}>Recruitment announcement</a>
+            </p>
           </div>
         </div>
       ))}
-      <p>For new limited units, the announcement gives a 2% featured rate and 200 Gold Mileage Tickets for a copy. Ordinary tickets cannot be used. Unspent gold mileage carries over; no pull/skip grade is approved.</p>
+      <p>
+        For new limited units, the announcement gives a 2% featured rate and 200 Gold Mileage
+        Tickets for a copy. Ordinary tickets cannot be used. Unspent gold mileage carries over; no
+        pull/skip grade is approved.
+      </p>
       <p>Historical only: {historicalBanner.character}, ended {historicalBanner.endDate}.</p>
     </section>
   );
@@ -549,7 +564,10 @@ export function NikkeTierListPage() {
         <section id="quick-picks" className={styles.section}>
           <div className={styles.sectionTitle}>
             <h2>♛ Quick Picks</h2>
-            <p>Historical examples, not a fresh recommendation. SSS examples are alphabetically selected from tied archived grades.</p>
+            <p>
+              Historical examples, not a fresh recommendation. SSS examples are alphabetically
+              selected from tied archived grades.
+            </p>
           </div>
           <div className={styles.quickGrid}>
             {quickPicks.map((pick) => (
@@ -622,10 +640,12 @@ export function NikkeTierListPage() {
             <p>
               These tiers record the {snapshotPhase.toLowerCase()} ranking state for{" "}
               {snapshotVersion}. They are not live rankings for the anniversary update or later
-              versions, so re-check newly released characters before committing resources. NR means not rated, not a low grade.
+              versions, so re-check newly released characters before committing resources. NR means not
+              rated, not a low grade.
             </p>
             <p>
-              Catalog: {characters.length} entries · {catalogContentUpdate} · observed {catalogObservedOn}.
+              Catalog: {characters.length} entries · {catalogContentUpdate} · observed{" "}
+              {catalogObservedOn}.
               The {snapshot.collected_characters} archived characters retain their historical grades,
               including original E/F. New entries have no approved grade.
             </p>
@@ -919,7 +939,10 @@ export function NikkeTierListPage() {
 
           <section className={styles.panel}>
             <h2>◉ Investment Details</h2>
-            <p>Archived build values are not a reviewed spending priority. First establish a functional Burst chain, then build the damage dealer and the supports that enable it.</p>
+            <p>
+              Archived build values are not a reviewed spending priority. First establish a functional
+              Burst chain, then build the damage dealer and the supports that enable it.
+            </p>
             <div className={styles.metricRow}>
               <span>Overall Investment</span>
               <strong>{selected.investment}</strong>
@@ -972,7 +995,10 @@ export function NikkeTierListPage() {
 
           <section id="reroll" className={styles.panel}>
             <h2>🎁 Reroll Guide</h2>
-            <p>The tutorial ten-pull excludes Pilgrims and limited event units. Ordinary and special recruitment use separate pools; inspect the in-game probability list before rerolling.</p>
+            <p>
+              The tutorial ten-pull excludes Pilgrims and limited event units. Ordinary and special
+              recruitment use separate pools; inspect the in-game probability list before rerolling.
+            </p>
             <p><a href={recruitGuideSource}>Recruitment rules reference</a></p>
             <h3>Archived examples for later recruitment</h3>
             <div className={styles.rerollRow}>
@@ -988,7 +1014,11 @@ export function NikkeTierListPage() {
 
           <section id="wishlist" className={styles.panel}>
             <h2>◎ Wishlist Priority</h2>
-            <p>Before level 160, balance a usable squad with the five SSRs closest to three limit breaks. After the wall, prioritize missing roles and targeted upgrades over duplicate stats alone. Check manufacturer and Pilgrim/Overspec slots in the live recruit pool.</p>
+            <p>
+              Before level 160, balance a usable squad with the five SSRs closest to three limit
+              breaks. After the wall, prioritize missing roles and targeted upgrades over duplicate
+              stats alone. Check manufacturer and Pilgrim/Overspec slots in the live recruit pool.
+            </p>
             <p><a href={progressionGuideSource}>Progression rules reference</a></p>
             <p>The following examples are archived, not a complete or validated wishlist.</p>
             <div className={styles.panelTabs}>

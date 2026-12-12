@@ -231,7 +231,9 @@ export const winterBanners: readonly Banner[] = [
 export function bannerStatus(banner: Banner, now: number) {
   const opens = Date.parse(banner.opens);
   const closes = Date.parse(banner.closes);
-  if (!Number.isFinite(opens) || !Number.isFinite(closes) || closes <= opens) return "Unverified";
+  if (!Number.isFinite(now) || !Number.isFinite(opens) || !Number.isFinite(closes) || closes <= opens) {
+    return "Unverified";
+  }
   if (now < opens) return "Scheduled";
   if (now >= closes) return "Ended";
   return "Within announced window";
@@ -314,7 +316,7 @@ export const lineupGuidance: Record<string, string> = {
   "Burst Rush (速充核爆)":
     "Arena is matchup- and position-dependent. Select an advancing stage I and stage II and plan first Burst III; do not infer wins from a nominal cooldown or a PvE grade.",
   "Stall & Protect (无敌保核)":
-    "Defensive option rather than a guaranteed counter. Noah and Jackal overlap other examples; Special Arena squads must not reuse a character.",
+    "Defensive option rather than a guaranteed counter. Jackal and Scarlet overlap the other PvP example; Special Arena squads must not reuse a character.",
 };
 
 export const recruitGuideSource = "https://www.prydwen.gg/nikke/guides/reroll";

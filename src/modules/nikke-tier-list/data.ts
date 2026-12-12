@@ -1,8 +1,7 @@
 import rawData from "../../../nikke-real-data.json";
 
-import { burstMechanics, catalogAdditions } from "./stage4b-data";
-
 import { snapshot, snapshotDate, snapshotPhase, snapshotVersion } from "./snapshot-metadata";
+import { burstMechanics, catalogAdditions } from "./stage4b-data";
 
 export type ModeKey = "campaign" | "boss" | "pvp";
 export type Rating = "SSS" | "SS" | "S" | "A" | "B" | "C" | "D" | "E" | "F" | "NR";
@@ -46,7 +45,7 @@ export type Character = {
   cubeRecommendation: string[];
 };
 
-const historicalCharacters: Character[] = rawData.characters.map((character) => ({
+const historicalCharacters: Character[] = rawData.characters.map((character): Character => ({
   slug: character.slug,
   name: character.name,
   rarity: character.rarity as Character["rarity"],
@@ -74,7 +73,6 @@ const historicalCharacters: Character[] = rawData.characters.map((character) => 
   summary: character.summary,
   strengths: character.strengths.filter((value) => !value.includes("Favorite Item activation")),
   weaknesses: character.weaknesses.filter((value) => !value.includes("Favorite Item phase")),
-
   whyThisTier: null,
   dependencies: character.dependencies.filter((dependency) => dependency !== "Favorite Item Phase 3"),
   bestUse: character.bestUse,

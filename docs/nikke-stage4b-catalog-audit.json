@@ -1,0 +1,3984 @@
+{
+  "observedOn": "2026-12-12",
+  "sourceRevision": "71cdf67cdfc30d98e0f18be6f3d5c34e0642216d",
+  "sourceUrl": "https://github.com/Sancti0n/nikke-utils/blob/71cdf67cdfc30d98e0f18be6f3d5c34e0642216d/src/data/characters.js",
+  "limitations": "Comparison of recorded factual fields, not official roster certification or ranking evidence.",
+  "sdkRows": 207,
+  "catalogRows": 209,
+  "records": [
+    {
+      "character": "Rapi",
+      "upstream": "Rapi",
+      "sdkId": 1,
+      "characterId": "c010_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Anis",
+      "upstream": "Anis",
+      "sdkId": 2,
+      "characterId": "c012_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Neon",
+      "upstream": "Neon",
+      "sdkId": 3,
+      "characterId": "c011_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Modernia",
+      "upstream": "Modernia",
+      "sdkId": 4,
+      "characterId": "c260_00",
+      "dateAdded": "2023-01-01",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Helm",
+      "upstream": "Helm",
+      "sdkId": 5,
+      "characterId": "c352_00",
+      "dateAdded": "2022-11-10",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Admi",
+      "upstream": "Admi",
+      "sdkId": 6,
+      "characterId": "c172_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Alice",
+      "upstream": "Alice",
+      "sdkId": 7,
+      "characterId": "c191_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Aria",
+      "upstream": "Aria",
+      "sdkId": 8,
+      "characterId": "c432_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Belorta",
+      "upstream": "Belorta",
+      "sdkId": 9,
+      "characterId": "c060_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Brid",
+      "upstream": "Brid",
+      "sdkId": 10,
+      "characterId": "c070_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Centi",
+      "upstream": "Centi",
+      "sdkId": 11,
+      "characterId": "c080_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Crow",
+      "upstream": "Crow",
+      "sdkId": 12,
+      "characterId": "c110_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Delta",
+      "upstream": "Delta",
+      "sdkId": 13,
+      "characterId": "c020_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Diesel",
+      "upstream": "Diesel",
+      "sdkId": 14,
+      "characterId": "c072_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Dolla",
+      "upstream": "Dolla",
+      "sdkId": 15,
+      "characterId": "c202_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Drake",
+      "upstream": "Drake",
+      "sdkId": 16,
+      "characterId": "c101_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Emma",
+      "upstream": "Emma",
+      "sdkId": 17,
+      "characterId": "c090_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Epinel",
+      "upstream": "Epinel",
+      "sdkId": 18,
+      "characterId": "c241_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Ether",
+      "upstream": "Ether",
+      "sdkId": 19,
+      "characterId": "c291_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Eunhwa",
+      "upstream": "Eunhwa",
+      "sdkId": 20,
+      "characterId": "c092_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Exia",
+      "upstream": "Exia",
+      "sdkId": 21,
+      "characterId": "c210_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Folkwang",
+      "upstream": "Folkwang",
+      "sdkId": 22,
+      "characterId": "c242_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Frima",
+      "upstream": "Frima",
+      "sdkId": 23,
+      "characterId": "c142_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Guillotine",
+      "upstream": "Guillotine",
+      "sdkId": 24,
+      "characterId": "c180_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Harran",
+      "upstream": "Harran",
+      "sdkId": 25,
+      "characterId": "c230_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "iDoll Flower",
+      "upstream": "iDoll Flower",
+      "sdkId": 26,
+      "characterId": "c304_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "iDoll Ocean",
+      "upstream": "iDoll Ocean",
+      "sdkId": 27,
+      "characterId": "c305_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "iDoll Sun",
+      "upstream": "iDoll Sun",
+      "sdkId": 28,
+      "characterId": "c308_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Isabel",
+      "upstream": "Isabel",
+      "sdkId": 29,
+      "characterId": "c231_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Julia",
+      "upstream": "Julia",
+      "sdkId": 30,
+      "characterId": "c150_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Liter",
+      "upstream": "Liter",
+      "sdkId": 31,
+      "characterId": "c082_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Ludmilla",
+      "upstream": "Ludmilla",
+      "sdkId": 32,
+      "characterId": "c190_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Maiden",
+      "upstream": "Maiden",
+      "sdkId": 33,
+      "characterId": "c181_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mary",
+      "upstream": "Mary",
+      "sdkId": 34,
+      "characterId": "c130_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Maxwell",
+      "upstream": "Maxwell",
+      "sdkId": 35,
+      "characterId": "c102_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mica",
+      "upstream": "Mica",
+      "sdkId": 36,
+      "characterId": "c061_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mihara",
+      "upstream": "Mihara",
+      "sdkId": 37,
+      "characterId": "c161_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Milk",
+      "upstream": "Milk",
+      "sdkId": 38,
+      "characterId": "c141_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Miranda",
+      "upstream": "Miranda",
+      "sdkId": 39,
+      "characterId": "c032_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "N102",
+      "upstream": "N102",
+      "sdkId": 40,
+      "characterId": "c120_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rouge",
+      "upstream": "Rouge",
+      "sdkId": 41,
+      "characterId": "c272_00",
+      "dateAdded": "2024-09-19",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Noah",
+      "upstream": "Noah",
+      "sdkId": 42,
+      "characterId": "c232_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Noise",
+      "upstream": "Noise",
+      "sdkId": 43,
+      "characterId": "c430_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Novel",
+      "upstream": "Novel",
+      "sdkId": 44,
+      "characterId": "c212_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Pepper",
+      "upstream": "Pepper",
+      "sdkId": 45,
+      "characterId": "c131_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Poli",
+      "upstream": "Poli",
+      "sdkId": 46,
+      "characterId": "c030_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Privaty",
+      "upstream": "Privaty",
+      "sdkId": 47,
+      "characterId": "c170_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Product 08",
+      "upstream": "Product 08",
+      "sdkId": 48,
+      "characterId": "c302_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Product 12",
+      "upstream": "Product 12",
+      "sdkId": 49,
+      "characterId": "c303_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Product 23",
+      "upstream": "Product 23",
+      "sdkId": 50,
+      "characterId": "c307_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rapunzel",
+      "upstream": "Rapunzel",
+      "sdkId": 51,
+      "characterId": "c221_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rupee",
+      "upstream": "Rupee",
+      "sdkId": 52,
+      "characterId": "c200_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Scarlet",
+      "upstream": "Scarlet",
+      "sdkId": 53,
+      "characterId": "c222_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Signal",
+      "upstream": "Signal",
+      "sdkId": 54,
+      "characterId": "c022_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Snow White",
+      "upstream": "Snow White",
+      "sdkId": 55,
+      "characterId": "c220_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Soldier EG",
+      "upstream": "Soldier EG",
+      "sdkId": 56,
+      "characterId": "c300_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Soldier FA",
+      "upstream": "Soldier FA",
+      "sdkId": 57,
+      "characterId": "c301_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Soldier OW",
+      "upstream": "Soldier OW",
+      "sdkId": 58,
+      "characterId": "c306_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Soline",
+      "upstream": "Soline",
+      "sdkId": 59,
+      "characterId": "c071_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Sugar",
+      "upstream": "Sugar",
+      "sdkId": 60,
+      "characterId": "c140_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Vesti",
+      "upstream": "Vesti",
+      "sdkId": 61,
+      "characterId": "c091_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Volume",
+      "upstream": "Volume",
+      "sdkId": 62,
+      "characterId": "c431_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Yan",
+      "upstream": "Yan",
+      "sdkId": 63,
+      "characterId": "c201_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Yulha",
+      "upstream": "Yulha",
+      "sdkId": 64,
+      "characterId": "c171_00",
+      "dateAdded": "2022-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mori",
+      "upstream": "Mori",
+      "sdkId": 65,
+      "characterId": "c590_00",
+      "dateAdded": "2025-04-24",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Laplace",
+      "upstream": "Laplace",
+      "sdkId": 66,
+      "characterId": "c100_00",
+      "dateAdded": "2022-11-24",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Neve",
+      "upstream": "Neve",
+      "sdkId": 67,
+      "characterId": "c193_00",
+      "dateAdded": "2022-12-08",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rupee: Winter Shopper",
+      "upstream": "Rupee: Winter Shopper",
+      "sdkId": 68,
+      "characterId": "c203_00",
+      "dateAdded": "2022-12-08",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Anne: Miracle Fairy",
+      "upstream": "Anne: Miracle Fairy",
+      "sdkId": 69,
+      "characterId": "c121_00",
+      "dateAdded": "2022-12-15",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Guilty",
+      "upstream": "Guilty",
+      "sdkId": 70,
+      "characterId": "c400_00",
+      "dateAdded": "2023-01-12",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Jackal",
+      "upstream": "Jackal",
+      "sdkId": 71,
+      "characterId": "c111_00",
+      "dateAdded": "2023-01-12",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Quency",
+      "upstream": "Quency",
+      "sdkId": 72,
+      "characterId": "c402_00",
+      "dateAdded": "2023-01-12",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Sin",
+      "upstream": "Sin",
+      "sdkId": 73,
+      "characterId": "c401_00",
+      "dateAdded": "2023-01-12",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Viper",
+      "upstream": "Viper",
+      "sdkId": 74,
+      "characterId": "c112_00",
+      "dateAdded": "2023-01-19",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Cocoa",
+      "upstream": "Cocoa",
+      "sdkId": 75,
+      "characterId": "c311_00",
+      "dateAdded": "2023-02-01",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Soda",
+      "upstream": "Soda",
+      "sdkId": 76,
+      "characterId": "c312_00",
+      "dateAdded": "2023-02-01",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Himeno",
+      "upstream": "Himeno",
+      "sdkId": 77,
+      "characterId": "c802_00",
+      "dateAdded": "2023-02-22",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Makima",
+      "upstream": "Makima",
+      "sdkId": 78,
+      "characterId": "c800_00",
+      "dateAdded": "2023-02-22",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Power",
+      "upstream": "Power",
+      "sdkId": 79,
+      "characterId": "c801_00",
+      "dateAdded": "2023-02-22",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Biscuit",
+      "upstream": "Biscuit",
+      "sdkId": 80,
+      "characterId": "c381_00",
+      "dateAdded": "2023-03-15",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Nihilister",
+      "upstream": "Nihilister",
+      "sdkId": 81,
+      "characterId": "c261_00",
+      "dateAdded": "2023-03-30",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Sakura",
+      "upstream": "Sakura",
+      "sdkId": 82,
+      "characterId": "c282_00",
+      "dateAdded": "2023-03-30",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "D",
+      "upstream": "D",
+      "sdkId": 83,
+      "characterId": "c040_00",
+      "dateAdded": "2023-04-13",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Dorothy",
+      "upstream": "Dorothy",
+      "sdkId": 84,
+      "characterId": "c233_00",
+      "dateAdded": "2023-04-27",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rei",
+      "upstream": "Rei",
+      "sdkId": 85,
+      "characterId": "c392_00",
+      "dateAdded": "2023-04-27",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Blanc",
+      "upstream": "Blanc",
+      "sdkId": 86,
+      "characterId": "c270_00",
+      "dateAdded": "2023-05-18",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Noir",
+      "upstream": "Noir",
+      "sdkId": 87,
+      "characterId": "c271_00",
+      "dateAdded": "2023-05-25",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rosanna",
+      "upstream": "Rosanna",
+      "sdkId": 88,
+      "characterId": "c280_00",
+      "dateAdded": "2023-06-01",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Nero",
+      "upstream": "Nero",
+      "sdkId": 89,
+      "characterId": "c380_00",
+      "dateAdded": "2023-06-06",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mary: Bay Goddess",
+      "upstream": "Mary: Bay Goddess",
+      "sdkId": 90,
+      "characterId": "c132_00",
+      "dateAdded": "2023-06-15",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Neon: Blue Ocean",
+      "upstream": "Neon: Blue Ocean",
+      "sdkId": 91,
+      "characterId": "c014_00",
+      "dateAdded": "2023-06-22",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mast",
+      "upstream": "Mast",
+      "sdkId": 92,
+      "characterId": "c350_00",
+      "dateAdded": "2023-07-20",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Anchor",
+      "upstream": "Anchor",
+      "sdkId": 93,
+      "characterId": "c351_00",
+      "dateAdded": "2023-08-03",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Anis: Sparkling Summer",
+      "upstream": "Anis: Sparkling Summer",
+      "sdkId": 94,
+      "characterId": "c015_00",
+      "dateAdded": "2023-08-03",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Helm: Aquamarine",
+      "upstream": "Helm: Aquamarine",
+      "sdkId": 95,
+      "characterId": "c353_00",
+      "dateAdded": "2023-08-10",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "2B",
+      "upstream": "2B",
+      "sdkId": 96,
+      "characterId": "c810_00",
+      "dateAdded": "2023-09-01",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Pascal",
+      "upstream": "Pascal",
+      "sdkId": 97,
+      "characterId": "c812_00",
+      "dateAdded": "2023-09-01",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "A2",
+      "upstream": "A2",
+      "sdkId": 98,
+      "characterId": "c811_00",
+      "dateAdded": "2023-09-08",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Marciana",
+      "upstream": "Marciana",
+      "sdkId": 99,
+      "characterId": "c321_00",
+      "dateAdded": "2023-09-21",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [
+        {
+          "field": "classType",
+          "local": "Supporter",
+          "source": "Defender"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "character": "Naga",
+      "upstream": "Naga",
+      "sdkId": 100,
+      "characterId": "c450_00",
+      "dateAdded": "2023-10-05",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Tia",
+      "upstream": "Tia",
+      "sdkId": 101,
+      "characterId": "c451_00",
+      "dateAdded": "2023-10-12",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Quiry",
+      "upstream": "Quiry",
+      "sdkId": 102,
+      "characterId": "c033_00",
+      "dateAdded": "2023-10-19",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Red Hood",
+      "upstream": "Red Hood",
+      "sdkId": 103,
+      "characterId": "c470_00",
+      "dateAdded": "2023-11-02",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Snow White: Innocent Days",
+      "upstream": "Snow White: Innocent Days",
+      "sdkId": 104,
+      "characterId": "c224_00",
+      "dateAdded": "2023-11-02",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Tove",
+      "upstream": "Tove",
+      "sdkId": 105,
+      "characterId": "c192_00",
+      "dateAdded": "2023-11-23",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Ludmilla: Winter Owner",
+      "upstream": "Ludmilla: Winter Owner",
+      "sdkId": 106,
+      "characterId": "c194_00",
+      "dateAdded": "2023-12-07",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mica: Snow Buddy",
+      "upstream": "Mica: Snow Buddy",
+      "sdkId": 107,
+      "characterId": "c062_00",
+      "dateAdded": "2023-12-14",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Scarlet: Black Shadow",
+      "upstream": "Scarlet: Black Shadow",
+      "sdkId": 108,
+      "characterId": "c225_00",
+      "dateAdded": "2024-01-01",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Leona",
+      "upstream": "Leona",
+      "sdkId": 109,
+      "characterId": "c382_00",
+      "dateAdded": "2024-01-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Moran",
+      "upstream": "Moran",
+      "sdkId": 110,
+      "characterId": "c281_00",
+      "dateAdded": "2024-01-25",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Privaty: Unkind Maid",
+      "upstream": "Privaty: Unkind Maid",
+      "sdkId": 111,
+      "characterId": "c313_00",
+      "dateAdded": "2024-02-05",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Ade",
+      "upstream": "Ade",
+      "sdkId": 112,
+      "characterId": "c310_00",
+      "dateAdded": "2024-02-15",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Elegg",
+      "upstream": "Elegg",
+      "sdkId": 113,
+      "characterId": "c500_00",
+      "dateAdded": "2024-02-22",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "D: Killer Wife",
+      "upstream": "D: Killer Wife",
+      "sdkId": 114,
+      "characterId": "c043_00",
+      "dateAdded": "2024-03-07",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Emilia",
+      "upstream": "Emilia",
+      "sdkId": 115,
+      "characterId": "c821_00",
+      "dateAdded": "2024-03-21",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Ram",
+      "upstream": "Ram",
+      "sdkId": 116,
+      "characterId": "c822_00",
+      "dateAdded": "2024-03-21",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rem",
+      "upstream": "Rem",
+      "sdkId": 117,
+      "characterId": "c820_00",
+      "dateAdded": "2024-03-28",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Bay",
+      "upstream": "Bay",
+      "sdkId": 118,
+      "characterId": "c550_00",
+      "dateAdded": "2024-04-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Crown",
+      "upstream": "Crown",
+      "sdkId": 119,
+      "characterId": "c330_00",
+      "dateAdded": "2024-04-25",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Kilo",
+      "upstream": "Kilo",
+      "sdkId": 120,
+      "characterId": "c361_00",
+      "dateAdded": "2024-04-25",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Trony",
+      "upstream": "Trony",
+      "sdkId": 121,
+      "characterId": "c501_00",
+      "dateAdded": "2024-05-16",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Soda: Twinkling Bunny",
+      "upstream": "Soda: Twinkling Bunny",
+      "sdkId": 122,
+      "characterId": "c314_00",
+      "dateAdded": "2024-05-30",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Alice: Wonderland Bunny",
+      "upstream": "Alice: Wonderland Bunny",
+      "sdkId": 123,
+      "characterId": "c195_00",
+      "dateAdded": "2024-06-06",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Clay",
+      "upstream": "Clay",
+      "sdkId": 124,
+      "characterId": "c551_00",
+      "dateAdded": "2024-07-20",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Sakura: Bloom in Summer",
+      "upstream": "Sakura: Bloom In Summer",
+      "sdkId": 125,
+      "characterId": "c284_00",
+      "dateAdded": "2024-07-04",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rosanna: Chic Ocean",
+      "upstream": "Rosanna: Chic Ocean",
+      "sdkId": 126,
+      "characterId": "c283_00",
+      "dateAdded": "2024-07-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Ein",
+      "upstream": "Ein",
+      "sdkId": 127,
+      "characterId": "c391_00",
+      "dateAdded": "2024-07-25",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Asuka",
+      "upstream": "Asuka Shikinami Langley",
+      "sdkId": 128,
+      "characterId": "c830_00",
+      "dateAdded": "2024-08-21",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rei Ayanami",
+      "upstream": "Rei Ayanami",
+      "sdkId": 129,
+      "characterId": "c831_00",
+      "dateAdded": "2024-08-29",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mari",
+      "upstream": "Mari Makinami Illustrious",
+      "sdkId": 130,
+      "characterId": "c832_00",
+      "dateAdded": "2024-09-05",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Misato",
+      "upstream": "Misato Katsuragi",
+      "sdkId": 131,
+      "characterId": "c833_00",
+      "dateAdded": "2024-08-22",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Claire",
+      "upstream": "Claire Redfield",
+      "sdkId": 132,
+      "characterId": "c842_00",
+      "dateAdded": "2025-09-24",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Lily",
+      "upstream": "Lily",
+      "sdkId": 133,
+      "characterId": "c852_00",
+      "dateAdded": "2025-06-12",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Sakura Suzuhara",
+      "upstream": "Sakura Suzuhara",
+      "sdkId": 134,
+      "characterId": "c836_00",
+      "dateAdded": "2025-02-20",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Phantom",
+      "upstream": "Phantom",
+      "sdkId": 135,
+      "characterId": "c580_00",
+      "dateAdded": "2024-10-10",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rapunzel: Pure Grace",
+      "upstream": "Rapunzel: Pure Grace",
+      "sdkId": 136,
+      "characterId": "c226_00",
+      "dateAdded": "2024-10-31",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Quency: Escape Queen",
+      "upstream": "Quency: Escape Queen",
+      "sdkId": 137,
+      "characterId": "c403_00",
+      "dateAdded": "2024-10-03",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rumani",
+      "upstream": "Rumani",
+      "sdkId": 138,
+      "characterId": "c240_00",
+      "dateAdded": "2024-10-17",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Grave",
+      "upstream": "Grave",
+      "sdkId": 139,
+      "characterId": "c514_00",
+      "dateAdded": "2024-11-07",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Cinderella",
+      "upstream": "Cinderella",
+      "sdkId": 140,
+      "characterId": "c511_00",
+      "dateAdded": "2024-10-31",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Flora",
+      "upstream": "Flora",
+      "sdkId": 141,
+      "characterId": "c411_00",
+      "dateAdded": "2024-11-21",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Guillotine: Winter Slayer",
+      "upstream": "Guillotine: Winter Slayer",
+      "sdkId": 142,
+      "characterId": "c182_00",
+      "dateAdded": "2024-12-12",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Maiden: Ice Rose",
+      "upstream": "Maiden: Ice Rose",
+      "sdkId": 143,
+      "characterId": "c183_00",
+      "dateAdded": "2024-12-05",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rapi: Red Hood",
+      "upstream": "Rapi: Red Hood",
+      "sdkId": 144,
+      "characterId": "c016_00",
+      "dateAdded": "2025-01-01",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mana",
+      "upstream": "Mana",
+      "sdkId": 145,
+      "characterId": "c290_00",
+      "dateAdded": "2025-01-16",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Anchor: Innocent Maid",
+      "upstream": "Anchor: Innocent Maid",
+      "sdkId": 146,
+      "characterId": "c355_00",
+      "dateAdded": "2025-02-06",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mast: Romantic Maid",
+      "upstream": "Mast: Romantic Maid",
+      "sdkId": 147,
+      "characterId": "c354_00",
+      "dateAdded": "2025-01-30",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Asuka: WILLE",
+      "upstream": "Asuka Shikinami Langley: Wille",
+      "sdkId": 148,
+      "characterId": "c835_00",
+      "dateAdded": "2025-02-20",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rei Ayanami (Tentative Name)",
+      "upstream": "Rei Ayanami (Tentative Name)",
+      "sdkId": 149,
+      "characterId": "c834_00",
+      "dateAdded": "2025-02-27",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Trina",
+      "upstream": "Trina",
+      "sdkId": 150,
+      "characterId": "c412_00",
+      "dateAdded": "2025-03-13",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Bready",
+      "upstream": "Bready",
+      "sdkId": 151,
+      "characterId": "c520_00",
+      "dateAdded": "2025-03-27",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Crust",
+      "upstream": "Crust",
+      "sdkId": 152,
+      "characterId": "c521_00",
+      "dateAdded": "2025-04-10",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mihara: Bonding Chain",
+      "upstream": "Mihara: Bonding Chain",
+      "sdkId": 153,
+      "characterId": "c162_00",
+      "dateAdded": "2025-05-01",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Little Mermaid",
+      "upstream": "Little Mermaid (Siren)",
+      "sdkId": 154,
+      "characterId": "c513_00",
+      "dateAdded": "2025-04-24",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Arcana",
+      "upstream": "Arcana",
+      "sdkId": 155,
+      "characterId": "c581_00",
+      "dateAdded": "2025-05-15",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "K",
+      "upstream": "K",
+      "sdkId": 156,
+      "characterId": "c041_00",
+      "dateAdded": "2025-05-29",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Raven",
+      "upstream": "Raven",
+      "sdkId": 157,
+      "characterId": "c851_00",
+      "dateAdded": "2025-06-19",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "EVE",
+      "upstream": "Eve",
+      "sdkId": 158,
+      "characterId": "c850_00",
+      "dateAdded": "2025-06-12",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Sora",
+      "upstream": "Sora",
+      "sdkId": 159,
+      "characterId": "c532_00",
+      "dateAdded": "2025-07-03",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Elegg: Boom and Shock",
+      "upstream": "Elegg: Boom and Shock",
+      "sdkId": 160,
+      "characterId": "c502_00",
+      "dateAdded": "2025-07-24",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Dorothy: Serendipity",
+      "upstream": "Dorothy: Serendipity",
+      "sdkId": 161,
+      "characterId": "c234_00",
+      "dateAdded": "2025-07-17",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Vesti: Tactical Upgrade",
+      "upstream": "Vesti: Tactical Upgrade",
+      "sdkId": 162,
+      "characterId": "c094_00",
+      "dateAdded": "2025-08-21",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Eunhwa: Tactical Upgrade",
+      "upstream": "Eunhwa: Tactical Upgrade",
+      "sdkId": 163,
+      "characterId": "c095_00",
+      "dateAdded": "2025-08-14",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Emma: Tactical Upgrade",
+      "upstream": "Emma: Tactical Upgrade",
+      "sdkId": 164,
+      "characterId": "c093_00",
+      "dateAdded": "2025-08-07",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Milk: Blooming Bunny",
+      "upstream": "Milk: Blooming Bunny",
+      "sdkId": 165,
+      "characterId": "c143_00",
+      "dateAdded": "2025-09-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Ade: Agent Bunny",
+      "upstream": "Ade: Agent Bunny",
+      "sdkId": 166,
+      "characterId": "c315_00",
+      "dateAdded": "2025-09-04",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Jill",
+      "upstream": "Jill Valentine",
+      "sdkId": 167,
+      "characterId": "c841_00",
+      "dateAdded": "2025-10-02",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Ada",
+      "upstream": "Ada Wong",
+      "sdkId": 168,
+      "characterId": "c840_00",
+      "dateAdded": "2025-09-24",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Delta: Ninja Thief",
+      "upstream": "Delta: Ninja Thief",
+      "sdkId": 169,
+      "characterId": "c023_00",
+      "dateAdded": "2025-10-16",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Liberalio",
+      "upstream": "Liberalio",
+      "sdkId": 170,
+      "characterId": "c262_00",
+      "dateAdded": "2025-11-06",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Nayuta",
+      "upstream": "Nayuta",
+      "sdkId": 171,
+      "characterId": "c223_00",
+      "dateAdded": "2025-10-30",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Soline: Frost Ticket",
+      "upstream": "Soline: Frost Ticket",
+      "sdkId": 172,
+      "characterId": "c074_00",
+      "dateAdded": "2025-11-20",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Yuni",
+      "upstream": "Yuni",
+      "sdkId": 173,
+      "characterId": "c160_00",
+      "dateAdded": "2022-11-04",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Zwei",
+      "upstream": "Zwei",
+      "sdkId": 174,
+      "characterId": "c390_00",
+      "dateAdded": "2024-08-08",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Chime",
+      "upstream": "Chime",
+      "sdkId": 175,
+      "characterId": "c331_00",
+      "dateAdded": "2025-10-30",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Diesel: Winter Sweets",
+      "upstream": "Diesel: Winter Sweets",
+      "sdkId": 176,
+      "characterId": "c075_00",
+      "dateAdded": "2025-12-04",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Brid: Silent Track",
+      "upstream": "Brid: Silent Track",
+      "sdkId": 177,
+      "characterId": "c073_00",
+      "dateAdded": "2025-12-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Snow White: Heavy Arms",
+      "upstream": "Snow White: Heavy Arms",
+      "sdkId": 178,
+      "characterId": "c471_00",
+      "dateAdded": "2025-12-31",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Label",
+      "upstream": "Label",
+      "sdkId": 179,
+      "characterId": "c582_00",
+      "dateAdded": "2026-01-15",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Velvet",
+      "upstream": "Velvet",
+      "sdkId": 180,
+      "characterId": "c316_00",
+      "dateAdded": "2026-01-29",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Chisato",
+      "upstream": "Chisato Nishikigi",
+      "sdkId": 181,
+      "characterId": "c860_00",
+      "dateAdded": "2026-02-12",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Takina",
+      "upstream": "Takina Inoue",
+      "sdkId": 182,
+      "characterId": "c861_00",
+      "dateAdded": "2026-02-18",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Kurumi",
+      "upstream": "Kurumi",
+      "sdkId": 183,
+      "characterId": "c862_00",
+      "dateAdded": "2026-02-12",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "E.H.",
+      "upstream": "E.H.",
+      "sdkId": 184,
+      "characterId": "c113_00",
+      "dateAdded": "2026-03-05",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Arcana: Fortune Mate",
+      "upstream": "Arcana: Fortune Mate",
+      "sdkId": 185,
+      "characterId": "c583_00",
+      "dateAdded": "2026-03-19",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Snow Crane",
+      "upstream": "Snow Crane",
+      "sdkId": 186,
+      "characterId": "c620_00",
+      "dateAdded": "2026-04-09",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Anis: Star",
+      "upstream": "Anis: Star",
+      "sdkId": 187,
+      "characterId": "c017_00",
+      "dateAdded": "2026-04-23",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Avistar",
+      "upstream": "Avistar",
+      "sdkId": 188,
+      "characterId": "c441_00",
+      "dateAdded": "2026-04-23",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Neon: Vision Eye",
+      "upstream": "Neon: Vision Eye",
+      "sdkId": 189,
+      "characterId": "c018_00",
+      "dateAdded": "2026-04-30",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Mint",
+      "upstream": "Mint",
+      "sdkId": 190,
+      "characterId": "c600_00",
+      "dateAdded": "2026-05-14",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Prika",
+      "upstream": "Prika",
+      "sdkId": 191,
+      "characterId": "c601_00",
+      "dateAdded": "2026-05-28",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Ark Ranger Black",
+      "upstream": "Ark Ranger Black",
+      "sdkId": 192,
+      "characterId": "c570_00",
+      "dateAdded": "2026-06-11",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Cinderella: Crystal Wave",
+      "upstream": "Cinderella: Crystal Wave",
+      "sdkId": 193,
+      "characterId": "c515_00",
+      "dateAdded": "2026-07-02",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Marciana: Marine Study",
+      "upstream": "Marciana: Marine Study",
+      "sdkId": 194,
+      "characterId": "c322_00",
+      "dateAdded": "2026-07-09",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Laplace: Ultimate Hero",
+      "upstream": "Laplace: Ultimate Hero",
+      "sdkId": 195,
+      "characterId": "c103_00",
+      "dateAdded": "2026-07-23",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Maxwell: Ordinary Mechanic",
+      "upstream": "Maxwell: Ordinary Mechanic",
+      "sdkId": 196,
+      "characterId": "c105_00",
+      "dateAdded": "2026-07-30",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Aigis",
+      "upstream": "Aigis",
+      "sdkId": 197,
+      "characterId": "c872_00",
+      "dateAdded": "2026-08-14",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Queen: Makoto Niijima",
+      "upstream": "Queen (Makoto Niijima)",
+      "sdkId": 198,
+      "characterId": "c870_00",
+      "dateAdded": "2026-08-13",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Yukiko",
+      "upstream": "Yukiko Amagi",
+      "sdkId": 199,
+      "characterId": "c871_00",
+      "dateAdded": "2026-08-20",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Drake: Great Villain",
+      "upstream": "Drake: Great Villain",
+      "sdkId": 200,
+      "characterId": "c104_00",
+      "dateAdded": "2026-09-03",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Guilty: Mighty Bunny",
+      "upstream": "Guilty: Mighty Bunny",
+      "sdkId": 201,
+      "characterId": "c404_00",
+      "dateAdded": "2026-09-17",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Sin: Swift Bunny",
+      "upstream": "Sin: Swift Bunny",
+      "sdkId": 202,
+      "characterId": "c405_00",
+      "dateAdded": "2026-09-24",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Belorta: Pumpkin Witch",
+      "upstream": "Belorta: Pumpkin Witch",
+      "sdkId": 203,
+      "characterId": "c063_00",
+      "dateAdded": "2026-10-08",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Rapunzel: Sanctuary",
+      "upstream": "Rapunzel: Sanctuary",
+      "sdkId": 204,
+      "characterId": "c473_00",
+      "dateAdded": "2026-10-29",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Marian: Queen",
+      "upstream": "Marian: Queen",
+      "sdkId": 205,
+      "characterId": "c019_00",
+      "dateAdded": "2026-10-29",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Scarlet: Goddeath",
+      "upstream": "Scarlet: Goddeath",
+      "sdkId": 206,
+      "characterId": "c472_00",
+      "dateAdded": "2026-11-05",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [],
+      "status": "match"
+    },
+    {
+      "character": "Sky",
+      "upstream": "Sky",
+      "sdkId": 207,
+      "characterId": null,
+      "dateAdded": "2026-11-19",
+      "checkedFields": [
+        "rarity",
+        "burst",
+        "cooldown",
+        "element",
+        "classType",
+        "weapon",
+        "manufacturer",
+        "favoriteItem"
+      ],
+      "differences": [
+        {
+          "field": "burst",
+          "local": "Burst I",
+          "source": null
+        },
+        {
+          "field": "cooldown",
+          "local": "40s",
+          "source": null
+        },
+        {
+          "field": "element",
+          "local": "Iron",
+          "source": null
+        },
+        {
+          "field": "classType",
+          "local": "Supporter",
+          "source": null
+        },
+        {
+          "field": "weapon",
+          "local": "SR",
+          "source": null
+        },
+        {
+          "field": "manufacturer",
+          "local": "Elysion",
+          "source": null
+        }
+      ],
+      "status": "review"
+    }
+  ],
+  "catalogOnly": [
+    "Bready: Santa Stollen",
+    "Quiry: Blind Rudolph"
+  ]
+}
