@@ -171,6 +171,10 @@ export const catalogAdditions: readonly Addition[] = [
   },
 ];
 
+export const catalogFieldCorrections = {
+  Rem: { cooldown: "20s", source: "https://enikk.app/characters/rem" },
+} as const;
+
 export const burstMechanics: Record<string, { note: string; source: string }> = {
   "Red Hood": {
     note: "All three stages share a cooldown; the stage I and II resets each activate once per battle. Plan later cycles with separate stage I and II units.",

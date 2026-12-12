@@ -1,6 +1,7 @@
 import type { ModeKey, Rating } from "./data";
 import { expandedEditorialProfiles } from "./editorial-expansion";
 import { specialistProfiles } from "./editorial-specialists";
+import { supplementalProfiles } from "./editorial-supplemental";
 
 export const editorialDate = "2026-12-12";
 export const editorialUpdate = "December winter update (December 3 / December 10 releases)";
@@ -45,6 +46,7 @@ export type EditorialProfile = {
 export const editorialProfiles: EditorialProfile[] = [
   ...expandedEditorialProfiles,
   ...specialistProfiles,
+  ...supplementalProfiles,
   {
     name: "Crown",
     phase: "Base",
@@ -2390,7 +2392,9 @@ export function getEditorialProfile(
   if (phase === "Archive") return undefined;
   const profiles = editorialProfiles.filter((profile) => profile.name === name);
   if (phase === "Reviewed build") {
-    return [...profiles].sort((a, b) => buildPhases.indexOf(a.phase) - buildPhases.indexOf(b.phase)).at(-1);
+    return [...profiles]
+      .sort((a, b) => buildPhases.indexOf(a.phase) - buildPhases.indexOf(b.phase))
+      .at(-1);
   }
   return profiles.find((profile) => profile.phase === (favoriteItem ? phase : "Base"));
 }

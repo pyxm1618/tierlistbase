@@ -126,14 +126,14 @@ function CharacterAvatar({
 
   if (catalogOnly) {
     return (
-      <div className={containerClass} aria-label={`${name}: verified portrait unavailable`}>
+      <div className={containerClass} role="img" aria-label={`${name}: verified portrait unavailable`}>
         <span aria-hidden="true">{name.slice(0, 2).toUpperCase()}</span>
       </div>
     );
   }
 
   return (
-    <div className={containerClass} aria-label={`${name} avatar`}>
+    <div className={containerClass}>
       <Image
         src={getCharacterAvatar(name)}
         alt={name}
@@ -560,6 +560,7 @@ export function NikkeTierListPage() {
     );
     return {
       title: ["Campaign picks", "Boss picks", "Arena picks"][index]!,
+      mode: item.key,
       tone: ["red", "purple", "blue"][index]!,
       names: sortCharacters(available, item.key)
         .slice(0, 6)
@@ -574,6 +575,7 @@ export function NikkeTierListPage() {
     ...quickPicks,
     {
       title: "Starter value",
+      mode: "campaign" as const,
       tone: "green",
       names: sortCharacters(eligibleStarters, "campaign")
         .slice(0, 6)
@@ -581,6 +583,7 @@ export function NikkeTierListPage() {
     },
     {
       title: "Tutorial candidates",
+      mode: "campaign" as const,
       tone: "orange",
       names: rerollCandidates.map((candidate) => candidate.name),
     },
@@ -721,9 +724,9 @@ export function NikkeTierListPage() {
             ))}
           </div>
           <div className={styles.versionInfo}>
-            <span>Version</span>
+            <span>Archive version</span>
             <strong>{snapshotVersion}</strong>
-            <span>Data Snapshot</span>
+            <span>Archive date</span>
             <strong>
               <time dateTime={snapshotDate}>{snapshotDate}</time>
             </strong>
@@ -738,8 +741,8 @@ export function NikkeTierListPage() {
           <div className={styles.sectionTitle}>
             <h2>♛ Quick Picks</h2>
             <p>
-              Picks use the selected reviewed build and separate tutorial eligibility. Provisional
-              grades and historical tiers are not used to recommend recruitment.
+              NIKKE tier list picks use the reviewed build and separate tutorial eligibility.
+              Provisional grades and historical tiers are not recruitment recommendations.
             </p>
           </div>
           <div className={styles.quickGrid}>
@@ -752,6 +755,8 @@ export function NikkeTierListPage() {
                       key={name}
                       type="button"
                       onClick={() => {
+                        resetFilters();
+                        setMode(pick.mode);
                         setSelectedName(name);
                         if (buildPhase === "Archive") setBuildPhase("Reviewed build");
                         setActiveNav("tier-list");
@@ -822,7 +827,7 @@ export function NikkeTierListPage() {
 
           <div className={styles.rankingContext} role="note" aria-label="Ranking snapshot context">
             <div className={styles.rankingContextMeta}>
-              <strong>Version {snapshotVersion}</strong>
+              <strong>Archive Version {snapshotVersion}</strong>
               <time dateTime={snapshotDate}>Snapshot · {formatSnapshotDate(snapshotDate)}</time>
               <span>{snapshotContextLabel}</span>
             </div>
@@ -1361,7 +1366,7 @@ export function NikkeTierListPage() {
 
           <section id="changelog" className={styles.panel}>
             <h2>◴ Changelog / Tier History</h2>
-            <p>Track material NIKKE tier list changes and important ranking updates.</p>
+            <p>Track NIKKE tier list changes, NIKKE character tier list reviews and ranking updates.</p>
             <div className={styles.changeList}>
               <div>
                 <span>{catalogObservedOn}</span>

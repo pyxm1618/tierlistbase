@@ -332,8 +332,9 @@ for (const viewport of [
     await expect(detail).toContainText("Phase 3 · Editorial");
     await expect(detail).toContainText("re-enters B2");
     await build.selectOption("Phase 1");
-    await expect(list.locator("button > span")).toHaveText(["NR"]);
-    await expect(detail).toContainText("NR is not a low tier");
+    await expect(list.locator("button > span")).toHaveText(["A"]);
+    await expect(detail).toContainText("Phase 1 · Editorial");
+    await expect(detail).toContainText("still advances B2");
     await build.selectOption("Archive");
     await expect(detail).toContainText("October archive only");
     await build.selectOption("Reviewed build");
@@ -349,3 +350,14 @@ for (const viewport of [
     ).toHaveCount(5);
   });
 }
+
+ test("NIKKE Quick Picks opens its own mode and clears conflicting filters", async ({ page }) => {
+  await page.goto(route);
+  await page.getByRole("searchbox", { name: "Search characters", exact: true }).fill("unmatched");
+  const pick = page.locator("#quick-picks article").filter({ hasText: "Boss picks" }).getByRole("button").first();
+  const name = (await pick.locator("span").last().innerText()).trim();
+  await pick.click();
+  await expect(page.getByRole("button", { name: /BOSS \/ RAID TIER LIST/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("searchbox", { name: "Search characters", exact: true })).toHaveValue("");
+  await expect(page.getByRole("complementary", { name: "Character Detail" }).getByRole("heading", { name, exact: true })).toBeVisible();
+ });

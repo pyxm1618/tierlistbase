@@ -38,7 +38,9 @@ describe("NIKKE winter editorial evidence", () => {
   });
 
   it("does not inherit archive or Favorite Item grades into unreviewed states", () => {
-    expect(getEditorialProfile("Viper", "Phase 1", true)?.build.condition).toContain("still advances B2");
+    expect(getEditorialProfile("Viper", "Phase 1", true)?.build.condition).toContain(
+      "still advances B2",
+    );
     expect(getEditorialProfile("Viper", "Phase 2", true)?.build.condition).toContain(
       "advancing B2",
     );
@@ -53,6 +55,11 @@ describe("NIKKE winter editorial evidence", () => {
       boss: "NR",
       pvp: "NR",
     });
+  });
+
+  it("records direct cooldown correction without changing historical inputs", () => {
+    expect(characters.find((row) => row.name === "Rem")?.cooldown).toBe("20s");
+    expect(characters.find((row) => row.name === "Rem")?.sources).toContain("https://enikk.app/characters/rem");
   });
 
   it("keeps team members distinct and avoids reusing characters across a multi-team allocation", () => {

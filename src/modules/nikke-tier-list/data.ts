@@ -1,7 +1,7 @@
 import rawData from "../../../nikke-real-data.json";
 
 import { snapshot, snapshotDate, snapshotPhase, snapshotVersion } from "./snapshot-metadata";
-import { burstMechanics, catalogAdditions } from "./stage4b-data";
+import { burstMechanics, catalogAdditions, catalogFieldCorrections } from "./stage4b-data";
 
 export type ModeKey = "campaign" | "boss" | "pvp";
 export type Rating = "SSS" | "SS" | "S" | "A" | "B" | "C" | "D" | "E" | "F" | "NR";
@@ -51,7 +51,7 @@ const historicalCharacters: Character[] = rawData.characters.map(
     name: character.name,
     rarity: character.rarity as Character["rarity"],
     burst: character.name === "Rapi: Red Hood" ? "Burst I/III" : character.burstType,
-    cooldown: character.burstCooldown as Character["cooldown"],
+    cooldown: character.name === "Rem" ? catalogFieldCorrections.Rem.cooldown : (character.burstCooldown as Character["cooldown"]),
     element: character.element as Character["element"],
     weapon: character.weapon as Character["weapon"],
     classType: character.class as Character["classType"],
@@ -67,7 +67,10 @@ const historicalCharacters: Character[] = rawData.characters.map(
     newCatalogEntry: false,
     acquisition: null,
     burstNote: burstMechanics[character.name]?.note ?? null,
-    sources: burstMechanics[character.name] ? [burstMechanics[character.name]!.source] : [],
+    sources: [
+      ...(burstMechanics[character.name] ? [burstMechanics[character.name]!.source] : []),
+      ...(character.name === "Rem" ? [catalogFieldCorrections.Rem.source] : []),
+    ],
     roles: [],
     newPlayer: character.newPlayerValue,
     investment: character.investment,
