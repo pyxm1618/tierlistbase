@@ -66,6 +66,14 @@ export function GenshinDecisionGuide() {
           <h3>{data.abyss.title}</h3>
           <DateBound reviewBy={data.abyss.reviewBy} />
           <p>{data.abyss.description}</p>
+          {data.abyss.reportedTeams.map((team) => (
+            <div key={team.side}>
+              <h4>{team.side}</h4>
+              <p>{team.members.join(" · ")}</p>
+              <p>{team.note}</p>
+              <SourceLinks keys={team.sources} />
+            </div>
+          ))}
           <SourceLinks keys={data.abyss.sources} />
         </article>
         <article className={styles.decisionCard}>
@@ -79,8 +87,8 @@ export function GenshinDecisionGuide() {
       <DateBound reviewBy={data.bosses.reviewBy} />
       <p>Review checkpoint only; public encounter calendars disagree on the cycle end date.</p>
       <p>
-        An illustrative allocation of three non-overlapping teams. Confirm difficulty, equipment,
-        constellations and execution before attempting; these are not verified clears.
+        An illustrative allocation of three non-overlapping teams. Linked player reports support
+        feasibility, not independently reproduced clears or individual rank claims.
       </p>
       <div className={styles.decisionGrid}>
         {data.bosses.teams.map((team) => (
@@ -88,6 +96,7 @@ export function GenshinDecisionGuide() {
             <h4>{team.boss}</h4>
             <p>{team.members.join(" · ")}</p>
             <p>{team.reason}</p>
+            <p>{team.reportedExample}</p>
             <SourceLinks keys={team.sources} />
           </article>
         ))}

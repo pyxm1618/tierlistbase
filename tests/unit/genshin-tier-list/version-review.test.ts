@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import review from "../../../src/modules/genshin-tier-list/version-review-data.json";
+import checks from "../../../src/modules/genshin-tier-list/mechanics-source-checks.json";
 import snapshot from "../../../src/modules/genshin-tier-list/archived-snapshots/genshin-impact.json";
 import {
   buildVersionReview,
@@ -37,6 +38,17 @@ describe("Genshin versioned editorial review", () => {
     const valeriy = entries.find((entry) => entry.name === "Valeriy");
     expect(mitya?.evaluationStatus).toBe("Provisional");
     expect(valeriy?.evaluationStatus).toBe("Provisional");
+  });
+
+  it("binds mechanics source checks to a dated, actually referenced guide", () => {
+    expect(checks.targetVersion).toBe(review.version);
+    expect(checks.checkedOn).toBe(review.checkedAt);
+    expect(new Set(checks.checks.map((check) => check.name)).size).toBe(checks.checks.length);
+    for (const check of checks.checks) {
+      const entry = entries.find((character) => character.name === check.name);
+      expect(entry?.evidenceSources.find((source) => source.url === check.url)?.observationNote).toContain(check.sourceVersion);
+      expect(check.scope.length).toBeGreaterThan(20);
+    }
   });
 
   it("has a unique explicit source, reason, role and investment for each graded entry", () => {

@@ -1,5 +1,6 @@
 import type { Character, Role, Tier } from "./characters";
 import review from "./version-review-data.json";
+import mechanicsChecks from "./mechanics-source-checks.json";
 
 type ReviewStatus = NonNullable<Character["evaluationStatus"]>;
 type ReviewPackage = typeof review;
@@ -20,12 +21,14 @@ export function buildVersionReview(
 ): Character[] {
   const old = new Map(archive.map((character) => [character.name, character]));
   const assessments = new Map(reviewPackage.assessments.map((item) => [item.name, item]));
+  const checks = new Map(mechanicsChecks.checks.map((entry) => [entry.name, entry]));
   return reviewPackage.roster.map((name) => {
     const form = /^Traveler \((.+)\)$/.exec(name);
     const existing = old.get(form ? "Traveler" : name);
     const added = reviewPackage.addedCharacters.find((character) => character.name === name);
     if (!existing && !added) throw new Error("Unknown review entity: " + name);
     const item = assessments.get(name);
+    const check = reviewPackage.version === mechanicsChecks.targetVersion ? checks.get(name) : undefined;
     const element = form?.[1] ?? existing?.element ?? added!.element;
     const rarity = (existing?.rarity ?? added!.rarity) as Character["rarity"];
     const fallbackRole = form ? "Support" : (existing?.primaryRole ?? "Support");
@@ -62,7 +65,10 @@ export function buildVersionReview(
             name: index === 0 ? "Mechanics or team reference" : "Additional reference",
             url,
             observationCount: 1,
-            observationNote: "Reference for mechanics, not an independent test or copied tier.",
+            observationNote:
+              check?.url === url
+                ? `Guide ${check.sourceVersion}; read ${mechanicsChecks.checkedOn}. ${check.scope}`
+                : "Reference for mechanics, not an independent test or copied tier.",
           }))
         : [],
       evaluationStatus: (item?.status ?? "Unrated") as ReviewStatus,

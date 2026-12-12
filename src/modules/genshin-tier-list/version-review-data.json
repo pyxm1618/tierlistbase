@@ -196,7 +196,7 @@
       "strengths": ["Healing and buffs", "Short field time"],
       "limitations": ["Hydro can remove Cryo aura", "Not a Stellar enabler"],
       "context": "Hydro / Cryo / Stellar Swirl",
-      "investment": "Skill and level first; Burst is optional in most support rotations.",
+      "investment": "Prioritize Skill for Hydro/Cryo resistance reduction; level 90 matters for Stellar Swirl support. Burst is optional in many support rotations; invest for actual rotation needs.",
       "url": "https://keqingmains.com/q/vodyanitsa-quickguide/",
       "additionalUrls": []
     },
@@ -222,7 +222,7 @@
       "strengths": ["Enabler and sustained Cryo", "Low field time"],
       "limitations": ["Outside Stellar much lower value"],
       "context": "Stellar-Conduct / Stellar Swirl",
-      "investment": "Prioritize Skill and ATK/CRIT; solve actual rotation energy rather than maximize Burst.",
+      "investment": "Prioritize Skill for damage and Cryo application; meet relevant ATK thresholds before optional CRIT investment. Burst can be skipped in suitable rotations.",
       "url": "https://keqingmains.com/q/odette-quickguide/",
       "additionalUrls": []
     },
@@ -291,7 +291,7 @@
       "strengths": ["Off-field Geo", "Healing and resistance reduction"],
       "limitations": ["Specialized teams", "Burst energy if healing every rotation"],
       "context": "Lunar-Crystallize",
-      "investment": "Skill then level; Burst investment depends on survival and Furina requirements. No standard Normal Attack investment.",
+      "investment": "Prioritize Skill for damage and level 90 for base DEF. Level Burst for the healing actually needed; ordinary Normal Attack talent is not needed for her standard off-field role.",
       "url": "https://keqingmains.com/q/linnea-quickguide/",
       "additionalUrls": []
     },
@@ -330,7 +330,7 @@
       "strengths": ["Direct damage amplification", "Short cooldowns"],
       "limitations": ["Narrow damage support", "Needs enabler"],
       "context": "Geo / Lunar-Crystallize",
-      "investment": "Prioritize Burst and sufficient energy, then EM. Skill and Normal Attack damage are low priority.",
+      "investment": "Ascend to 80/90 for EM, prioritize Burst and sufficient ER, then EM. Level 90 adds little personal damage for standard buffing; Skill and Normal Attack are low priority.",
       "url": "https://keqingmains.com/q/illuga-quickguide/",
       "additionalUrls": []
     },
@@ -343,7 +343,7 @@
       "strengths": ["Direct Lunar-Crystallize", "Budget core options"],
       "limitations": ["Hydro aura requirement", "Dedicated carry"],
       "context": "Lunar-Crystallize",
-      "investment": "Skill first and level 90; build DEF/CRIT. Test Aino-based team before pulling premium supports.",
+      "investment": "Level 90 and Skill first; Burst next. Her Skill-state Geo attacks scale with Skill rather than ordinary Normal Attack talent. Build DEF/CRIT and check Hydro/Moonsign support.",
       "url": "https://keqingmains.com/q/zibai-quickguide/",
       "additionalUrls": []
     },
@@ -395,7 +395,7 @@
       "strengths": ["Accessible Hydro", "Moonsign"],
       "limitations": ["Limited direct damage", "Constellation buffs"],
       "context": "Lunar teams",
-      "investment": "Prioritize Burst uptime for application, then relevant support stats; do not assume C6 is owned.",
+      "investment": "Prioritize ER for Burst Hydro application and the Moonsign requirement. Talent levels contribute relatively little to her support value; do not assume C6 is owned.",
       "url": "https://keqingmains.com/q/aino-quickguide/",
       "additionalUrls": []
     },
@@ -445,11 +445,15 @@
       "role": "Support",
       "reason": "A shield and attack speed suit Normal Attack users such as Skirk, but lack the healing or broad offensive utility of Vodyanitsa. He is a specific roster solution, not a default Hydro investment.",
       "strengths": ["Shield", "Attack speed"],
-      "limitations": ["Narrow support", "Burst dependent"],
+      "limitations": [
+        "Narrow support",
+        "Burst dependent",
+        "Older character guide; 7.1 Skirk team usage cross-check"
+      ],
       "context": "Normal Attack carry",
-      "investment": "Level Burst and HP for shield; stop when survival and uptime are sufficient.",
+      "investment": "Level 90 and HP for shield strength; level Burst to increase the shield. Normal Attack and Skill talent levels do not improve his shielding or attack-speed buff.",
       "url": "https://keqingmains.com/q/dahlia-quickguide/",
-      "additionalUrls": []
+      "additionalUrls": ["https://keqingmains.com/q/skirk-quickguide/"]
     },
     {
       "name": "Skirk",
@@ -471,7 +475,10 @@
       "role": "Sub DPS",
       "reason": "Her damage, sustain and resistance reduction combine well in Cryo/Hydro teams. Vodyanitsa offers a different support package and avoids some pure-element constraints; neither is a universal upgrade in Stellar-Conduct.",
       "strengths": ["Off-field Cryo", "Healing", "Resistance reduction"],
-      "limitations": ["Full shred depends on team elements"],
+      "limitations": [
+        "Full resistance reduction requires full Hydro/Cryo composition",
+        "Mixed Stellar teams receive lower shred"
+      ],
       "context": "Freeze / Cryo-Hydro",
       "investment": "Skill first; level Burst as needed for healing. Avoid unnecessary healing when Wriothesley's HP management requires it.",
       "url": "https://keqingmains.com/q/escoffier-quickguide/",
@@ -534,11 +541,11 @@
       "tier": "A+",
       "status": "Provisional",
       "role": "Support",
-      "reason": "Consolidates shielding, Cryo application and Pyro/Hydro resistance reduction, helping Melt or Hydro teams. She is not an interchangeable replacement for Cryo-specific buffers or Stellar enablers.",
+      "reason": "Shielding and Cryo application support Melt or Freeze-related setups. Her reaction-triggered resistance reduction affects Pyro and Hydro, not Cryo; she is not a generic Cryo buffer or Stellar enabler.",
       "strengths": ["Shield", "Pyro/Hydro support"],
       "limitations": ["Element-specific", "Aura conflicts"],
       "context": "Melt / Hydro teams",
-      "investment": "Level for EM and Skill shield; meet Burst uptime only if the chosen Cryo application requires it.",
+      "investment": "Skill before Burst; build EM for shield strength and meet Burst uptime when the chosen Cryo application needs it.",
       "url": "https://keqingmains.com/q/citlali-quickguide/",
       "additionalUrls": []
     },
@@ -547,11 +554,11 @@
       "tier": "B+",
       "status": "Provisional",
       "role": "Support",
-      "reason": "Combines shield and Anemo resistance reduction, a cheaper alternative to separating defensive and VV slots. Short shield coverage is a liability compared with Zhongli in long carry windows.",
+      "reason": "Combines an Anemo shield with elemental resistance reduction when equipped with Viridescent Venerer. The artifact effect is not innate Anemo resistance reduction. Short shield coverage can be a liability during long carry windows.",
       "strengths": ["Shield", "VV", "Catalyst support"],
       "limitations": ["Short shield", "Constellation/rotation sensitivity"],
       "context": "Defensive Anemo",
-      "investment": "Skill and ATK first; at C2/C6 test shield uptime before additional investment.",
+      "investment": "For shield support, Skill and ATK first; use Viridescent Venerer where applicable. For on-field reaction driving, level 90 and EM matter more. Test actual shield uptime.",
       "url": "https://keqingmains.com/q/lan-yan-quickguide/",
       "additionalUrls": []
     },
@@ -562,9 +569,13 @@
       "role": "Main DPS",
       "reason": "Front-loaded and sustained Pyro damage plus optional off-field Pyro gives her more roles than a dedicated carry. Her Fighting Spirit and Nightsoul support requirements limit her value when Xilonen or other compatible units are already allocated.",
       "strengths": ["Burst nuke", "Off-field option"],
-      "limitations": ["Nightsoul dependency", "Slot competition"],
+      "limitations": [
+        "Nightsoul dependency",
+        "Slot competition",
+        "Off-field Pyro application may be too slow for high-application needs"
+      ],
       "context": "Pyro Melt / Burning support",
-      "investment": "Prioritize Burst for on-field mode and Skill for off-field use; verify Nightsoul generation.",
+      "investment": "Burst before Skill, including off-field damage builds; ordinary Normal Attack talent is not the relevant scaling. Verify Fighting Spirit, rotation length and Pyro application before investment.",
       "url": "https://keqingmains.com/q/mavuika-quickguide/",
       "additionalUrls": []
     },
@@ -577,7 +588,7 @@
       "strengths": ["Ranged damage", "Element adaptability"],
       "limitations": ["Team element constraints"],
       "context": "Mixed PHEC",
-      "investment": "Build Skill-state damage; use actual teammate element composition instead of generic mono-element buffs.",
+      "investment": "Prioritize Skill: it scales her converted charged shots. Ordinary Normal Attack talent is not the priority. At C0 only up to four of the six shells convert; evaluate actual teammate elements.",
       "url": "https://keqingmains.com/q/chasca-quickguide/",
       "additionalUrls": []
     },
@@ -629,7 +640,7 @@
       "strengths": ["Single-target damage", "Burning synergy"],
       "limitations": ["Reaction uptime", "Target dependence"],
       "context": "Burning / Burgeon",
-      "investment": "Skill first; ensure consistent off-field Pyro before investing in signature gear.",
+      "investment": "Skill first, then Burst; ordinary Normal Attack talent is not needed for his main Skill-state damage. Keep Burning or Burgeon damage available to generate Nightsoul points.",
       "url": "https://keqingmains.com/q/kinich-quickguide/",
       "additionalUrls": []
     },
@@ -642,7 +653,7 @@
       "strengths": ["Front-loaded Hydro", "Mobility"],
       "limitations": ["Aura setup", "Execution sensitivity"],
       "context": "Forward Vaporize",
-      "investment": "Skill first and HP/CRIT with EM as appropriate; verify aura and target timing.",
+      "investment": "Level 90 and Skill first, then Burst. Her Sharky bites scale with Skill, not ordinary Normal Attack talent. Build HP/CRIT and appropriate EM; verify Pyro aura timing.",
       "url": "https://keqingmains.com/q/mualani-quickguide/",
       "additionalUrls": []
     },
@@ -707,7 +718,7 @@
       "strengths": ["Strong on-field Pyro", "Flexible rotations"],
       "limitations": ["Healing restriction", "Survival"],
       "context": "Vaporize / Overload",
-      "investment": "Normal Attack first for Bond of Life-enhanced strikes; reserve resources for survival support.",
+      "investment": "Normal Attack first for Bond of Life-enhanced strikes. Burst healing does not scale with Burst talent level; level it for damage only as needed. Reserve resources for survival support.",
       "url": "https://keqingmains.com/q/arlecchino-quickguide/",
       "additionalUrls": []
     },
@@ -718,9 +729,12 @@
       "role": "Sub DPS",
       "reason": "Reliable off-field Geo damage with little field time. Linnea brings healing and Lunar utility in the relevant current archetype; Chiori remains useful where constructs and Geo damage are desired but sustain is already covered.",
       "strengths": ["Off-field Geo", "Fast swaps"],
-      "limitations": ["Geo construct constraints", "Slot competition"],
+      "limitations": [
+        "C0 second doll requires Geo construct or Lunar-Crystallize condition",
+        "Slot competition"
+      ],
       "context": "Geo double core",
-      "investment": "Skill first and DEF/CRIT; compare C0 construct access before buying constellations.",
+      "investment": "Skill first and DEF/CRIT. At C0, another Geo construct or Lunar-Crystallize can activate the second doll; compare those options before spending on C1.",
       "url": "https://keqingmains.com/q/chiori-quickguide/",
       "additionalUrls": []
     },
@@ -755,11 +769,14 @@
       "tier": "A",
       "status": "Provisional",
       "role": "Support",
-      "reason": "C6 compresses healing and powerful buffs in Pyro/Electro-only Overloaded teams. In mixed-element encounters Sucrose or Xilonen is more flexible, but within restriction Chevreuse is a high-value budget support.",
+      "reason": "In Pyro/Electro-only teams, Overloaded activates her A1 resistance reduction. Her ATK buff requires Overloaded followed by an enhanced hold Skill; the C6 healing-triggered Pyro/Electro damage buff is not itself restricted to two-element teams. Mixed teams lose the A1 shred, so compare the remaining benefits.",
       "strengths": ["Overloaded buff", "Healing"],
-      "limitations": ["Strict composition"],
+      "limitations": [
+        "A1 shred requires only Pyro/Electro",
+        "C6 damage buff is constellation-dependent"
+      ],
       "context": "Pyro/Electro Overload",
-      "investment": "Build HP to buff requirement and Skill healing; check C6 and element restrictions.",
+      "investment": "Build up to 40,000 HP for the A4 ATK buff cap. Level Skill for healing as needed; its talent level does not increase the A4 ATK buff or C6 damage bonus.",
       "url": "https://keqingmains.com/q/chevreuse-quickguide/",
       "additionalUrls": []
     },
@@ -768,13 +785,13 @@
       "tier": "A",
       "status": "Provisional",
       "role": "Main DPS",
-      "reason": "Short Crystallize-fed Skill bursts fit interrupted rotations and Geo-favored encounters. Zibai focuses direct Lunar-Crystallize and needs Hydro; Navia can use broader crystal generation instead.",
+      "reason": "Short Skill bursts exploit interrupted windows. In addition to ordinary Crystallize shards, Lunar-Crystallize can directly grant Shrapnel stacks up to once per second; it does not create ordinary shard shields. Zibai is a direct Lunar-Crystallize carry, while Navia retains broader Geo quickswap roles.",
       "strengths": ["Front-loaded Geo", "Flexible windows"],
-      "limitations": ["Crystallize generation"],
+      "limitations": ["Reaction access", "Lunar-Crystallize does not create normal shard shields"],
       "context": "Geo quickswap",
-      "investment": "Skill first, then Burst/Normal Attack for actual field time; check crystal availability.",
-      "url": "https://keqingmains.com/q/navia-quickguide/",
-      "additionalUrls": []
+      "investment": "Skill first, then Burst or Normal Attack for actual field time. Build ATK and CRIT, not DEF or stacked EM merely because the team uses Lunar-Crystallize.",
+      "url": "https://keqingmains.com/navia/",
+      "additionalUrls": ["https://keqingmains.com/q/navia-quickguide/"]
     },
     {
       "name": "Charlotte",
@@ -1460,7 +1477,7 @@
       "tier": "A",
       "status": "Mechanics-based editorial",
       "role": "Support",
-      "reason": "Reliable shielding enables low-interruption rotations where raw damage buffs alone cannot. Xilonen and Linnea can outperform him for damage or healing requirements; shield does not solve Moongecko's heal-to-full mechanic.",
+      "reason": "Reliable shielding enables low-interruption rotations where raw damage buffs alone cannot. Lunar-Crystallize constructs can interact with his resonance, but Linnea or Gorou can be better for specialized damage or healing requirements. A shield does not solve Moongecko's heal-to-full mechanic.",
       "strengths": ["Shield", "Broad resistance reduction"],
       "limitations": ["No healing", "Damage opportunity cost"],
       "context": "Interruption-sensitive carries",
@@ -1623,13 +1640,13 @@
       "tier": "B+",
       "status": "Mechanics-based editorial",
       "role": "Sub DPS",
-      "reason": "Her defense reduction and C4 multi-target Burst create genuine value rather than simply lower personal damage. Compared with Yae or Fischl, energy and stationary field constraints make her less consistent.",
+      "reason": "DEF reduction and C4 multi-target Burst support her Electro role. The updated guide also describes Quickburn with Durin, Fischl and Prune; Lisa is not Hexerei herself. Energy and stationary field constraints remain important.",
       "strengths": ["DEF reduction", "C4 multi-target Electro"],
       "limitations": ["Energy", "Stationary Burst"],
-      "context": "Aggravate / Electro support",
-      "investment": "Burst first for off-field damage; ensure rotation energy, then only invest in Hold Skill if used.",
-      "url": "https://keqingmains.com/lisa/",
-      "additionalUrls": []
+      "context": "Aggravate / Quickburn / Electro support",
+      "investment": "Burst at least as high as Skill for off-field damage. For Aggravate, level 90 is valuable; ensure ER before artifact upgrades.",
+      "url": "https://keqingmains.com/q/lisa-quickguide/",
+      "additionalUrls": ["https://keqingmains.com/lisa/"]
     },
     {
       "name": "Mona",
@@ -1764,7 +1781,7 @@
       "tier": "B+",
       "status": "Provisional",
       "role": "Sub DPS",
-      "reason": "A free sustained Dendro field is a workable Hyperbloom or Bloom core; Nahida and Lauma add stronger specialized support. Pyro contact can end the field, so Burgeon setup requires care.",
+      "reason": "A free sustained Dendro field is a workable Hyperbloom or Bloom core. Nahida and Lauma add specialized support. Pyro interaction with the lamp must be managed carefully in Burgeon rotations.",
       "strengths": ["Free Dendro", "Persistent field"],
       "limitations": ["Energy", "Field positioning"],
       "context": "Hyperbloom / Bloom",
@@ -1777,7 +1794,7 @@
       "tier": "E",
       "status": "Provisional",
       "role": "Main DPS",
-      "reason": "Free Hydro and Ousia utility can solve limited mechanics, but stationary Skill exposure and weak sustained application limit value as a reaction enabler. Barbara or Xingqiu is a better budget fit for many teams.",
+      "reason": "Free Hydro and Pneuma utility can address limited mechanics, including Ousia-aligned enemies. Stationary Skill exposure and weak sustained application limit reaction-enabling value; Barbara or Xingqiu is a better budget fit for many teams.",
       "strengths": ["Free Hydro", "Ousia utility"],
       "limitations": ["Low sustained application", "Field exposure"],
       "context": "Niche Hydro mechanics",

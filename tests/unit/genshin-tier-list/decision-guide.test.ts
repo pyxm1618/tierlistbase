@@ -56,10 +56,20 @@ describe("Genshin dated player decisions and archived evidence", () => {
     expect(members.every((name) => names.has(name))).toBe(true);
   });
 
+  it("keeps reported Abyss teams distinct and records non-default builds", () => {
+    expect(data.abyss.reportedTeams).toHaveLength(2);
+    const members = data.abyss.reportedTeams.flatMap((team) => team.members);
+    expect(members).toHaveLength(8);
+    expect(new Set(members).size).toBe(8);
+    expect(data.abyss.reportedTeams[0]?.note).toContain("C1");
+    expect(data.bosses.teams.every((team) => team.reportedExample.includes("player") || team.reportedExample.includes("Player"))).toBe(true);
+  });
+
   it("attaches precise evidence links and explicit review dates to dated decisions", () => {
     const records = [
       ...data.newCharacters,
       data.abyss,
+      ...data.abyss.reportedTeams,
       data.theater,
       ...data.bosses.teams,
       ...data.comparisons.records,

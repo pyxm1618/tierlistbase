@@ -1,4 +1,5 @@
 import review from "../src/modules/genshin-tier-list/version-review-data.json";
+import checks from "../src/modules/genshin-tier-list/mechanics-source-checks.json";
 import snapshot from "../src/modules/genshin-tier-list/archived-snapshots/genshin-impact.json";
 import { buildVersionReview } from "../src/modules/genshin-tier-list/version-review";
 import { roles, tiers, type Character } from "../src/modules/genshin-tier-list/characters";
@@ -39,6 +40,16 @@ for (const entry of review.assessments) {
     errors.push("Invalid graded evidence: " + entry.name);
   }
 }
+const checkedNames = new Set(checks.checks.map((check) => check.name));
+if (checkedNames.size !== checks.checks.length || checks.targetVersion !== review.version) {
+  errors.push("Invalid mechanics-check identity");
+}
+for (const check of checks.checks) {
+  const entry = entries.find((entry) => entry.name === check.name);
+  if (!entry?.evidenceSources.some((source) => source.url === check.url)) {
+    errors.push("Unbound mechanics check: " + check.name);
+  }
+}
 if (review.checkedAt >= review.reviewBy) errors.push("Invalid review checkpoint");
 const reviewDue = new Date().toISOString().slice(0, 10) >= review.reviewBy;
 const coverageComplete = !counts.Unrated;
@@ -47,6 +58,7 @@ const report = {
   version: review.version,
   total: entries.length,
   counts,
+  mechanicsSourcesChecked: checkedNames.size,
   reviewDue,
   coverageComplete,
   full,

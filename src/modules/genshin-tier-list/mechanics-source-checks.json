@@ -1,0 +1,175 @@
+{
+  "targetVersion": "7.2",
+  "checkedOn": "2026-12-12",
+  "scope": "Read-source mechanics and investment spot-checks. Guide version is distinct from game version. These checks do not independently establish relative grades or combat outcomes.",
+  "checks": [
+    {
+      "name": "Dahlia",
+      "sourceVersion": "5.7",
+      "url": "https://keqingmains.com/q/dahlia-quickguide/",
+      "scope": "Burst scaling and attack-speed support; current comparative tier remains provisional."
+    },
+    {
+      "name": "Mavuika",
+      "sourceVersion": "5.7",
+      "url": "https://keqingmains.com/q/mavuika-quickguide/",
+      "scope": "Talent order and off-field application, not a current damage ranking."
+    },
+    {
+      "name": "Citlali",
+      "sourceVersion": "5.4",
+      "url": "https://keqingmains.com/q/citlali-quickguide/",
+      "scope": "Shield scaling and resistance-reduction elements."
+    },
+    {
+      "name": "Chevreuse",
+      "sourceVersion": "5.6",
+      "url": "https://keqingmains.com/q/chevreuse-quickguide/",
+      "scope": "Separate A1, A4 and C6 conditions and HP cap."
+    },
+    {
+      "name": "Arlecchino",
+      "sourceVersion": "Luna VIII",
+      "url": "https://keqingmains.com/q/arlecchino-quickguide/",
+      "scope": "Normal Attack scaling and Burst healing distinction."
+    },
+    {
+      "name": "Lan Yan",
+      "sourceVersion": "5.3",
+      "url": "https://keqingmains.com/q/lan-yan-quickguide/",
+      "scope": "Artifact effect and role-dependent investment."
+    },
+    {
+      "name": "Chasca",
+      "sourceVersion": "5.8",
+      "url": "https://keqingmains.com/q/chasca-quickguide/",
+      "scope": "Skill scaling and C0 shell conversion limit."
+    },
+    {
+      "name": "Kinich",
+      "sourceVersion": "5.6",
+      "url": "https://keqingmains.com/q/kinich-quickguide/",
+      "scope": "Talent priority and reaction-dependent resource gain."
+    },
+    {
+      "name": "Mualani",
+      "sourceVersion": "5.8",
+      "url": "https://keqingmains.com/q/mualani-quickguide/",
+      "scope": "Level and talent scaling for forward Vaporize."
+    },
+    {
+      "name": "Navia",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/navia/",
+      "scope": "7.1 extended guide: Lunar-Crystallize Shrapnel and damage scaling."
+    },
+    {
+      "name": "Chiori",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/chiori-quickguide/",
+      "scope": "C0 second-doll condition and limits of C1 examples."
+    },
+    {
+      "name": "Lisa",
+      "sourceVersion": "7.2",
+      "url": "https://keqingmains.com/q/lisa-quickguide/",
+      "scope": "7.2 guide: Quickburn team context, faction distinction and investment."
+    },
+    {
+      "name": "Aino",
+      "sourceVersion": "Luna I",
+      "url": "https://keqingmains.com/q/aino-quickguide/",
+      "scope": "Low-investment off-field Hydro and Moonsign support."
+    },
+    {
+      "name": "Linnea",
+      "sourceVersion": "Luna VI",
+      "url": "https://keqingmains.com/q/linnea-quickguide/",
+      "scope": "DEF, Skill damage and optional healing investment."
+    },
+    {
+      "name": "Illuga",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/illuga-quickguide/",
+      "scope": "Support buff scales with Burst, ascension EM and energy."
+    },
+    {
+      "name": "Zibai",
+      "sourceVersion": "Luna VI",
+      "url": "https://keqingmains.com/q/zibai-quickguide/",
+      "scope": "DEF scaling and Skill-state attack talent distinction."
+    },
+    {
+      "name": "Vodyanitsa",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/vodyanitsa-quickguide/",
+      "scope": "Skill, level scaling and optional Burst."
+    },
+    {
+      "name": "Odette",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/odette-quickguide/",
+      "scope": "Skill application, ATK threshold and rotation flexibility."
+    },
+    {
+      "name": "Sandrone",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/sandrone-quickguide/",
+      "scope": "Normal Attack talent for Charged Attacks, then Burst and Skill; 7.2 encounter issues remain separately linked."
+    },
+    {
+      "name": "Escoffier",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/escoffier-quickguide/",
+      "scope": "Team element-count condition; healing and damage investment."
+    },
+    {
+      "name": "Skirk",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/skirk-quickguide/",
+      "scope": "7.1 guide includes specific Hydro/Cryo teams and Dahlia/Vodyanitsa alternatives; C6 Candace examples are conditional."
+    },
+    {
+      "name": "Zhongli",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/zhongli-quickguide/",
+      "scope": "7.1 Lunar-Crystallize context and defensive opportunity cost."
+    },
+    {
+      "name": "Traveler (Hydro)",
+      "sourceVersion": "4.8",
+      "url": "https://keqingmains.com/q/hydro-traveler-quickguide/",
+      "scope": "Corrected Pneuma alignment; old guide cannot certify a 7.2 tier."
+    },
+    {
+      "name": "Traveler (Anemo)",
+      "sourceVersion": "3.0",
+      "url": "https://keqingmains.com/anemo-traveler/",
+      "scope": "Swirl, displacement and artifact support; legacy guide only."
+    },
+    {
+      "name": "Traveler (Geo)",
+      "sourceVersion": "3.0",
+      "url": "https://keqingmains.com/geo-traveler/",
+      "scope": "Construct placement and C0 limits; legacy guide only, not a 7.2 comparison."
+    },
+    {
+      "name": "Traveler (Electro)",
+      "sourceVersion": "2.8",
+      "url": "https://keqingmains.com/electro-traveler/",
+      "scope": "Energy support and ER requirements; legacy guide only."
+    },
+    {
+      "name": "Traveler (Dendro)",
+      "sourceVersion": "legacy",
+      "url": "https://keqingmains.com/q/dendro-traveler-quickguide/",
+      "scope": "Field interaction and energy; no claim of unconditional Pyro destruction."
+    },
+    {
+      "name": "Traveler (Pyro)",
+      "sourceVersion": "5.5",
+      "url": "https://keqingmains.com/q/pyro-traveler-quickguide/",
+      "scope": "Nightsoul, Scroll support and constellation conditions; no C1 effects at C0."
+    }
+  ]
+}
