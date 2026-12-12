@@ -5,13 +5,18 @@ export type WowClass = (typeof WOW_CLASSES)[number];
 export const WOW_LIVE_REVIEWED_AT = "2026-12-12";
 export const WOW_LIVE_SOURCES = {
   classes: "https://worldofwarcraft.blizzard.com/en-us/news/24304075/",
-  launch: "https://worldofwarcraft.blizzard.com/en-us/news/24315820/world-of-warcraft-forever-now-live",
+  launch:
+    "https://worldofwarcraft.blizzard.com/en-us/news/24315820/world-of-warcraft-forever-now-live",
   dungeons: "https://worldofwarcraft.blizzard.com/en-us/news/24301455",
-  raids: "https://worldofwarcraft.blizzard.com/en-us/news/24320506/las-bandas-de-world-of-warcraft-forever-comienzan-el-9-de-diciembre",
-  hotfixes: "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/1",
-  classTuning: "https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-%E2%80%93-december-4-7/2438971",
+  raids:
+    "https://worldofwarcraft.blizzard.com/en-us/news/24320506/las-bandas-de-world-of-warcraft-forever-comienzan-el-9-de-diciembre",
+  hotfixes:
+    "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/1",
+  classTuning:
+    "https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-%E2%80%93-december-4-7/2438971",
   leveling: "https://overgear.com/guides/wow-forever/best-leveling-class/",
-  playerExperience: "https://www.reddit.com/r/wowforever/comments/1yif46f/some_notes_on_early_leveling_with_different/",
+  playerExperience:
+    "https://www.reddit.com/r/wowforever/comments/1yif46f/some_notes_on_early_leveling_with_different/",
   foreverLogs: "https://foreverlogs.gg/",
   warcraftLogs: "https://forever.warcraftlogs.com/",
 } as const;
@@ -65,7 +70,7 @@ export const WOW_CLASS_DECISIONS: Readonly<Record<WowClass, ClassDecision>> = {
     sources: ["classes", "leveling", "classTuning", "hotfixes"],
   },
   Shaman: {
-    leveling: "Enhancement for melee questing; consider Elemental for a casting playstyle.",
+    leveling: "Enhancement for melee questing; consider Elemental for ranged spell damage.",
     solo: "Compare melee gear, spell resources and the time needed between pulls.",
     group: "Decide whether damage or Restoration healing is the role your party needs.",
     caveat: "December Elemental mana-cost and Enhancement spell changes affect build comparisons.",

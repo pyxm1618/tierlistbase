@@ -68,7 +68,9 @@ export async function probeForeverLogs(input: {
           damageMode: "standard",
         },
       });
-      if (parsed.issues.length) throw new Error("Live statistics payload failed context validation");
+      if (parsed.issues.length) {
+        throw new Error("Live statistics payload failed context validation");
+      }
       samples.push({
         metric,
         observationCount: parsed.observations.length,

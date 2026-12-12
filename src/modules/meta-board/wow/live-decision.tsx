@@ -16,9 +16,9 @@ export function WowLiveDecisionGuide() {
       <h2 id="wow-live-guide-heading">Live Game: Class &amp; Leveling Decisions</h2>
       <p>
         Reviewed <time dateTime={WOW_LIVE_REVIEWED_AT}>{WOW_LIVE_REVIEWED_AT}</time> · Level 1–60.
-        Use the conditional editorial advice below to choose a character or leveling approach.
-        These are not measured performance rankings. The Level 30 Beta board below remains a
-        historical archive.
+      </p>
+      <p>These conditional suggestions are not measured performance rankings.</p>
+      <p>The Level 30 Beta board below remains a historical archive.
       </p>
       <p>
         <a href={WOW_LIVE_SOURCES.launch}>Official launch context</a> ·{" "}
@@ -82,8 +82,9 @@ export function WowLiveDecisionGuide() {
       </div>
       <p>
         For live combat records, consult <a href={WOW_LIVE_SOURCES.foreverLogs}>Forever Logs</a>{" "}
-        or <a href={WOW_LIVE_SOURCES.warcraftLogs}>Warcraft Logs</a>. No live performance grade
-        has been imported or computed here. The archival scores below are not substitutes.
+        or <a href={WOW_LIVE_SOURCES.warcraftLogs}>Warcraft Logs</a>.
+      </p>
+      <p>No live performance grade has been computed here. The archival scores are not substitutes.
       </p>
     </section>
   );
