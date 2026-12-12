@@ -1,0 +1,781 @@
+{
+  "targetVersion": "7.2",
+  "checkedOn": "2026-12-12",
+  "scope": "Read-source mechanics and investment spot-checks. Guide version is distinct from game version. These checks do not independently establish relative grades or combat outcomes.",
+  "checks": [
+    {
+      "name": "Dahlia",
+      "sourceVersion": "5.7",
+      "url": "https://keqingmains.com/q/dahlia-quickguide/",
+      "scope": "Burst scaling and attack-speed support; current comparative tier remains provisional."
+    },
+    {
+      "name": "Mavuika",
+      "sourceVersion": "5.7",
+      "url": "https://keqingmains.com/q/mavuika-quickguide/",
+      "scope": "Talent order and off-field application, not a current damage ranking."
+    },
+    {
+      "name": "Citlali",
+      "sourceVersion": "5.4",
+      "url": "https://keqingmains.com/q/citlali-quickguide/",
+      "scope": "Shield scaling and resistance-reduction elements."
+    },
+    {
+      "name": "Chevreuse",
+      "sourceVersion": "5.6",
+      "url": "https://keqingmains.com/q/chevreuse-quickguide/",
+      "scope": "Separate A1, A4 and C6 conditions and HP cap."
+    },
+    {
+      "name": "Arlecchino",
+      "sourceVersion": "Luna VIII",
+      "url": "https://keqingmains.com/q/arlecchino-quickguide/",
+      "scope": "Normal Attack scaling and Burst healing distinction."
+    },
+    {
+      "name": "Lan Yan",
+      "sourceVersion": "5.3",
+      "url": "https://keqingmains.com/q/lan-yan-quickguide/",
+      "scope": "Artifact effect and role-dependent investment."
+    },
+    {
+      "name": "Chasca",
+      "sourceVersion": "5.8",
+      "url": "https://keqingmains.com/q/chasca-quickguide/",
+      "scope": "Skill scaling and C0 shell conversion limit."
+    },
+    {
+      "name": "Kinich",
+      "sourceVersion": "5.6",
+      "url": "https://keqingmains.com/q/kinich-quickguide/",
+      "scope": "Talent priority and reaction-dependent resource gain."
+    },
+    {
+      "name": "Mualani",
+      "sourceVersion": "5.8",
+      "url": "https://keqingmains.com/q/mualani-quickguide/",
+      "scope": "Level and talent scaling for forward Vaporize."
+    },
+    {
+      "name": "Navia",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/navia/",
+      "scope": "7.1 extended guide: Lunar-Crystallize Shrapnel and damage scaling."
+    },
+    {
+      "name": "Chiori",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/chiori-quickguide/",
+      "scope": "C0 second-doll condition and limits of C1 examples."
+    },
+    {
+      "name": "Lisa",
+      "sourceVersion": "7.2",
+      "url": "https://keqingmains.com/q/lisa-quickguide/",
+      "scope": "7.2 guide: Quickburn team context, faction distinction and investment."
+    },
+    {
+      "name": "Aino",
+      "sourceVersion": "Luna I",
+      "url": "https://keqingmains.com/q/aino-quickguide/",
+      "scope": "Low-investment off-field Hydro and Moonsign support."
+    },
+    {
+      "name": "Linnea",
+      "sourceVersion": "Luna VI",
+      "url": "https://keqingmains.com/q/linnea-quickguide/",
+      "scope": "DEF, Skill damage and optional healing investment."
+    },
+    {
+      "name": "Illuga",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/illuga-quickguide/",
+      "scope": "Support buff scales with Burst, ascension EM and energy."
+    },
+    {
+      "name": "Zibai",
+      "sourceVersion": "Luna VI",
+      "url": "https://keqingmains.com/q/zibai-quickguide/",
+      "scope": "DEF scaling and Skill-state attack talent distinction."
+    },
+    {
+      "name": "Vodyanitsa",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/vodyanitsa-quickguide/",
+      "scope": "Skill, level scaling and optional Burst."
+    },
+    {
+      "name": "Odette",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/odette-quickguide/",
+      "scope": "Skill application, ATK threshold and rotation flexibility."
+    },
+    {
+      "name": "Sandrone",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/sandrone-quickguide/",
+      "scope": "Normal Attack talent for Charged Attacks, then Burst and Skill; 7.2 encounter issues remain separately linked."
+    },
+    {
+      "name": "Escoffier",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/escoffier-quickguide/",
+      "scope": "Team element-count condition; healing and damage investment."
+    },
+    {
+      "name": "Skirk",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/skirk-quickguide/",
+      "scope": "7.1 guide includes specific Hydro/Cryo teams and Dahlia/Vodyanitsa alternatives; C6 Candace examples are conditional."
+    },
+    {
+      "name": "Zhongli",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/zhongli-quickguide/",
+      "scope": "7.1 Lunar-Crystallize context and defensive opportunity cost."
+    },
+    {
+      "name": "Traveler (Hydro)",
+      "sourceVersion": "4.8",
+      "url": "https://keqingmains.com/q/hydro-traveler-quickguide/",
+      "scope": "Corrected Pneuma alignment; old guide cannot certify a 7.2 tier."
+    },
+    {
+      "name": "Traveler (Anemo)",
+      "sourceVersion": "3.0",
+      "url": "https://keqingmains.com/anemo-traveler/",
+      "scope": "Swirl, displacement and artifact support; legacy guide only."
+    },
+    {
+      "name": "Traveler (Geo)",
+      "sourceVersion": "3.0",
+      "url": "https://keqingmains.com/geo-traveler/",
+      "scope": "Construct placement and C0 limits; legacy guide only, not a 7.2 comparison."
+    },
+    {
+      "name": "Traveler (Electro)",
+      "sourceVersion": "2.8",
+      "url": "https://keqingmains.com/electro-traveler/",
+      "scope": "Energy support and ER requirements; legacy guide only."
+    },
+    {
+      "name": "Traveler (Dendro)",
+      "sourceVersion": "legacy",
+      "url": "https://keqingmains.com/q/dendro-traveler-quickguide/",
+      "scope": "Field interaction and energy; no claim of unconditional Pyro destruction."
+    },
+    {
+      "name": "Traveler (Pyro)",
+      "sourceVersion": "5.5",
+      "url": "https://keqingmains.com/q/pyro-traveler-quickguide/",
+      "scope": "Nightsoul, Scroll support and constellation conditions; no C1 effects at C0."
+    },
+    {
+      "name": "Alyosha",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/alyosha-quickguide/",
+      "scope": "Skill ATK buff, fixed Stellar bonus and secondary damage talent."
+    },
+    {
+      "name": "Lohen",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/lohen-quickguide/",
+      "scope": "Main damage scaling and dependence on off-field partners."
+    },
+    {
+      "name": "Nicole",
+      "sourceVersion": "Luna VIII",
+      "url": "https://keqingmains.com/q/nicole-quickguide/",
+      "scope": "Skill and shield priority; separate Hexerei restrictions."
+    },
+    {
+      "name": "Prune",
+      "sourceVersion": "Luna VII",
+      "url": "https://keqingmains.com/q/prune-quickguide/",
+      "scope": "Buff recipients, C6 and talent-level independence."
+    },
+    {
+      "name": "Varka",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/varka-quickguide/",
+      "scope": "Skill-state scaling and team element conditions."
+    },
+    {
+      "name": "Columbina",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/columbina-quickguide/",
+      "scope": "Distinct talent needs for off-field support and on-field Lunar-Bloom."
+    },
+    {
+      "name": "Durin",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/durin-quickguide/",
+      "scope": "Corrected mutually exclusive support and personal-damage modes."
+    },
+    {
+      "name": "Jahoda",
+      "sourceVersion": "Luna III",
+      "url": "https://keqingmains.com/q/jahoda-quickguide/",
+      "scope": "Burst sustain and field-time cost of Ascendant Gleam application."
+    },
+    {
+      "name": "Nefer",
+      "sourceVersion": "Luna II",
+      "url": "https://keqingmains.com/q/nefer-quickguide/",
+      "scope": "Skill damage, Dew preparation and distinction from ordinary Bloom level scaling."
+    },
+    {
+      "name": "Flins",
+      "sourceVersion": "Luna VI",
+      "url": "https://keqingmains.com/q/flins-quickguide/",
+      "scope": "Burst-dominant output and direct-versus-reaction damage scaling."
+    },
+    {
+      "name": "Lauma",
+      "sourceVersion": "Luna V",
+      "url": "https://keqingmains.com/q/lauma-quickguide/",
+      "scope": "Skill/Burst priority and ordinary versus Lunar reaction scaling."
+    },
+    {
+      "name": "Ineffa",
+      "sourceVersion": "Luna V",
+      "url": "https://keqingmains.com/q/ineffa-quickguide/",
+      "scope": "Reaction-level scaling and shield-versus-damage talent priorities."
+    },
+    {
+      "name": "Ifa",
+      "sourceVersion": "Luna I",
+      "url": "https://keqingmains.com/q/ifa-quickguide/",
+      "scope": "Reaction scaling, Skill healing and optional talent damage."
+    },
+    {
+      "name": "Iansan",
+      "sourceVersion": "Luna II",
+      "url": "https://keqingmains.com/q/iansan-quickguide/",
+      "scope": "Movement-dependent ATK buff and Burst scaling."
+    },
+    {
+      "name": "Varesa",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/varesa-quickguide/",
+      "scope": "Talent order and weapon/team constraints."
+    },
+    {
+      "name": "Yumemizuki Mizuki",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/mizuki-quickguide/",
+      "scope": "Skill provides party Stellar Swirl bonus; Revelation damage is largely talent-independent; Burst is healing-driven."
+    },
+    {
+      "name": "Xilonen",
+      "sourceVersion": "5.4",
+      "url": "https://keqingmains.com/q/xilonen-quickguide/",
+      "scope": "Base support scaling; older guide does not establish 7.2 comparative strength."
+    },
+    {
+      "name": "Gaming",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/gaming-quickguide/",
+      "scope": "Enhanced Plunge scaling, HP threshold and conditional ordinary Plunge investment."
+    },
+    {
+      "name": "Furina",
+      "sourceVersion": "Luna II",
+      "url": "https://keqingmains.com/q/furina-quickguide/",
+      "scope": "HP-scaled Skill and party damage buffs; healing needs."
+    },
+    {
+      "name": "Neuvillette",
+      "sourceVersion": "Luna IV",
+      "url": "https://keqingmains.com/q/neuvillette-quickguide/",
+      "scope": "Charged Attack scaling, HP and Sourcewater Droplet role."
+    },
+    {
+      "name": "Wriothesley",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/wriothesley-quickguide/",
+      "scope": "C0 sustain and shield requirements; Burst can be skipped in Stellar teams."
+    },
+    {
+      "name": "Nahida",
+      "sourceVersion": "5.6",
+      "url": "https://keqingmains.com/q/nahida-quickguide/",
+      "scope": "Base persistent Skill application, reaction scaling and team-dependent Burst value."
+    },
+    {
+      "name": "Nilou",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/nilou-quickguide/",
+      "scope": "Hydro/Dendro restriction and HP-based Bloom buff."
+    },
+    {
+      "name": "Yae Miko",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/yae-quickguide/",
+      "scope": "Skill priority and optional Burst in Revelation Stellar-Conduct teams."
+    },
+    {
+      "name": "Kaedehara Kazuha",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/kazuha-quickguide/",
+      "scope": "PHEC support, Viridescent Venerer, EM/level and optional Burst by rotation."
+    },
+    {
+      "name": "Ganyu",
+      "sourceVersion": "Luna IV",
+      "url": "https://keqingmains.com/q/ganyu-quickguide/",
+      "scope": "Role-specific talent and aura requirements."
+    },
+    {
+      "name": "Diona",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/diona-quickguide/",
+      "scope": "C6 EM/Stellar Glimmer support and shield-duration cap."
+    },
+    {
+      "name": "Keqing",
+      "sourceVersion": "Luna I",
+      "url": "https://keqingmains.com/q/keqing-quickguide/",
+      "scope": "Reaction level scaling and distributed talent damage."
+    },
+    {
+      "name": "Klee",
+      "sourceVersion": "Luna IV",
+      "url": "https://keqingmains.com/q/klee-quickguide/",
+      "scope": "Hexerei homework, Normal Attack priority and C2 support outside C0."
+    },
+    {
+      "name": "Mona",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/mona-quickguide/",
+      "scope": "Omen duration and bonus levels; support versus C6 DPS."
+    },
+    {
+      "name": "Sucrose",
+      "sourceVersion": "Luna VI",
+      "url": "https://keqingmains.com/q/sucrose-quickguide/",
+      "scope": "EM buffs, Swirl/chain reactions and low-priority talent levels."
+    },
+    {
+      "name": "Venti",
+      "sourceVersion": "Luna V",
+      "url": "https://keqingmains.com/q/venti-quickguide/",
+      "scope": "Separate four Venti playstyles and their investment order."
+    },
+    {
+      "name": "Mitya",
+      "sourceVersion": "2026-11-28",
+      "url": "https://www.icy-veins.com/genshin-impact/mitya-guide-best-builds",
+      "scope": "On-field Normal Attack versus off-field Skill priority. Source rank not adopted."
+    },
+    {
+      "name": "Vesna",
+      "sourceVersion": "2026-11-03",
+      "url": "https://www.icy-veins.com/genshin-impact/vesna-guide-best-builds",
+      "scope": "Skill and Burst are the primary Stellar Swirl damage talents; ordinary Normal Attack is low priority."
+    },
+    {
+      "name": "Cyno",
+      "sourceVersion": "TCL Revelation kit",
+      "url": "https://library.keqingmains.com/characters/electro/cyno",
+      "scope": "Six-second Skill entry, separate Burst route, C1 and C2 effects."
+    },
+    {
+      "name": "Traveler (Cryo)",
+      "sourceVersion": "TCL kit",
+      "url": "https://library.keqingmains.com/characters/cryo/traveler-cryo",
+      "scope": "Stellar reaction conversion, resonance stat bonuses, constellation separation."
+    },
+    {
+      "name": "Fischl",
+      "sourceVersion": "Luna VI (Flins guide)",
+      "url": "https://keqingmains.com/q/flins-quickguide/",
+      "scope": "Confirmed Hexerei-dependent Lunar-Charged/Overloaded buffs in Flins teams; Fischl's own quick guide predates Hexerei."
+    },
+    {
+      "name": "Qiqi",
+      "sourceVersion": "Luna VIII",
+      "url": "https://keqingmains.com/q/qiqi-quickguide/",
+      "scope": "Revelation sustain and reaction buff; Skill for healing, optional Burst damage."
+    },
+    {
+      "name": "Razor",
+      "sourceVersion": "6.2 update",
+      "url": "https://gamewith.net/genshin-impact/article/show/71621",
+      "scope": "Updated C6 EM and CRIT-related benefit; not a current comparative grade."
+    },
+    {
+      "name": "Valeriy",
+      "sourceVersion": "revision not labelled",
+      "url": "https://gamewith.net/genshin-impact/article/show/76469",
+      "scope": "Normal Attack talent improves the special Charged Attack buff; Skill scales the shield; Burst is secondary to support stats. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Ororon",
+      "sourceVersion": "5.8",
+      "url": "https://keqingmains.com/q/ororon-quickguide/",
+      "scope": "Electro-Charged or Nightsoul damage enables his passive; Burst taunt is not a reliable control against bosses. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Kachina",
+      "sourceVersion": "5.0",
+      "url": "https://keqingmains.com/q/kachina-quickguide/",
+      "scope": "Off-field Skill and Scroll artifact support; talent investment is mainly for personal damage. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Emilie",
+      "sourceVersion": "5.4",
+      "url": "https://keqingmains.com/q/emilie-quickguide/",
+      "scope": "Persistent Burning supports her direct off-field damage; modest Dendro application makes her less general than Nahida. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Clorinde",
+      "sourceVersion": "5.7",
+      "url": "https://keqingmains.com/q/clorinde-quickguide/",
+      "scope": "Skill-state attacks use Skill multipliers; self-healing does not provide C0 interruption immunity. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Sethos",
+      "sourceVersion": "4.7",
+      "url": "https://keqingmains.com/q/sethos-quickguide/",
+      "scope": "Separate Burst-driven attacks and short charged-shot windows; energy is spent differently by each playstyle. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Sigewinne",
+      "sourceVersion": "4.7",
+      "url": "https://keqingmains.com/q/sigewinne-quickguide/",
+      "scope": "HP-scaled healing and limited off-field Skill damage buff; Burst is optional in healer builds. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Xianyun",
+      "sourceVersion": "4.7",
+      "url": "https://keqingmains.com/q/xianyun-quickguide/",
+      "scope": "Burst healing and passive plunge support; support value depends on ATK, energy and intended attacks. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Charlotte",
+      "sourceVersion": "4.7",
+      "url": "https://keqingmains.com/q/charlotte-quickguide/",
+      "scope": "Burst gives teamwide healing; Skill marks supply off-field Cryo, with damage investment optional. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Freminet",
+      "sourceVersion": "Luna III",
+      "url": "https://keqingmains.com/q/freminet-quickguide/",
+      "scope": "Cryo, Physical and Plunge approaches have different team and attack priorities; C2 affects energy. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Lynette",
+      "sourceVersion": "4.7",
+      "url": "https://keqingmains.com/q/lynette-quickguide/",
+      "scope": "Off-field Burst, artifact-based elemental shred, and C6 Anemo infusion; not innate universal resistance reduction. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Lyney",
+      "sourceVersion": "4.0",
+      "url": "https://keqingmains.com/q/lyney-quick-guide/",
+      "scope": "Charged Shot and hat damage use Normal Attack talent; Pyro teammates and enemy aura matter to the passive. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Kirara",
+      "sourceVersion": "4.0",
+      "url": "https://keqingmains.com/q/kirara-quickguide/",
+      "scope": "HP-dependent Skill shielding and held-Skill on-field application; off-field application is limited without relevant constellations. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Baizhu",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/baizhu-quickguide/",
+      "scope": "Skill heals the party; Burst provides recurring healing and weak shields rather than a durable full shield. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Kaveh",
+      "sourceVersion": "5.7",
+      "url": "https://keqingmains.com/q/kaveh-quickguide/",
+      "scope": "Burst-dependent infusion and Bloom self-healing; reaction level depends on who actually triggers Bloom. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Dehya",
+      "sourceVersion": "Luna I",
+      "url": "https://keqingmains.com/q/dehya-quickguide/",
+      "scope": "Slow Skill Pyro, mitigation and limited protection; Burst attacks do not trigger ordinary Normal Attack coordination. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Mika",
+      "sourceVersion": "4.6",
+      "url": "https://keqingmains.com/q/mika-quickguide/",
+      "scope": "Skill level raises attack speed, not the Physical damage bonus itself; Burst levels affect healing. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Alhaitham",
+      "sourceVersion": "4.7",
+      "url": "https://keqingmains.com/q/alhaitham-quickguide/",
+      "scope": "Mirror management determines projection damage and infusion uptime; team field time is flexible. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Yaoyao",
+      "sourceVersion": "4.0",
+      "url": "https://keqingmains.com/q/yaoyao-quickguide/",
+      "scope": "Skill provides off-field healing and Dendro; Burst emergency healing requires field time. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Faruzan",
+      "sourceVersion": "4.6",
+      "url": "https://keqingmains.com/q/faruzan-quickguide/",
+      "scope": "Burst supplies Anemo buff and shred; C6 substantially changes energy and Skill damage. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Wanderer",
+      "sourceVersion": "4.6",
+      "url": "https://keqingmains.com/q/wanderer-quickguide/",
+      "scope": "Skill enables airborne Normal and Charged Attack play; shield and Anemo support needs vary by team. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Layla",
+      "sourceVersion": "4.6",
+      "url": "https://keqingmains.com/q/layla-quickguide/",
+      "scope": "HP-scaled shield and off-field Cryo; no healing; Skill investment improves protection. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Candace",
+      "sourceVersion": "Luna I",
+      "url": "https://keqingmains.com/q/candace-quickguide/",
+      "scope": "Melee Hydro infusion and Normal Attack support; C6 off-field application is not available at lower constellations. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Collei",
+      "sourceVersion": "5.8",
+      "url": "https://keqingmains.com/q/collei-quickguide/",
+      "scope": "Off-field Dendro in short rotations; energy and constellation timing are more important for support than raw talent damage. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Dori",
+      "sourceVersion": "4.0",
+      "url": "https://keqingmains.com/q/dori-quickguide/",
+      "scope": "Burst provides healing and flat energy; C6 adds a distinct driving option. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Tighnari",
+      "sourceVersion": "4.0",
+      "url": "https://keqingmains.com/q/tighnari-quickguide/",
+      "scope": "Quickswap Spread damage comes chiefly from Charged Shots and Burst; level improves reaction scaling. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Shikanoin Heizou",
+      "sourceVersion": "3.4",
+      "url": "https://keqingmains.com/heizou/",
+      "scope": "Front-loaded Skill and EM-sharing passive; direct damage and reaction-driver builds use different stats. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Kuki Shinobu",
+      "sourceVersion": "5.4",
+      "url": "https://keqingmains.com/q/shinobu-quickguide/",
+      "scope": "Off-field Skill triggers Hyperbloom and heals; character level and EM control reaction damage. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Yelan",
+      "sourceVersion": "5.4",
+      "url": "https://keqingmains.com/q/yelan-quickguide/",
+      "scope": "Burst coordinated Hydro requires Normal Attack input; HP scaling, energy and Skill damage matter. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Kamisato Ayato",
+      "sourceVersion": "Luna I",
+      "url": "https://keqingmains.com/q/ayato-quickguide/",
+      "scope": "Skill-state Hydro slashes use Skill talent multipliers; Burst application and team rotation affect uptime. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Shenhe",
+      "sourceVersion": "5.6",
+      "url": "https://keqingmains.com/q/shenhe-quickguide/",
+      "scope": "Quills have a finite hit quota; Skill buffs conventional Cryo damage, Burst reduces Cryo and Physical resistance. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Yun Jin",
+      "sourceVersion": "5.4",
+      "url": "https://keqingmains.com/q/yunjin-quickguide/",
+      "scope": "Burst DEF-based bonus applies to Normal Attack damage with finite hit quota, not all attack types. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Arataki Itto",
+      "sourceVersion": "5.6",
+      "url": "https://keqingmains.com/q/itto-quickguide/",
+      "scope": "Burst and special Charged Attacks require sustained field time; early switching ends the stance. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Gorou",
+      "sourceVersion": "Luna IV",
+      "url": "https://keqingmains.com/q/gorou-quickguide/",
+      "scope": "Skill level scales flat DEF buff; Geo count and C6 determine additional benefits. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Thoma",
+      "sourceVersion": "5.0",
+      "url": "https://keqingmains.com/q/thoma-quickguide/",
+      "scope": "Normal Attack input refreshes stacking shields; Burgeon requires separate EM and level investment. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Aloy",
+      "sourceVersion": "4.5",
+      "url": "https://keqingmains.com/q/aloy-quickguide/",
+      "scope": "Short-field Skill and Burst roles are distinct from sustained infusion; older guide does not settle current rank. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Kujou Sara",
+      "sourceVersion": "3.2",
+      "url": "https://keqingmains.com/q/sara-quickguide/",
+      "scope": "Short-duration Skill buff and Burst damage suit front-loaded Electro teams; C6 condition remains important. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Raiden Shogun",
+      "sourceVersion": "5.7",
+      "url": "https://keqingmains.com/q/raiden-quickguide/",
+      "scope": "Separate Burst carry and off-field reaction trigger builds; Burst stance does not use Normal Attack talent. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Sangonomiya Kokomi",
+      "sourceVersion": "Luna V",
+      "url": "https://keqingmains.com/q/kokomi-quickguide/",
+      "scope": "HP affects healing and personal damage; Burst investment depends on whether she remains on-field. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Kamisato Ayaka",
+      "sourceVersion": "5.8",
+      "url": "https://keqingmains.com/q/ayaka-quickguide/",
+      "scope": "Burst leads damage in both sustained and quickswap roles; secondary talent priority depends on field time. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Sayu",
+      "sourceVersion": "4.0",
+      "url": "https://keqingmains.com/q/sayu-quickguide/",
+      "scope": "Off-field Burst healer versus rolling Skill driver; reaction damage benefits from level 90. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Yoimiya",
+      "sourceVersion": "Luna I",
+      "url": "https://keqingmains.com/q/yoimiya-quickguide/",
+      "scope": "Normal Attack talent contributes most of her damage; Skill follows and Burst may be omitted. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Eula",
+      "sourceVersion": "3.8",
+      "url": "https://keqingmains.com/q/eula-quickguide/",
+      "scope": "Delayed Physical Burst contributes most damage; Normal Attacks remain important and Skill gives shred. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Yanfei",
+      "sourceVersion": "4.5",
+      "url": "https://keqingmains.com/q/yanfei-quickguide/",
+      "scope": "Charged-shot DPS and C4 Burst-generated shield have distinct investment; shield strength does not need talent levels. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Rosaria",
+      "sourceVersion": "5.8",
+      "url": "https://keqingmains.com/q/rosaria-quickguide/",
+      "scope": "Burst then Skill for off-field damage, with CRIT sharing and Cryo battery support. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Hu Tao",
+      "sourceVersion": "3.3",
+      "url": "https://keqingmains.com/q/hu-tao-quickguide/",
+      "scope": "Charged Attack scaling depends on Normal Attack talent and HP-based Skill; old guide is not a current comparison. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Xiao",
+      "sourceVersion": "4.4",
+      "url": "https://keqingmains.com/q/xiao-quickguide/",
+      "scope": "Normal Attack talent scales Plunges, Burst enhances them; C6 Skill condition excluded from C0 baseline. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Albedo",
+      "sourceVersion": "Luna V",
+      "url": "https://keqingmains.com/q/albedo-quickguide/",
+      "scope": "Hexerei Homework modifies Skill-driven off-field damage; DEF and level matter. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Tartaglia",
+      "sourceVersion": "4.0",
+      "url": "https://keqingmains.com/q/tartaglia-quickguide/",
+      "scope": "Melee, bow and Burst-focused talent orders differ; stance duration affects cooldown. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Xinyan",
+      "sourceVersion": "3.3",
+      "url": "https://keqingmains.com/xinyan/",
+      "scope": "Shielder uses Skill; Physical and Pyro damage builds have different talent priorities and scaling. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Amber",
+      "sourceVersion": "5.4",
+      "url": "https://keqingmains.com/q/amber-quickguide/",
+      "scope": "Charged Shot, Burgeon and Burst support roles require different investment; C6 team buff is conditional. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Barbara",
+      "sourceVersion": "3.2",
+      "url": "https://keqingmains.com/q/barbara-quickguide/",
+      "scope": "HP-scaled healing from Skill and Burst; Normal Attack levels mainly for DPS. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Beidou",
+      "sourceVersion": "5.8",
+      "url": "https://keqingmains.com/q/beidou-quickguide/",
+      "scope": "Burst increases damage and damage reduction; level 90 is valuable in Quicken teams. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Bennett",
+      "sourceVersion": "5.7",
+      "url": "https://keqingmains.com/q/bennett-quickguide/",
+      "scope": "Burst level increases flat ATK buff and healing; Skill levels mainly affect invested damage builds. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Chongyun",
+      "sourceVersion": "3.5",
+      "url": "https://keqingmains.com/q/chongyun-quickguide/",
+      "scope": "Low-cost Cryo infusion and Burst damage; standard off-field role prioritizes Burst then Skill. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Diluc",
+      "sourceVersion": "3.6",
+      "url": "https://keqingmains.com/q/diluc-quickguide/",
+      "scope": "Conventional Vaporize/Melt relies on Skill and Normal Attack; Burgeon is a separate playstyle. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Jean",
+      "sourceVersion": "4.0",
+      "url": "https://keqingmains.com/q/jean-quickguide/",
+      "scope": "Burst and Skill both matter for support; Sunfire Swirl damage depends on level. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Kaeya",
+      "sourceVersion": "Luna II (6.1)",
+      "url": "https://keqingmains.com/q/kaeya-quickguide/",
+      "scope": "Mobile off-field Cryo Burst and particle generation, especially with relevant reactions; talent damage is secondary for pure support. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Ningguang",
+      "sourceVersion": "5.4",
+      "url": "https://keqingmains.com/q/ningguang-quickguide/",
+      "scope": "Burst leads quickswap damage; at C6 Normal Attack becomes similarly important; Skill remains relevant. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Noelle",
+      "sourceVersion": "Luna VIII",
+      "url": "https://keqingmains.com/q/noelle-quickguide/",
+      "scope": "Normal Attack and Burst scale carry damage; level 90 adds DEF and supports new Lunar interactions. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Xiangling",
+      "sourceVersion": "4.5",
+      "url": "https://keqingmains.com/q/xiangling-quickguide/",
+      "scope": "Burst is primary off-field Pyro damage and Skill adds damage; energy and battery needs constrain teams. This source supports the described mechanics, not the 7.2 comparative grade."
+    },
+    {
+      "name": "Xingqiu",
+      "sourceVersion": "5.7",
+      "url": "https://keqingmains.com/q/xingqiu-quickguide/",
+      "scope": "Off-field Burst supplies Hydro and damage; Skill is secondary, while on-field builds can prioritize both. This source supports the described mechanics, not the 7.2 comparative grade."
+    }
+  ]
+}

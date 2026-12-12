@@ -6,9 +6,13 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { routeRegistry } from "@/config/routes.config";
 import {
+  buildVersionReview,
+  versionReview,
   loadGenshinData,
   GenshinChanges,
+  GenshinDecisionGuide,
   GenshinEditorial,
+  presentArchivedCharacters,
   GenshinTierBoard,
   genshinHero as hero,
   genshinStyles as styles,
@@ -62,6 +66,32 @@ export default async function GenshinImpactTierListPage() {
       </main>
     );
   const { data } = result;
+  const reviewCharacters = data.version === "7.1" ? buildVersionReview(data.characters) : null;
+  const reviewDue = new Date().toISOString().slice(0, 10) >= versionReview.reviewBy;
+  const reviewLabel = `${versionReview.version} editorial review`;
+  const reviewHeading = `Version ${versionReview.version} Editorial Review`;
+  const archiveHeading = `Version ${data.version} Archive`;
+  const snapshotHeading = `Version ${data.version} Snapshot · Endgame Overall Character Rankings`;
+  const currentHeading = `${reviewHeading} · ${archiveHeading}`;
+  const editionHeading = reviewCharacters ? currentHeading : snapshotHeading;
+  const coverageCount = `${versionReview.assessed}/${versionReview.count}`;
+  const coverageTitle = `${reviewHeading} · ${coverageCount} assessed combat entries`;
+  const editorialCount = versionReview.assessed - versionReview.provisional;
+  const reviewStatus = reviewDue
+    ? "Historical reference — review required."
+    : "Provisional grades require further evidence review.";
+  const reviewDescription = [
+    `${editorialCount} mechanics-based editorial; ${versionReview.provisional} provisional.`,
+    "Unreviewed entries have no grade.",
+    `Checked ${versionReview.checkedAt}; review checkpoint ${versionReview.reviewBy}.`,
+    "Traveler forms are alternatives of one character, not separate team slots.",
+    reviewStatus,
+  ].join(" ");
+  const reviewMethodology = [
+    "Qualitative tiers weigh role utility, encounter fit, roster flexibility and investment cost.",
+    "Mechanics-based judgments use linked references; provisional grades need further comparison.",
+    "Neither is an independently measured damage ranking.",
+  ].join(" ");
   return (
     <main className={styles.page}>
       <JsonLd
@@ -69,7 +99,7 @@ export default async function GenshinImpactTierListPage() {
           name: "Genshin Tier List",
           url: `${routeRegistry.site.canonicalOrigin}/genshin-impact/tier-list`,
           description:
-            "Archived Genshin Impact character ranking snapshot with tier explanations, ranking evidence, and recorded version changes.",
+            "Genshin Impact editorial character rankings with evidence status, investment advice, and version archives.",
         })}
       />
       <header className={styles.hero} data-ia-section="page-header">
@@ -103,11 +133,11 @@ export default async function GenshinImpactTierListPage() {
               </div>
               <div>
                 <h1>Genshin Tier List</h1>
-                <p>Version {data.version} Snapshot · Endgame Overall Character Rankings</p>
+                <p>{editionHeading}</p>
                 <p className={styles.subtitle}>
-                  This Genshin Tier List preserves the reviewed Version {data.version} character
-                  rankings for endgame play under shared assumptions, with clear tier explanations
-                  and documented evidence. It is an archived snapshot, not a live ranking claim.
+                  Use this Genshin Tier List to compare endgame characters under shared assumptions,
+                  with tier explanations and linked evidence. Editorial and provisional grades are
+                  not measured damage rankings.
                 </p>
               </div>
             </div>
@@ -154,7 +184,19 @@ export default async function GenshinImpactTierListPage() {
             live-version ranking.
           </span>
         </div>
-        <GenshinTierBoard characters={data.characters} changes={<GenshinChanges data={data} />} />
+        {reviewCharacters && (
+          <div className={styles.mockNotice}>
+            <strong>{coverageTitle}</strong>
+            <span>{reviewDescription}</span>
+            <span>{reviewMethodology}</span>
+          </div>
+        )}
+        <GenshinTierBoard
+          {...(reviewCharacters ? { reviewCharacters, reviewLabel } : {})}
+          characters={presentArchivedCharacters(data.version, data.characters)}
+          changes={<GenshinChanges data={data} />}
+        />
+        <GenshinDecisionGuide />
         <GenshinEditorial data={data} />
       </div>
     </main>

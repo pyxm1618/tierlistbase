@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import postgres from "postgres";
-import approvedRatings from "../../data/editorial/genshin-impact/7.1/ratings.json" with { type: "json" };
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -46,6 +45,7 @@ test("Genshin V1 preserves the complete architecture, local filters and reviewed
     if (request.resourceType() === "fetch") requests.push(request.url());
   });
   await page.goto(route);
+  await page.getByRole("button", { name: "7.1 archive", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Genshin Tier List");
   await expect(page.getByText("Select a character to view details", { exact: true })).toBeVisible();
   expect(
@@ -61,6 +61,7 @@ test("Genshin V1 preserves the complete architecture, local filters and reviewed
     "tier-board",
     "character-detail",
     "changes",
+    "decision-guide",
     "methodology",
     "sources",
     "tier-definitions",
@@ -79,7 +80,7 @@ test("Genshin V1 preserves the complete architecture, local filters and reviewed
     "Archived Version 7.1 Snapshot",
   );
   await expect(page.locator('[data-ia-section="sources"]')).toContainText(
-    "4 evidence-linked sources · 130 verified evidence observations",
+    "4 evidence-linked sources · 130 recorded evidence observations",
   );
   await expect(page.locator('[data-ia-section="changes"]')).toContainText("Vesna");
   await expect(page.locator('[data-ia-section="changes"]')).toContainText("Vodyanitsa");
@@ -165,16 +166,17 @@ test("Genshin V1 preserves the complete architecture, local filters and reviewed
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
     await expect(link).toHaveAttribute("href", /^https:\/\//);
   }
-  const nahida = approvedRatings.find((rating) => rating.entitySlug === "nahida")!;
-  for (const value of [
-    nahida.whyThisTier,
-    nahida.bestUseContext,
-    nahida.rankingAssumption,
-    nahida.evidenceSummary,
-    ...nahida.strengths,
-    ...nahida.limitations,
-  ])
-    await expect(detail).toContainText(value);
+  await expect(detail).toContainText(
+    "Dendro application, EM buffs and marking remain widely useful across Dendro teams",
+  );
+  await expect(detail).toContainText("Quicken / Hyperbloom / Bloom");
+  await expect(detail).toContainText("Re-marking new waves");
+  await expect(detail).not.toContainText(/[\u3400-\u9fff]/u);
+  await expect(detail.getByRole("link", { name: "Genshin Builds", exact: true })).toHaveAttribute(
+    "href",
+    "https://genshin-builds.com/admin/abyss/use-rate",
+  );
+  await expect(detail).toContainText("sample size and denominator were not verified");
   await expect(detail).not.toContainText('["');
   await expect(detail).toContainText("C0 / No Signature Weapon");
   await expect(detail).toContainText("Snapshot Tier");
@@ -191,6 +193,7 @@ test("Genshin V1 preserves the complete architecture, local filters and reviewed
 test("mobile detail is modal, traps focus and restores the trigger", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(route);
+  await page.getByRole("button", { name: "7.1 archive", exact: true }).click();
   const trigger = page.getByRole("button", { name: /Nahida, Dendro/ });
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "Nahida" });
@@ -240,9 +243,47 @@ test("a failed detail avatar does not hide the next character's valid avatar", a
   });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(route);
+  await page.getByRole("button", { name: "7.1 archive", exact: true }).click();
   await page.getByRole("button", { name: /Nahida, Dendro/ }).click();
   const detail = page.locator('[data-ia-section="character-detail"] [data-avatar="detail"]');
   await expect(detail.locator('img[alt=""]')).toBeVisible();
   await page.getByRole("button", { name: /Bennett, Pyro/ }).click();
   await expect(detail.getByRole("img", { name: "Bennett", exact: true })).toBeVisible();
+});
+
+test("dated decisions are distinct from the archived grades", async ({ page }) => {
+  await page.goto(route);
+  const guide = page.locator('[data-ia-section="decision-guide"]');
+  await expect(guide).toContainText("New 7.2 characters");
+  const newCharacters = guide.getByRole("article", { name: "New 7.2 characters" });
+  await expect(newCharacters.getByRole("heading", { name: "Mitya", exact: true })).toBeVisible();
+  await expect(newCharacters.getByRole("heading", { name: "Valeriy", exact: true })).toBeVisible();
+  await expect(guide).toContainText("not a complete new ranking");
+  await expect(guide).toContainText("three non-overlapping teams");
+  await expect(page.locator("[data-character-card]")).toHaveCount(129);
+});
+
+test("version review separates new grades and Traveler forms from the historical board", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(route);
+  const edition = page.getByRole("group", { name: "Ranking edition" });
+  await expect(edition.getByRole("button", { name: "7.2 editorial review" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.locator("[data-character-card]")).toHaveCount(129);
+  await expect(page.locator('[data-evaluation-status="Provisional"]')).toHaveCount(80);
+  await page.getByRole("searchbox", { name: "Search characters" }).fill("Traveler");
+  await expect(page.locator("[data-character-card]")).toHaveCount(7);
+  await page.getByRole("searchbox", { name: "Search characters" }).fill("Mitya");
+  const mitya = page.getByRole("button", { name: /^Mitya, Electro/ });
+  await expect(mitya).toContainText("Provisional");
+  await mitya.click();
+  const detail = page.locator('[data-ia-section="character-detail"]');
+  await expect(detail).toContainText("Provisional");
+  await expect(detail).toContainText("Investment priority");
+  await edition.getByRole("button", { name: "7.1 archive" }).click();
+  await expect(page.locator("[data-character-card]")).toHaveCount(121);
 });

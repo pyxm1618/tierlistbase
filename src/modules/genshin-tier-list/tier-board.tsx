@@ -75,16 +75,27 @@ function MobileDetail({ character, onClose }: { character: Character; onClose: (
 export function GenshinTierBoard({
   characters,
   changes,
+  reviewCharacters,
+  reviewLabel,
 }: {
   characters: readonly Character[];
+  reviewCharacters?: readonly Character[];
+  reviewLabel?: string;
   changes: ReactNode;
 }) {
+  const [view, setView] = useState<"archive" | "review">(reviewCharacters ? "review" : "archive");
   const [search, setSearch] = useState("");
   const [role, setRole] = useState<Role>("All");
   const [element, setElement] = useState<Element>("All");
   const [selected, setSelected] = useState<Character | null>(null);
   const mobile = useSyncExternalStore(subscribeToMobile, isMobile, serverMobileSnapshot);
-  const filtered = filterCharacters(characters, search, role, element);
+  const activeCharacters = view === "review" && reviewCharacters ? reviewCharacters : characters;
+  const filtered = filterCharacters(activeCharacters, search, role, element);
+  const editionOptions = [
+    ["review", reviewLabel ?? "7.2 review"],
+    ["archive", "7.1 archive"],
+  ] as const;
+  const resultNoun = view === "review" ? "combat entries" : "characters";
   return (
     <>
       <section
@@ -92,6 +103,29 @@ export function GenshinTierBoard({
         data-ia-section="search-filters"
         aria-label="Search and filters"
       >
+        {reviewCharacters && (
+          <fieldset className={styles.editionFilter}>
+            <legend>Ranking edition</legend>
+            <div className={styles.filterOptions}>
+              {editionOptions.map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={view === key}
+                  onClick={() => {
+                    setView(key);
+                    setSelected(null);
+                    setSearch("");
+                    setRole("All");
+                    setElement("All");
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        )}
         <label className={styles.search}>
           <span className={styles.label}>Search</span>
           <input
@@ -152,11 +186,13 @@ export function GenshinTierBoard({
         >
           <div className={styles.boardHeading}>
             <h2 id="overall-heading">Genshin Character Tier List</h2>
-            <span>A–Z within each tier</span>
+            <span>
+              {view === "review" ? "Editorial grades · provisional marked" : "A–Z within each tier"}
+            </span>
           </div>
           <p className={styles.results} role="status">
             {filtered.length
-              ? `${filtered.length} characters`
+              ? `${filtered.length} ${resultNoun}`
               : "No characters match these filters."}
           </p>
           {tiers.map((tier) => (
@@ -190,6 +226,7 @@ export function GenshinTierBoard({
                       type="button"
                       className={styles.card}
                       data-character-card
+                      data-evaluation-status={character.evaluationStatus}
                       data-selected={selected?.id === character.id}
                       aria-pressed={selected?.id === character.id}
                       aria-label={`${character.name}, ${character.element}, ${character.primaryRole}, ${character.rarity} stars`}
@@ -210,6 +247,12 @@ export function GenshinTierBoard({
                         </span>
                         <span>{character.primaryRole}</span>
                       </span>
+                      {character.evaluationStatus === "Provisional" && (
+                        <span className={styles.provisional}>Provisional</span>
+                      )}
+                      {character.evaluationStatus === "Unrated" && (
+                        <span className={styles.provisional}>Unrated</span>
+                      )}
                     </button>
                   ))}
                 {!filtered.some((character) => character.tier === tier.name) && (
@@ -237,12 +280,14 @@ export function GenshinTierBoard({
                   Click any character from the tier list to see why they are placed in that tier.
                 </p>
                 <span className={styles.label}>
-                  Reviewed data · select a character for evidence
+                  {view === "review"
+                    ? "Select a combat entry for its evidence status"
+                    : "Reviewed data · select a character for evidence"}
                 </span>
               </div>
             )}
           </section>
-          {changes}
+          {view === "archive" ? changes : null}
         </aside>
       </div>
       {selected && mobile && (

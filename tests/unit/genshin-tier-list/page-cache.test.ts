@@ -8,6 +8,17 @@ vi.mock("next/cache", () => import("vinext/shims/cache"));
 const reads = vi.hoisted(() => ({ load: vi.fn() }));
 vi.mock("@/modules/genshin-tier-list", () => ({
   loadGenshinData: reads.load,
+  buildVersionReview: vi.fn(),
+  versionReview: {
+    version: "7.2",
+    checkedAt: "2026-12-12",
+    reviewBy: "2026-12-16",
+    count: 129,
+    assessed: 129,
+    provisional: 80,
+  },
+  presentArchivedCharacters: (_version: string, characters: unknown[]) => characters,
+  GenshinDecisionGuide: () => null,
   GenshinChanges: () => null,
   GenshinEditorial: () => null,
   GenshinTierBoard: () => null,

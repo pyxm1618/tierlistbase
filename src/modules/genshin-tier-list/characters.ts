@@ -93,11 +93,14 @@ export type Character = {
   rankingAssumption: string;
   evidenceSummary: string;
   updatedAt: string;
+  evaluationStatus?: "Mechanics-based editorial" | "Provisional" | "Unrated";
+  investment?: string;
   evidenceSources: {
     id: string;
     name: string;
     url: string;
     observationCount: number;
+    observationNote?: string;
   }[];
   avatar?: {
     "128": string;
