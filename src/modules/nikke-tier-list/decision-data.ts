@@ -11,16 +11,20 @@ export type EditorialTeam = {
 const stage26 = "https://enikk.app/campaign/26-27";
 const range = "https://note.com/humeijin617/n/n7d1eaca3c688";
 const raid = "https://note.com/shiro_gov/n/nea61a6aec590";
-const arena = "https://enikk.app/champion-arena/compositions/328101%3A343001%3A101801%3A423201%3A111101";
+const arena =
+  "https://enikk.app/champion-arena/compositions/328101%3A343001%3A101801%3A423201%3A111101";
 
 export const campaignTeams: readonly EditorialTeam[] = [
   {
     title: "Hard 26-27 clear",
     kind: "Observed clear",
     members: ["Anis: Star", "Crown", "Marian: Queen", "Snow White: Heavy Arms", "Rapi: Red Hood"],
-    chain: "Anis advances B1, Crown B2; Rapi remains B3 with Anis present. Alternate damage Bursts.",
-    condition: "Observed November 24 clear at 475,067 CP (50.8% of recommended). The clear does not isolate character contribution.",
-    substitute: "Liter or Little Mermaid can fill B1; this is a different team and not the recorded clear. Re-evaluate charge and sustain.",
+    chain:
+      "Anis advances B1, Crown B2; Rapi remains B3 with Anis present. Alternate damage Bursts.",
+    condition:
+      "Observed November 24 clear at 475,067 CP (50.8% of recommended). The clear does not isolate character contribution.",
+    substitute:
+      "Liter or Little Mermaid can fill B1; this is a different team and not the recorded clear. Re-evaluate charge and sustain.",
     source: stage26,
   },
   {
@@ -28,8 +32,10 @@ export const campaignTeams: readonly EditorialTeam[] = [
     kind: "Editorial allocation",
     members: ["Liter", "Centi", "Alice", "Privaty", "Naga"],
     chain: "Liter advances B1; Centi or Naga B2; Alice and Privaty alternate B3.",
-    condition: "Use Naga as flex with Centi shield; Alice needs charge and HP support. Replace an unbuilt carry rather than forcing the example.",
-    substitute: "N102 for Liter while unowned loses CDR; Rupee for Centi loses shield. Keep a functional B2.",
+    condition:
+      "Use Naga as flex with Centi shield; Alice needs charge and HP support. Replace an unbuilt carry rather than forcing the example.",
+    substitute:
+      "N102 for Liter while unowned loses CDR; Rupee for Centi loses shield. Keep a functional B2.",
     source: "https://enikk.app/characters/liter",
   },
   {
@@ -37,8 +43,10 @@ export const campaignTeams: readonly EditorialTeam[] = [
     kind: "Editorial allocation",
     members: ["Tia", "D: Killer Wife", "Naga", "Red Hood", "Alice"],
     chain: "Tia re-enters B1; D advances; Naga B2; alternate Red Hood and Alice at B3.",
-    condition: "Cover repair and shield conditions must hold; mixed manufacturers, not company tower.",
-    substitute: "Liter can advance instead of D; if Tia is unavailable, a different shield core needs its own valid B1 chain.",
+    condition:
+      "Cover repair and shield conditions must hold; mixed manufacturers, not company tower.",
+    substitute:
+      "Liter can advance instead of D; if Tia is unavailable, a different shield core needs its own valid B1 chain.",
     source: "https://enikk.app/characters/tia",
   },
 ];
@@ -49,26 +57,37 @@ export const raidTeams: readonly EditorialTeam[] = [
     kind: "Editorial allocation",
     members: ["Anis: Star", "Crown", "Marian: Queen", "Scarlet: Goddeath", "Privaty"],
     chain: "Anis B1, Crown B2, alternate Marian and Goddeath B3. Privaty Phase 3 is off-Burst.",
-    condition: "Inspired by the November 5 controlled training comparison; not a raid record. Fire weakness, core access and ammo penalties matter.",
-    substitute: "Helm Phase 3 or Rapunzel: Sanctuary for Privaty if sustain matters; reallocate them from any other team.",
+    condition:
+      "Inspired by the November 5 controlled training comparison; not a raid record. Fire weakness, core access and ammo penalties matter.",
+    substitute:
+      "Helm Phase 3 or Rapunzel: Sanctuary for Privaty if sustain matters; reallocate them from any other team.",
     source: range,
   },
   {
     title: "Distributed / pierce",
     kind: "Editorial allocation",
-    members: ["Little Mermaid", "Mast: Romantic Maid", "Anchor: Innocent Maid", "Scarlet: Black Shadow", "Alice"],
+    members: [
+      "Little Mermaid",
+      "Mast: Romantic Maid",
+      "Anchor: Innocent Maid",
+      "Scarlet: Black Shadow",
+      "Alice",
+    ],
     chain: "Little Mermaid B1; alternate Mast and Anchor B2; alternate Scarlet and Alice B3.",
     condition: "Stack clearing and target geometry matter; choose the carry Burst for the boss.",
-    substitute: "Without either maid, replace the B2 pair with a reliable 20s B2 plus flex; no longer the same synergy.",
+    substitute:
+      "Without either maid, replace the B2 pair with a reliable 20s B2 plus flex; no longer the same synergy.",
     source: "https://enikk.app/characters/mast-romantic-maid",
   },
   {
     title: "Projectile and parts",
     kind: "Editorial allocation",
     members: ["Liter", "Mint", "Prika", "Snow White: Heavy Arms", "Red Hood"],
-    chain: "Liter B1, Mint B2 as reliable advance; use Prika only when ready; alternate Snow White and Red Hood B3.",
+    chain:
+      "Liter B1, Mint B2 as reliable advance; use Prika only when ready; alternate Snow White and Red Hood B3.",
     condition: "Match projectile/parts and element; do not count Prika as a permanent 20s B2.",
-    substitute: "If Mint is unavailable, replace both B2 slots as needed to preserve 20s advance and the intended buff.",
+    substitute:
+      "If Mint is unavailable, replace both B2 slots as needed to preserve 20s advance and the intended buff.",
     source: "https://enikk.app/characters/prika",
   },
   {
@@ -76,17 +95,22 @@ export const raidTeams: readonly EditorialTeam[] = [
     kind: "Editorial allocation",
     members: ["Tia", "D: Killer Wife", "Naga", "Vesti: Tactical Upgrade", "Maxwell"],
     chain: "Tia re-enters B1, D advances, Naga B2, alternate Vesti and Maxwell B3.",
-    condition: "Full-charge firing and shield/core conditions matter; Vesti variant-specific synergy is not assumed.",
-    substitute: "Use a different advancing B1 only if its replacement is not allocated to another team; do not remove the advancing B1.",
+    condition:
+      "Full-charge firing and shield/core conditions matter; Vesti variant-specific synergy is not assumed.",
+    substitute:
+      "Use a different advancing B1 only if its replacement is not allocated to another team; do not remove the advancing B1.",
     source: "https://enikk.app/characters/naga",
   },
   {
     title: "Electric HP carry",
     kind: "Editorial allocation",
     members: ["Rouge", "Blanc", "Cinderella", "Noir", "Modernia"],
-    chain: "Rouge B1; Blanc B2 with 777 allies; Cinderella and Noir B3 alternate; Modernia off-Burst.",
-    condition: "Electric-weak and HP-scaling target fit; position Rouge correctly, retain a living 777 ally. This is not an optimal same-boss five-team proof.",
-    substitute: "If no 777 partner, replace Blanc with a valid 20s B2; review element and sustain again.",
+    chain:
+      "Rouge B1; Blanc B2 with 777 allies; Cinderella and Noir B3 alternate; Modernia off-Burst.",
+    condition:
+      "Electric-weak and HP-scaling target fit; position Rouge correctly, retain a living 777 ally. This is not an optimal same-boss five-team proof.",
+    substitute:
+      "If no 777 partner, replace Blanc with a valid 20s B2; review element and sustain again.",
     source: "https://enikk.app/characters/rouge",
   },
 ];
@@ -97,8 +121,10 @@ export const arenaTeams: readonly EditorialTeam[] = [
     kind: "Editorial allocation",
     members: ["Jackal", "Centi", "Scarlet", "Privaty", "Red Hood"],
     chain: "Jackal B1, Centi B2, choose Scarlet B3 for opening damage; verify auto order.",
-    condition: "Gauge and target damage share depend on position, gear and enemy. Not a guaranteed first Burst.",
-    substitute: "A different fast B2 or B3 must preserve opening timing; don't reuse another arena squad member.",
+    condition:
+      "Gauge and target damage share depend on position, gear and enemy. Not a guaranteed first Burst.",
+    substitute:
+      "A different fast B2 or B3 must preserve opening timing; don't reuse another arena squad member.",
     source: "https://enikk.app/characters/jackal",
   },
   {
@@ -106,8 +132,10 @@ export const arenaTeams: readonly EditorialTeam[] = [
     kind: "Editorial allocation",
     members: ["Noise", "Noah", "Biscuit", "Cinderella", "Emilia"],
     chain: "Noise B1, Noah B2, Cinderella or Emilia B3. Biscuit protects a defender.",
-    condition: "One-cycle plan, not repeated 20s rotation. Time Noah protection against enemy nuke.",
-    substitute: "Choose a protected damage dealer according to matchup; don't treat temporary invulnerability as permanent.",
+    condition:
+      "One-cycle plan, not repeated 20s rotation. Time Noah protection against enemy nuke.",
+    substitute:
+      "Choose a protected damage dealer according to matchup; don't treat temporary invulnerability as permanent.",
     source: arena,
   },
   {
@@ -115,21 +143,43 @@ export const arenaTeams: readonly EditorialTeam[] = [
     kind: "Editorial allocation",
     members: ["Anis: Star", "Blanc", "Noir", "Neon: Vision Eye", "Bay"],
     chain: "Anis B1 (no other regular B1), Blanc B2, Neon or Noir B3; Bay off-Burst.",
-    condition: "777 ally enables Blanc cooldown; use positioning and gauge tests. No simulated win rate.",
+    condition:
+      "777 ally enables Blanc cooldown; use positioning and gauge tests. No simulated win rate.",
     substitute: "If Blanc or Noir is unavailable, choose a separate valid B2 and protection plan.",
     source: "https://enikk.app/characters/blanc",
   },
 ];
 
 const pilgrim = ["Crown", "Marian: Queen", "Scarlet: Goddeath", "Little Mermaid", "Rapi: Red Hood"];
-const elysion = ["D: Killer Wife", "Mast: Romantic Maid", "Anchor: Innocent Maid", "Privaty", "Marciana"];
+const elysion = [
+  "D: Killer Wife",
+  "Mast: Romantic Maid",
+  "Anchor: Innocent Maid",
+  "Privaty",
+  "Marciana",
+];
 const missilis = ["Liter", "Naga", "Tia", "Maxwell", "Centi"];
 const tetra = ["Alice", "Blanc", "Noir", "Noise", "Biscuit"];
 export const recruitmentPlans: Record<string, Record<string, readonly string[]>> = {
   "New Player": { Elysion: elysion, Missilis: missilis, Tetra: tetra, "Pilgrim/Overspec": pilgrim },
-  "General PvE": { Elysion: elysion, Missilis: missilis, Tetra: tetra, "Pilgrim/Overspec": pilgrim },
-  Raid: { Elysion: elysion, Missilis: ["Liter", "Naga", "Tia", "Maxwell", "Tove"], Tetra: ["Alice", "Blanc", "Noir", "Mint", "Prika"], "Pilgrim/Overspec": pilgrim },
-  PvP: { Elysion: ["D: Killer Wife", "Privaty", "Marciana", "Helm", "Mast: Romantic Maid"], Missilis: ["Jackal", "Centi", "Liter", "Naga", "Maxwell"], Tetra: ["Blanc", "Noir", "Noise", "Biscuit", "Bay"], "Pilgrim/Overspec": ["Noah", "Scarlet", "Cinderella", "Scarlet: Goddeath", "Little Mermaid"] },
+  "General PvE": {
+    Elysion: elysion,
+    Missilis: missilis,
+    Tetra: tetra,
+    "Pilgrim/Overspec": pilgrim,
+  },
+  Raid: {
+    Elysion: elysion,
+    Missilis: ["Liter", "Naga", "Tia", "Maxwell", "Tove"],
+    Tetra: ["Alice", "Blanc", "Noir", "Mint", "Prika"],
+    "Pilgrim/Overspec": pilgrim,
+  },
+  PvP: {
+    Elysion: ["D: Killer Wife", "Privaty", "Marciana", "Helm", "Mast: Romantic Maid"],
+    Missilis: ["Jackal", "Centi", "Liter", "Naga", "Maxwell"],
+    Tetra: ["Blanc", "Noir", "Noise", "Biscuit", "Bay"],
+    "Pilgrim/Overspec": ["Noah", "Scarlet", "Cinderella", "Scarlet: Goddeath", "Little Mermaid"],
+  },
 };
 
 export const rerollCandidates = [
@@ -141,18 +191,30 @@ export const rerollCandidates = [
 ];
 
 export const replacementRules: Record<string, string> = {
-  "Crown": "Naga (healing and core buffs), Centi (shield and gauge), or Rupee (budget attack) can advance B2, but none reproduces every Crown effect.",
-  "Anis: Star": "Little Mermaid or Liter as advancing B1. If adding an advancing B1 alongside Anis, check her re-entry, rather than counting two independently advancing B1s.",
-  "Marian: Queen": "Scarlet: Goddeath or Rapi: Red Hood (B3) for fire damage; different hit geometry and timing. Protect the chosen carry with a valid B2.",
-  "Liter": "D: Killer Wife for CDR with full-charge shots, or N102 for temporary attack support without CDR.",
-  "Alice": "Red Hood or Scarlet: Black Shadow for another piercing/charged carry; target geometry, element and investment differ.",
-  "Viper": "Base/Phase 2 can advance B2; Phase 3 needs another advancing B2. Do not replace the other B2 with Viper alone.",
-  "Blanc": "Noir or Rouge can satisfy 777 condition; without a living 777 partner use another reliable B2 such as Centi or Naga.",
-  "Tia": "Naga and a separate advancing B1 are essential to the intended cover/rotation plan. A generic B1 is not a direct Tia substitute.",
-  "Mast: Romantic Maid": "Anchor: Innocent Maid handles stack/rotation synergy; use another B2 core if the pair is unavailable.",
-  "Anchor: Innocent Maid": "Mast: Romantic Maid is the intended partner. Without the pair, use a different advancing B2 and flex.",
-  "Prika": "Mint for matched projectile/pierce support, with another reliable B2 if necessary. Prika's 40s/extended cooldown is not a solo 20s chain.",
-  "Jackal": "Centi can improve gauge at B2; Noise provides protection at B1, but neither reproduces Jackal's damage share.",
-  "Noah": "Blanc or Biscuit protects via different triggers; re-evaluate opponent and first Burst timing.",
-  "Bready: Santa Stollen": "Use another advancing B2 when full-cookie re-entry is active. Trial before spending; no guaranteed Raid result.",
+  Crown:
+    "Naga (healing and core buffs), Centi (shield and gauge), or Rupee (budget attack) can advance B2, but none reproduces every Crown effect.",
+  "Anis: Star":
+    "Little Mermaid or Liter as advancing B1. If adding an advancing B1 alongside Anis, check her re-entry, rather than counting two independently advancing B1s.",
+  "Marian: Queen":
+    "Scarlet: Goddeath or Rapi: Red Hood (B3) for fire damage; different hit geometry and timing. Protect the chosen carry with a valid B2.",
+  Liter:
+    "D: Killer Wife for CDR with full-charge shots, or N102 for temporary attack support without CDR.",
+  Alice:
+    "Red Hood or Scarlet: Black Shadow for another piercing/charged carry; target geometry, element and investment differ.",
+  Viper:
+    "Base/Phase 2 can advance B2; Phase 3 needs another advancing B2. Do not replace the other B2 with Viper alone.",
+  Blanc:
+    "Noir or Rouge can satisfy 777 condition; without a living 777 partner use another reliable B2 such as Centi or Naga.",
+  Tia: "Naga and a separate advancing B1 are essential to the intended cover/rotation plan. A generic B1 is not a direct Tia substitute.",
+  "Mast: Romantic Maid":
+    "Anchor: Innocent Maid handles stack/rotation synergy; use another B2 core if the pair is unavailable.",
+  "Anchor: Innocent Maid":
+    "Mast: Romantic Maid is the intended partner. Without the pair, use a different advancing B2 and flex.",
+  Prika:
+    "Mint for matched projectile/pierce support, with another reliable B2 if necessary. Prika's 40s/extended cooldown is not a solo 20s chain.",
+  Jackal:
+    "Centi can improve gauge at B2; Noise provides protection at B1, but neither reproduces Jackal's damage share.",
+  Noah: "Blanc or Biscuit protects via different triggers; re-evaluate opponent and first Burst timing.",
+  "Bready: Santa Stollen":
+    "Use another advancing B2 when full-cookie re-entry is active. Trial before spending; no guaranteed Raid result.",
 };

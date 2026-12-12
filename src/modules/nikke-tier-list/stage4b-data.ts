@@ -10,8 +10,7 @@ export const catalogSources = {
     "https://press.levelinfinite.com/en-US/HAVE-YOURSELF-A-NIKKE-LITTLE-CHRISTMAS---GODDESS-OF-VICTORY-NIKKE-UNWR",
   winterRules: "https://nikke.gg/december-3-patch-notes/",
   catalog: "https://enikk.app/characters",
-  sdk:
-    "https://github.com/Sancti0n/nikke-utils/blob/71cdf67cdfc30d98e0f18be6f3d5c34e0642216d/src/data/characters.js",
+  sdk: "https://github.com/Sancti0n/nikke-utils/blob/71cdf67cdfc30d98e0f18be6f3d5c34e0642216d/src/data/characters.js",
 } as const;
 
 type Addition = {
@@ -174,23 +173,19 @@ export const catalogAdditions: readonly Addition[] = [
 
 export const burstMechanics: Record<string, { note: string; source: string }> = {
   "Red Hood": {
-    note:
-      "All three stages share a cooldown; the stage I and II resets each activate once per battle. Plan later cycles with separate stage I and II units.",
+    note: "All three stages share a cooldown; the stage I and II resets each activate once per battle. Plan later cycles with separate stage I and II units.",
     source: "https://nikke.gg/characters/red-hood/",
   },
   "Rapi: Red Hood": {
-    note:
-      "Stage I is conditional on the absence of another stage I ally; stage III otherwise. Her stage I activation reduces her own nominal 40s cooldown.",
+    note: "Stage I is conditional on the absence of another stage I ally; stage III otherwise. Her stage I activation reduces her own nominal 40s cooldown.",
     source: "https://www.prydwen.gg/nikke/characters/rapi-red-hood/",
   },
   Tia: {
-    note:
-      "Her Burst repeats stage I. Bring an advancing stage I unit and account for the cover-repair cooldown reduction.",
+    note: "Her Burst repeats stage I. Bring an advancing stage I unit and account for the cover-repair cooldown reduction.",
     source: "https://nikke.gg/characters/tia/",
   },
   Blanc: {
-    note:
-      "Nominal 60s. After Full Burst ends with a living squad 777 ally, her cooldown is reduced. Otherwise provide another stage II option.",
+    note: "Nominal 60s. After Full Burst ends with a living squad 777 ally, her cooldown is reduced. Otherwise provide another stage II option.",
     source: "https://nikke.gg/characterguides/blanc/",
   },
 };
@@ -258,8 +253,7 @@ export const decisionEvidence: Record<
 > = {
   Jackal: {
     pvp: {
-      note:
-        "A recorded Season 42 squad won with Jackal and Scarlet: Goddeath; Jackal also appears on losing teams. This supports matchup-specific use, not a personal win rate.",
+      note: "A recorded Season 42 squad won with Jackal and Scarlet: Goddeath; Jackal also appears on losing teams. This supports matchup-specific use, not a personal win rate.",
       source:
         "https://enikk.app/champion-arena/matches/c9de05f4-6819-4608-9b14-3a29f642530d?composition=422301%3A235201%3A447001%3A582101%3A447101&season=42&server=ALL",
       observedOn: catalogObservedOn,
@@ -267,8 +261,7 @@ export const decisionEvidence: Record<
   },
   Noah: {
     pvp: {
-      note:
-        "A recorded defensive squad won with Noah and Jackal. Short-duration protection is timing-sensitive and the team outcome cannot isolate Noah's contribution.",
+      note: "A recorded defensive squad won with Noah and Jackal. Short-duration protection is timing-sensitive and the team outcome cannot isolate Noah's contribution.",
       source:
         "https://enikk.app/champion-arena/compositions/328101%3A343001%3A101801%3A423201%3A111101",
       observedOn: catalogObservedOn,
@@ -276,79 +269,68 @@ export const decisionEvidence: Record<
   },
   Crown: {
     boss: {
-      note:
-        "A published November 5 three-minute Wind boss training test kept Crown fixed while comparing a fifth support slot. This supports a conditional role, not a standalone grade.",
+      note: "A published November 5 three-minute Wind boss training test kept Crown fixed while comparing a fifth support slot. This supports a conditional role, not a standalone grade.",
       source: "https://note.com/humeijin617/n/n7d1eaca3c688",
       observedOn: catalogObservedOn,
     },
     campaign: {
-      note:
-        "A shield and offensive support core appears in recorded low-power Hard clears across stages. It is a credible team-building candidate, not proof of an isolated rank.",
+      note: "A shield and offensive support core appears in recorded low-power Hard clears across stages. It is a credible team-building candidate, not proof of an isolated rank.",
       source: "https://enikk.app/campaign/26-27",
       observedOn: catalogObservedOn,
     },
   },
   "Rapi: Red Hood": {
     campaign: {
-      note:
-        "Observed in low-power Hard 26-27 clears; use stage III when another stage I is present. Clear records do not isolate her damage or support contribution.",
+      note: "Observed in low-power Hard 26-27 clears; use stage III when another stage I is present. Clear records do not isolate her damage or support contribution.",
       source: "https://enikk.app/campaign/26-27",
       observedOn: catalogObservedOn,
     },
     boss: {
-      note:
-        "A published Season 43 player report uses her alongside Marian. The result is team-specific and depends on reload and Burst timing.",
+      note: "A published Season 43 player report uses her alongside Marian. The result is team-specific and depends on reload and Burst timing.",
       source: "https://note.com/shiro_gov/n/nea61a6aec590",
       observedOn: catalogObservedOn,
     },
   },
   "Marian: Queen": {
     campaign: {
-      note:
-        "Recorded on successful low-power Hard 13-13 teams. Consider fire damage and wave layout rather than assuming a universal ranking.",
+      note: "Recorded on successful low-power Hard 13-13 teams. Consider fire damage and wave layout rather than assuming a universal ranking.",
       source: "https://enikk.app/campaign/13-13",
       observedOn: catalogObservedOn,
     },
     boss: {
-      note:
-        "A Season 43 player report documents a successful fire team built around Marian and Rapi. This is one player's result, not a controlled roster-wide comparison.",
+      note: "A Season 43 player report documents a successful fire team built around Marian and Rapi. This is one player's result, not a controlled roster-wide comparison.",
       source: "https://note.com/shiro_gov/n/nea61a6aec590",
       observedOn: catalogObservedOn,
     },
   },
   "Scarlet: Goddeath": {
     pvp: {
-      note:
-        "Season 42 records include both wins and losses with this attacker. Opening Burst, opponent and combat power matter; do not extrapolate a universal Arena rank.",
+      note: "Season 42 records include both wins and losses with this attacker. Opening Burst, opponent and combat power matter; do not extrapolate a universal Arena rank.",
       source:
         "https://enikk.app/champion-arena/matches/c9de05f4-6819-4608-9b14-3a29f642530d?composition=422301%3A235201%3A447001%3A582101%3A447101&season=42&server=ALL",
       observedOn: catalogObservedOn,
     },
     campaign: {
-      note:
-        "Observed in successful Hard 13-13 clears. Pierce and fire advantage are relevant, but the records do not establish a standalone grade.",
+      note: "Observed in successful Hard 13-13 clears. Pierce and fire advantage are relevant, but the records do not establish a standalone grade.",
       source: "https://enikk.app/campaign/13-13",
       observedOn: catalogObservedOn,
     },
     boss: {
-      note:
-        "A Season 43 player report includes her among the fire attack options. Evaluate parts, element and teammates for the particular boss.",
+      note: "A Season 43 player report includes her among the fire attack options. Evaluate parts, element and teammates for the particular boss.",
       source: "https://note.com/shiro_gov/n/nea61a6aec590",
       observedOn: catalogObservedOn,
     },
   },
   Liter: {
     campaign: {
-      note:
-        "Observed on a recorded low-power Hard 13-13 clear. Use as a stage I cooldown support when the account needs a stable cycle.",
+      note: "Observed on a recorded low-power Hard 13-13 clear. Use as a stage I cooldown support when the account needs a stable cycle.",
       source: "https://enikk.app/campaign/13-13",
       observedOn: catalogObservedOn,
     },
   },
   "Rapunzel: Sanctuary": {
     campaign: {
-      note:
-        "Appears with Marian and Scarlet in recorded Hard 13-13 lineups. Her Into the Fray support is conditional; the revive can interrupt a planned repeat cycle.",
+      note: "Appears with Marian and Scarlet in recorded Hard 13-13 lineups. Her Into the Fray support is conditional; the revive can interrupt a planned repeat cycle.",
       source: "https://enikk.app/campaign/13-13",
       observedOn: catalogObservedOn,
     },
@@ -396,23 +378,19 @@ export const observedSquads = {
 
 export const verifiedInvestmentNotes: Record<string, { note: string; source: string }> = {
   Viper: {
-    note:
-      "Before upgrading Phase 3, check the intended lineup. The new re-entry effect requires another advancing Burst II. A squad relying on Viper alone for stage II can lose its Full Burst cycle.",
+    note: "Before upgrading Phase 3, check the intended lineup. The new re-entry effect requires another advancing Burst II. A squad relying on Viper alone for stage II can lose its Full Burst cycle.",
     source: "https://www.prydwen.gg/nikke/characters/viper-treasure",
   },
   Privaty: {
-    note:
-      "Phase 3 and base are different evaluation states. One November 5 test found improved team damage in a particular fully-skilled fire squad; it does not establish a universal upgrade priority.",
+    note: "Phase 3 and base are different evaluation states. One November 5 test found improved team damage in a particular fully-skilled fire squad; it does not establish a universal upgrade priority.",
     source: "https://note.com/humeijin617/n/n7d1eaca3c688",
   },
   Liter: {
-    note:
-      "If Liter is not owned, N102 can provide an inexpensive 20s Burst I attack buff. This is a temporary rotation option, not a replacement for Liter's cooldown reduction or cover repair.",
+    note: "If Liter is not owned, N102 can provide an inexpensive 20s Burst I attack buff. This is a temporary rotation option, not a replacement for Liter's cooldown reduction or cover repair.",
     source: "https://nikke.gg/characters/n102",
   },
   N102: {
-    note:
-      "A 20s Burst I attack buff can fill the early rotation. Avoid heavy spending until the account has a longer-term cooldown support.",
+    note: "A 20s Burst I attack buff can fill the early rotation. Avoid heavy spending until the account has a longer-term cooldown support.",
     source: "https://nikke.gg/characters/n102",
   },
 };

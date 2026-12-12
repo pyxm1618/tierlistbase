@@ -39,4 +39,4 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
       - name: Catalog refresh
-        run: bun scripts/nikke-catalog-audit.ts
+        run: bun scripts/nikke-catalog-audit.ts --revision 71cdf67cdfc30d98e0f18be6f3d5c34e0642216d

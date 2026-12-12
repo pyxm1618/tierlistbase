@@ -143,7 +143,9 @@ test("NIKKE preserves user-selected sorting when changing modes", async ({ page 
   const names = page
     .getByRole("region", { name: "Character List", exact: true })
     .locator("button > strong");
-  const alphabetical = characters.map((character) => character.name).sort((a, b) => a.localeCompare(b));
+  const alphabetical = characters
+    .map((character) => character.name)
+    .sort((a, b) => a.localeCompare(b));
   await sort.selectOption("Name");
   for (const mode of rankingModes) {
     await page.getByRole("button", { name: new RegExp(mode.label) }).click();
@@ -312,8 +314,11 @@ test("NIKKE exposes catalog additions and nominal cooldown without inventing gra
   await expect(page.locator("#banner-advice")).toContainText("Quiry: Blind Rudolph");
 });
 
-for (const viewport of [{width: 1440, height: 1000}, {width: 390, height: 844}]) {
-  test(`NIKKE editorial build and phase evidence at ${viewport.width}px`, async ({page}) => {
+for (const viewport of [
+  { width: 1440, height: 1000 },
+  { width: 390, height: 844 },
+]) {
+  test(`NIKKE editorial build and phase evidence at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto(route);
     const list = page.getByRole("region", { name: "Character List", exact: true });
@@ -335,8 +340,12 @@ for (const viewport of [{width: 1440, height: 1000}, {width: 390, height: 844}])
     await page.getByRole("searchbox", { name: "Search characters", exact: true }).fill("Crown");
     await list.getByRole("button", { name: /Crown/ }).click();
     await expect(detail).toContainText("Battle-supported");
-    await expect(detail.getByRole("link", {name: "Observed battle or controlled test"})).toHaveCount(1);
-    await page.getByRole("button", {name:"Boss / Raid Team",exact:true}).click();
-    await expect(page.getByRole("region",{name:"Reviewed team plans"}).locator("article")).toHaveCount(5);
+    await expect(
+      detail.getByRole("link", { name: "Observed battle or controlled test" }),
+    ).toHaveCount(1);
+    await page.getByRole("button", { name: "Boss / Raid Team", exact: true }).click();
+    await expect(
+      page.getByRole("region", { name: "Reviewed team plans" }).locator("article"),
+    ).toHaveCount(5);
   });
 }
