@@ -147,7 +147,9 @@ describe("NIKKE winter editorial evidence", () => {
 describe("NIKKE Audit 2 targeted regressions", () => {
   it("separates Tove's real skill deltas from expensive marginal upgrades", () => {
     expect(getEditorialProfile("Tove", "Base", true)?.build.condition).toContain("42.24%");
-    expect(getEditorialProfile("Tove", "Phase 1", true)?.build.condition).toContain("10 normal attacks");
+    expect(getEditorialProfile("Tove", "Phase 1", true)?.build.condition).toContain(
+      "10 normal attacks",
+    );
     expect(getEditorialProfile("Tove", "Phase 2", true)?.build.condition).toContain("10s to 15s");
     const final = getEditorialProfile("Tove", "Phase 3", true)?.build.condition;
     expect(final).toContain("3.32% to 10.08%");
@@ -165,7 +167,9 @@ describe("NIKKE Audit 2 targeted regressions", () => {
     expect(anis?.build.condition).toContain("My Own Star");
     expect(anis?.build.condition).toContain("Everyone's Star");
     expect(anis?.build.condition).toContain("mutually exclusive");
-    expect(anis?.grades.find((g) => g.mode === "boss")?.reason).toContain("not her conditional heal");
+    expect(anis?.grades.find((g) => g.mode === "boss")?.reason).toContain(
+      "not her conditional heal",
+    );
   });
 
   it("preserves acquired phase strength while recommending cheaper stopping points", () => {
@@ -173,13 +177,24 @@ describe("NIKKE Audit 2 targeted regressions", () => {
       expect(editorialRatings("Centi", "Phase 3", true)[mode]).toBe("SS");
     }
     expect(editorialRatings("Helm", "Phase 3", true).pvp).toBe("SS");
-    expect(getEditorialProfile("Helm", "Phase 3", true)?.build.condition).toContain("Stop at Phase 1");
+    expect(getEditorialProfile("Helm", "Phase 3", true)?.build.condition).toContain(
+      "Stop at Phase 1",
+    );
     const noah = getEditorialProfile("Noah", "Base", false)?.build;
     expect(noah?.budget).toBe("1/1/1");
     expect(noah?.condition).toContain("fixed 3 seconds");
     expect(favoriteItemRequirements).toContain("Two limit breaks");
     expect(favoriteItemRequirements).toContain("Phase 2 costs 50");
     expect(favoriteItemRequirements).toContain("another 110");
+    expect(getEditorialProfile("Centi", "Phase 3", true)?.build.condition).toContain(
+      "Stop at Phase 2",
+    );
+    expect(getEditorialProfile("Privaty", "Phase 3", true)?.build.condition).toContain(
+      "ammo penalty",
+    );
+    expect(getEditorialProfile("Bay", "Phase 3", true)?.build.condition).toContain(
+      "once-per-battle",
+    );
   });
 
   it("exposes effective cycles without rewriting nominal cooldowns", () => {
@@ -191,11 +206,30 @@ describe("NIKKE Audit 2 targeted regressions", () => {
     expect(effectiveBurstNote("Viper", undefined)).toBeNull();
   });
 
+  it("binds observed clear formation and the Mint/Prika conditional chain", () => {
+    expect(campaignTeams[0]?.members).toEqual([
+      "Crown",
+      "Anis: Star",
+      "Marian: Queen",
+      "Snow White: Heavy Arms",
+      "Rapi: Red Hood",
+    ]);
+    expect(raidTeams[2]?.chain).toContain("Prika B2 on the first rotation");
+    expect(raidTeams[2]?.chain).toContain("Mint B2 every rotation");
+    expect(raidTeams[2]?.condition).toContain("adds 21s");
+  });
+
   it("keeps intended Arena auto Burst users before their competing stages", () => {
     expect(arenaTeams[0]?.members).toEqual(["Jackal", "Centi", "Scarlet", "Privaty", "Red Hood"]);
     expect(arenaTeams[1]?.members).toEqual(["Noise", "Noah", "Biscuit", "Cinderella", "Emilia"]);
     expect(arenaTeams[1]?.substitute).toContain("P4/P5");
-    expect(arenaTeams[2]?.members).toEqual(["Anis: Star", "Blanc", "Noir", "Neon: Vision Eye", "Bay"]);
+    expect(arenaTeams[2]?.members).toEqual([
+      "Anis: Star",
+      "Blanc",
+      "Noir",
+      "Neon: Vision Eye",
+      "Bay",
+    ]);
     expect(arenaTeams[2]?.substitute).toContain("P3/P4");
   });
 
@@ -205,6 +239,8 @@ describe("NIKKE Audit 2 targeted regressions", () => {
     expect(recruitEligibility({ ...liter, rarity: "SR" }).ordinary).toBe(false);
     expect(recruitEligibility({ ...liter, availability: "Limited" }).ordinary).toBe(false);
     expect(recruitEligibility({ ...liter, availability: "Collaboration" }).ordinary).toBe(false);
+    expect(recruitEligibility({ ...liter, availability: "Event / Welfare" }).ordinary).toBe(false);
+    expect(recruitEligibility({ ...liter, manufacturer: "Tetra" }).ordinary).toBe(false);
     expect(recruitEligibility({ ...liter, name: "Unreviewed" }).ordinary).toBe(false);
     for (const name of ["Rapi: Red Hood", "Anis: Star", "Neon: Vision Eye"]) {
       const result = recruitEligibility(characters.find((c) => c.name === name)!);

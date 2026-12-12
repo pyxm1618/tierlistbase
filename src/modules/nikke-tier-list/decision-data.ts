@@ -32,16 +32,19 @@ const ordinaryPoolEvidence: Record<RecruitPool, readonly string[]> = {
 };
 const overspecNames = new Set(["Rapi: Red Hood", "Anis: Star", "Neon: Vision Eye"]);
 const tutorialCandidates = new Set(["Liter", "Centi", "Alice"]);
+export const tutorialEligibilitySource =
+  "https://mythossian.com/games/nikke/guides/nikke-reroll-first-pulls";
 const wishlistSource = "https://nikke.gg/december-26-patch-notes/";
-const winterSource = "https://nikke.gg/december-3-patch-notes/";
+const winterSource = "https://nikkers.cc/updates/2026-12-03";
 const datedRecruitSources: Record<string, string> = {
+  "Rapi: Red Hood": wishlistSource,
   "Marian: Queen": winterSource,
   "Scarlet: Goddeath": winterSource,
   Sky: winterSource,
-  Mint: "https://nikke.gg/june-11-patch-notes/",
-  Prika: "https://nikke.gg/june-11-patch-notes/",
-  "Anis: Star": "https://nikke.gg/may-14-patch-notes/",
-  "Neon: Vision Eye": "https://nikke.gg/june-11-patch-notes/",
+  Mint: "https://nikkers.cc/updates/2026-06-11",
+  Prika: "https://nikkers.cc/updates/2026-06-11",
+  "Anis: Star": "https://nikkers.cc/updates/2026-05-14",
+  "Neon: Vision Eye": "https://nikkers.cc/updates/2026-06-11",
 };
 
 export function recruitEligibility(character: RecruitFacts) {
@@ -61,7 +64,7 @@ export function recruitEligibility(character: RecruitFacts) {
     ordinary,
     overspec,
     tutorial: ordinary && pool !== "Pilgrim/Overspec" && tutorialCandidates.has(character.name),
-    source: datedRecruitSources[character.name] ?? wishlistSource,
+    source: datedRecruitSources[character.name] ?? "https://nikke.gg/recruitment-wishlist/",
     reviewedOn: "2026-12-12",
   };
 }
@@ -124,7 +127,8 @@ export const raidTeams: readonly EditorialTeam[] = [
     title: "Fire amplification",
     kind: "Editorial allocation",
     members: ["Anis: Star", "Crown", "Marian: Queen", "Scarlet: Goddeath", "Privaty"],
-    chain: "Anis sole standard B1 (My Own Star: CDR/ATK), Crown B2, alternate Marian and Goddeath B3. Privaty Phase 3 off-Burst.",
+    chain:
+      "Anis sole standard B1 (My Own Star: CDR/ATK), Crown B2, alternate Marian and Goddeath B3. Privaty Phase 3 off-Burst.",
     condition:
       "November 5 training used Anis as sole standard B1, not her conditional heal; not a raid record. Fire weakness, core access and ammo penalties matter.",
     substitute:
@@ -152,8 +156,9 @@ export const raidTeams: readonly EditorialTeam[] = [
     kind: "Editorial allocation",
     members: ["Liter", "Mint", "Prika", "Snow White: Heavy Arms", "Red Hood"],
     chain:
-      "Liter B1, Mint B2 as reliable advance; use Prika only when ready; alternate Snow White and Red Hood B3.",
-    condition: "Match projectile/parts and element; do not count Prika as a permanent 20s B2.",
+      "Liter B1; Prika B2 on the first rotation, then Mint B2 every rotation to maintain Encore; alternate Snow White and Red Hood B3.",
+    condition:
+      "Prika supplies healing after her first Burst; Encore locks Mint in Singing and adds 21s to Prika cooldown. Without Prika, Mint alternates Singing and Dancing.",
     substitute:
       "If Mint is unavailable, replace both B2 slots as needed to preserve 20s advance and the intended buff.",
     source: "https://enikk.app/characters/prika",
@@ -188,7 +193,8 @@ export const arenaTeams: readonly EditorialTeam[] = [
     title: "Fast screen damage",
     kind: "Editorial allocation",
     members: ["Jackal", "Centi", "Scarlet", "Privaty", "Red Hood"],
-    chain: "Auto: Jackal B1, Centi B2, Scarlet B3; keep competing Burst users Privaty and Red Hood to the right.",
+    chain:
+      "Auto: Jackal B1, Centi B2, Scarlet B3; keep competing Burst users Privaty and Red Hood to the right.",
     condition:
       "Gauge and target damage share depend on position, gear and enemy. Not a guaranteed first Burst.",
     substitute:
@@ -199,7 +205,8 @@ export const arenaTeams: readonly EditorialTeam[] = [
     title: "Defensive counter",
     kind: "Editorial allocation",
     members: ["Noise", "Noah", "Biscuit", "Cinderella", "Emilia"],
-    chain: "Auto: Noise B1, Noah B2 before Biscuit, Cinderella B3 before Emilia. Biscuit protects a defender.",
+    chain:
+      "Auto: Noise B1, Noah B2 before Biscuit, Cinderella B3 before Emilia. Biscuit protects a defender.",
     condition:
       "One-cycle plan, not repeated 20s rotation. Noah must Burst before the enemy nuke for her fixed 3-second immunity to help.",
     substitute:
@@ -213,7 +220,8 @@ export const arenaTeams: readonly EditorialTeam[] = [
     chain: "Auto: Anis B1 (My Own Star), Blanc B2, Noir B3 before Neon; Bay off-Burst.",
     condition:
       "777 ally enables Blanc cooldown; leftmost eligible unit Bursts. No simulated win rate.",
-    substitute: "For Neon B3, swap Noir and Neon (P3/P4). If Blanc or Noir is unavailable, choose a valid B2 and protection plan.",
+    substitute:
+      "For Neon B3, swap Noir and Neon (P3/P4). If Blanc or Noir is unavailable, choose a valid B2 and protection plan.",
     source: "https://enikk.app/characters/blanc",
   },
 ];
@@ -277,7 +285,7 @@ export const replacementRules: Record<string, string> = {
   "Anchor: Innocent Maid":
     "Mast: Romantic Maid is the intended partner. Without the pair, use a different advancing B2 and flex.",
   Prika:
-    "Mint for matched projectile/pierce support, with another reliable B2 if necessary. Prika's 40s/extended cooldown is not a solo 20s chain.",
+    "Mint can advance B2 every 20s, but without Prika alternates Singing and Dancing. With both, Burst Prika first then Mint to maintain Encore.",
   Jackal:
     "Centi can improve gauge at B2; Noise provides protection at B1, but neither reproduces Jackal's damage share.",
   Noah: "Blanc or Biscuit protects via different triggers; re-evaluate opponent and first Burst timing.",

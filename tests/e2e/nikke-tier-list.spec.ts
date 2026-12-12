@@ -382,3 +382,16 @@ test("NIKKE Quick Picks opens its own mode and clears conflicting filters", asyn
       .getByRole("heading", { name, exact: true }),
   ).toBeVisible();
 });
+
+test("NIKKE shows effective cycle warnings with nominal filters", async ({ page }) => {
+  await page.goto(route);
+  const build = page.getByRole("combobox", { name: "Build / ranking view" });
+  const search = page.getByRole("searchbox", { name: "Search characters", exact: true });
+  const list = page.getByRole("region", { name: "Character List", exact: true });
+  await search.fill("Milk");
+  await build.selectOption("Phase 1");
+  await expect(list.getByRole("button", { name: /Milk/ })).toContainText("effective 20s");
+  await search.fill("Viper");
+  await build.selectOption("Phase 3");
+  await expect(list.getByRole("button", { name: /Viper/ })).toContainText("another advancing B2");
+});

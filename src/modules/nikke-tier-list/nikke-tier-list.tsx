@@ -38,6 +38,7 @@ import {
   recruitmentPlans,
   rerollCandidates,
   recruitEligibility,
+  tutorialEligibilitySource,
   replacementRules,
   type EditorialTeam,
 } from "./decision-data";
@@ -1214,9 +1215,7 @@ export function NikkeTierListPage() {
                   </p>
                   <p>Skill order: {selected.profile.build.order}</p>
                   <p>Equipment: {selected.profile.build.gear}</p>
-                  <p>
-                    Cube: {selected.profile.build.cube}; test the stated role before spending.
-                  </p>
+                  <p>Cube: {selected.profile.build.cube}</p>
                   <p>{selected.profile.build.condition}</p>
                   {selected.favoriteItem ? (
                     <>
@@ -1299,11 +1298,14 @@ export function NikkeTierListPage() {
           <section id="reroll" className={styles.panel}>
             <h2>🎁 Reroll Guide</h2>
             <p>
-              The tutorial ten-pull excludes Pilgrims, Overspec, limited and collaboration units.
-              Ordinary eligibility does not prove Tutorial eligibility. Verify the in-game list.
+              The tutorial excludes Pilgrims, Overspec, limited and collaboration units. The live
+              probability list is authoritative.
             </p>
             <p>
               <a href={recruitGuideSource}>Recruitment rules reference</a>
+            </p>
+            <p>
+              <a href={tutorialEligibilitySource}>Launch-pool candidate evidence</a>
             </p>
             <h3>Tutorial pool candidates (verify displayed probability list)</h3>
             <div className={styles.rerollRow}>
@@ -1320,10 +1322,10 @@ export function NikkeTierListPage() {
           <section id="wishlist" className={styles.panel}>
             <h2>◎ Wishlist Priority</h2>
             <p>
-              First copy: prioritize missing usable roles. For the level-160 wall, target duplicates
-              of five SSRs close to three limit breaks. Favorite Items need two limit breaks plus
-              bond/doll/quest prerequisites; do not chase duplicates without an active use.
+              First copy: prioritize missing roles. For the level-160 wall, focus on five SSRs close
+              to three limit breaks.
             </p>
+            <p>Favorite Items need two limit breaks, bond 30, SR doll 15 and a quest.</p>
             <p>
               <a href={progressionGuideSource}>Progression rules reference</a>
             </p>
@@ -1331,9 +1333,17 @@ export function NikkeTierListPage() {
               Fill all 20 slots after 40 ordinary recruits: five each for Elysion, Missilis, Tetra,
               and Pilgrim/Overspec. These are role-based candidate plans; replace unavailable units
               with eligible units you own or need.{" "}
-              <a href="https://nikke.gg/december-26-patch-notes/">Pool rules</a>. Overspec units
-              occupy Pilgrim/Overspec slots, not their equipment manufacturer slots. New Player and
-              General PvE share the same role-first baseline intentionally.
+              <a href="https://nikke.gg/december-26-patch-notes/">Pool rules</a>.
+            </p>
+            <p>Overspec uses Pilgrim/Overspec slots, not manufacturer slots.</p>
+            <p>New Player and General PvE intentionally share a role-first baseline.</p>
+            <p>
+              Pool evidence reviewed December 12, 2026.{" "}
+              <a href="https://nikkers.cc/updates/2026-12-03">December 3 notice</a>
+              {" · "}
+              <a href="https://nikkers.cc/updates/2026-06-11">June 11 notice</a>
+              {" · "}
+              <a href="https://nikkers.cc/updates/2026-05-14">May 14 notice</a>
             </p>
             <div className={styles.panelTabs}>
               {["New Player", "General PvE", "Raid", "PvP"].map((tab) => (

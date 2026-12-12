@@ -434,7 +434,7 @@ export const editorialProfiles: EditorialProfile[] = [
       gear: "Survival, uptime",
       cube: "Resilience",
       condition:
-        "Match singing mode and projectile/pierce carries; account for Prika's extended B2 cooldown.",
+        "Without Prika, Mint alternates Singing (damage) and Dancing (healing). With Prika, use Prika first, then Mint on every rotation to keep Singing.",
     },
     grades: [
       {
@@ -473,7 +473,7 @@ export const editorialProfiles: EditorialProfile[] = [
       gear: "Survival, charge uptime",
       cube: "Resilience",
       condition:
-        "40s B2, with Mint cooldown interaction; keep another advancing B2 for repeated cycles.",
+        "40s B2; open with Prika, then Burst Mint every cycle. Encore extends Performance and adds 21s to Prika cooldown. Without Mint, use another advancing B2.",
     },
     grades: [
       {
