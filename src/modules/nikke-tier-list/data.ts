@@ -74,7 +74,9 @@ const historicalCharacters: Character[] = rawData.characters.map((character): Ch
   strengths: character.strengths.filter((value) => !value.includes("Favorite Item activation")),
   weaknesses: character.weaknesses.filter((value) => !value.includes("Favorite Item phase")),
   whyThisTier: null,
-  dependencies: character.dependencies.filter((dependency) => dependency !== "Favorite Item Phase 3"),
+  dependencies: character.dependencies.filter(
+    (dependency) => dependency !== "Favorite Item Phase 3",
+  ),
   bestUse: character.bestUse,
   corePartners: character.corePartners,
   alternatives: character.alternatives,

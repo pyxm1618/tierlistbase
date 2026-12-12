@@ -7,6 +7,8 @@ import {
   catalogAdditions,
   decisionEvidence,
   lineupGuidance,
+  observedSquads,
+  verifiedInvestmentNotes,
   winterBanners,
 } from "@/modules/nikke-tier-list/stage4b-data";
 
@@ -69,6 +71,16 @@ describe("NIKKE catalog and evidence boundary", () => {
       for (const name of team.members) {
         expect(characters.some((character) => character.name === name)).toBe(true);
       }
+    }
+  });
+
+  it("keeps limited battle examples and investment guidance tied to roster names", () => {
+    for (const squad of Object.values(observedSquads)) {
+      expect(new Set(squad.members).size).toBe(5);
+      expect(squad.members.every((name) => characters.some((row) => row.name === name))).toBe(true);
+    }
+    for (const name of Object.keys(verifiedInvestmentNotes)) {
+      expect(characters.some((row) => row.name === name)).toBe(true);
     }
   });
 

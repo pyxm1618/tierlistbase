@@ -32,8 +32,10 @@ import {
   catalogObservedOn,
   decisionEvidence,
   lineupGuidance,
+  observedSquads,
   progressionGuideSource,
   recruitGuideSource,
+  verifiedInvestmentNotes,
   winterBanners,
 } from "./stage4b-data";
 
@@ -308,6 +310,7 @@ function DetailPanel({ character, mode }: { character: Character; mode: ModeKey 
 
 function TeamPanel({ mode }: { mode: ModeKey }) {
   const teams = recommendedTeams[mode];
+  const observed = mode === "campaign" ? null : observedSquads[mode];
   const [selectedTeamIndex, setSelectedTeamIndex] = useState(0);
   const selectedTeam = teams[selectedTeamIndex] ?? teams[0]!;
   const title =
@@ -345,6 +348,16 @@ function TeamPanel({ mode }: { mode: ModeKey }) {
         {snapshotPhase.toLowerCase()} snapshot ({snapshotVersion}). Awaiting re-review; these are
         not current optimal teams.
       </p>
+      {observed ? (
+        <section>
+          <h4>{observed.title}</h4>
+          <p>{observed.members.join(" · ")}</p>
+          <p>{observed.conditions}</p>
+          <p>
+            <a href={observed.source}>Original battle or test record</a>
+          </p>
+        </section>
+      ) : null}
     </div>
   );
 }
@@ -421,6 +434,7 @@ export function NikkeTierListPage() {
   const selected =
     characters.find((character) => character.name === selectedName) ?? characters[0]!;
   const skillLevels = selected.skillInvestment?.recommended.split("/") ?? [];
+  const investmentNote = verifiedInvestmentNotes[selected.name];
   const wishlistKey =
     wishlist === "New Player"
       ? "newPlayer"
@@ -645,9 +659,8 @@ export function NikkeTierListPage() {
             </p>
             <p>
               Catalog: {characters.length} entries · {catalogContentUpdate} · observed{" "}
-              {catalogObservedOn}.
-              The {snapshot.collected_characters} archived characters retain their historical grades,
-              including original E/F. New entries have no approved grade.
+              {catalogObservedOn}. The {snapshot.collected_characters} archived characters retain
+              their historical grades, including original E/F. New entries have no approved grade.
             </p>
           </div>
 
@@ -944,12 +957,12 @@ export function NikkeTierListPage() {
               Burst chain, then build the damage dealer and the supports that enable it.
             </p>
             <div className={styles.metricRow}>
-              <span>Overall Investment</span>
+              <span>Recorded Investment Cost</span>
               <strong>{selected.investment}</strong>
             </div>
             {selected.skillInvestment ? (
               <>
-                <h3>Recommended Skill Investment</h3>
+                <h3>Archived Skill Investment</h3>
                 <div className={styles.skillGrid}>
                   <span>
                     Skill 1<br />
@@ -991,6 +1004,15 @@ export function NikkeTierListPage() {
               <span>Favorite Item / Treasure</span>
               <strong>{selected.favoriteItem ? "Available" : "None"}</strong>
             </div>
+            {investmentNote ? (
+              <section>
+                <h3>Conditional investment guidance</h3>
+                <p>{investmentNote.note}</p>
+                <p>
+                  <a href={investmentNote.source}>Mechanic or test evidence</a>
+                </p>
+              </section>
+            ) : null}
           </section>
 
           <section id="reroll" className={styles.panel}>
@@ -999,7 +1021,9 @@ export function NikkeTierListPage() {
               The tutorial ten-pull excludes Pilgrims and limited event units. Ordinary and special
               recruitment use separate pools; inspect the in-game probability list before rerolling.
             </p>
-            <p><a href={recruitGuideSource}>Recruitment rules reference</a></p>
+            <p>
+              <a href={recruitGuideSource}>Recruitment rules reference</a>
+            </p>
             <h3>Archived examples for later recruitment</h3>
             <div className={styles.rerollRow}>
               {rerollTargets.map((entry) => (
@@ -1019,7 +1043,9 @@ export function NikkeTierListPage() {
               breaks. After the wall, prioritize missing roles and targeted upgrades over duplicate
               stats alone. Check manufacturer and Pilgrim/Overspec slots in the live recruit pool.
             </p>
-            <p><a href={progressionGuideSource}>Progression rules reference</a></p>
+            <p>
+              <a href={progressionGuideSource}>Progression rules reference</a>
+            </p>
             <p>The following examples are archived, not a complete or validated wishlist.</p>
             <div className={styles.panelTabs}>
               {["New Player", "General PvE", "Raid", "PvP"].map((tab) => (

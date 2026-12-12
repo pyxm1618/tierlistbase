@@ -2,13 +2,14 @@ import { expect, test } from "@playwright/test";
 
 import nikkeData from "../../nikke-real-data.json" with { type: "json" };
 import { routeRegistry } from "@/config/routes.config";
-import { characters, type ModeKey } from "@/modules/nikke-tier-list/data";
+import type { ModeKey } from "@/modules/nikke-tier-list/data";
 import { matchesBurstType } from "@/modules/nikke-tier-list/list-controls";
 import {
   snapshotDate,
   snapshotPhase,
   snapshotVersion,
 } from "@/modules/nikke-tier-list/snapshot-metadata";
+import { catalogAdditions } from "@/modules/nikke-tier-list/stage4b-data";
 
 const route = "/nikke/tier-list";
 const hasProjectRouteInventory = routeRegistry.routes.some((entry) => entry.route === route);
@@ -27,6 +28,25 @@ const teamModes = [
   { label: "PvP Team", key: "pvp" },
 ] as const;
 const tiers = ["SSS", "SS", "S", "A", "B", "C", "D", "E", "F", "NR"];
+
+const characters = [
+  ...nikkeData.characters.map((row) => ({
+    name: row.name,
+    burst: row.name === "Rapi: Red Hood" ? "Burst I/III" : row.burstType,
+    weapon: row.weapon,
+    ratings: {
+      campaign: row.rawPrimaryTiers.story,
+      boss: row.rawPrimaryTiers.boss,
+      pvp: row.rawPrimaryTiers.pvp,
+    },
+  })),
+  ...catalogAdditions.map((row) => ({
+    name: row.name,
+    burst: row.burst,
+    weapon: row.weapon,
+    ratings: { campaign: "NR", boss: "NR", pvp: "NR" },
+  })),
+];
 
 function tierOrderedRoster(tier: ModeKey) {
   return tiers.flatMap((rating) =>
@@ -126,9 +146,7 @@ test("NIKKE preserves user-selected sorting when changing modes", async ({ page 
   const names = page
     .getByRole("region", { name: "Character List", exact: true })
     .locator("button > strong");
-  const alphabetical = characters
-    .map((character) => character.name)
-    .sort((a, b) => a.localeCompare(b));
+  const alphabetical = characters.map((character) => character.name).sort((a, b) => a.localeCompare(b));
   await sort.selectOption("Name");
   for (const mode of rankingModes) {
     await page.getByRole("button", { name: new RegExp(mode.label) }).click();
@@ -173,9 +191,7 @@ test("NIKKE supports MG with combined filters, search and Reset All", async ({ p
   const mg = weapon.getByRole("button", { name: "MG", exact: true });
   await mg.click();
   await expect(mg).toHaveAttribute("aria-pressed", "true");
-  const mgRoster = tierOrderedRoster("campaign").filter(
-    (character) => character.weapon === "MG",
-  );
+  const mgRoster = tierOrderedRoster("campaign").filter((character) => character.weapon === "MG");
   await expect(names).toHaveText(mgRoster.map((character) => character.name));
 
   await page
@@ -198,9 +214,7 @@ test("NIKKE supports MG with combined filters, search and Reset All", async ({ p
   );
 
   await page.getByRole("button", { name: "Reset All", exact: true }).click();
-  await expect(names).toHaveText(
-    tierOrderedRoster("campaign").map((character) => character.name),
-  );
+  await expect(names).toHaveText(tierOrderedRoster("campaign").map((character) => character.name));
   await expect(mg).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByRole("searchbox", { name: "Search characters", exact: true })).toHaveValue(
     "",

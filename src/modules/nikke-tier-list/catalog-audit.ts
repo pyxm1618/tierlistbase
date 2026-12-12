@@ -2,7 +2,15 @@ import type { Character } from "./data";
 
 type ComparableCharacter = Pick<
   Character,
-  "name" | "rarity" | "burst" | "cooldown" | "element" | "classType" | "weapon" | "manufacturer" | "favoriteItem"
+  | "name"
+  | "rarity"
+  | "burst"
+  | "cooldown"
+  | "element"
+  | "classType"
+  | "weapon"
+  | "manufacturer"
+  | "favoriteItem"
 >;
 
 const aliases: Record<string, string> = {
@@ -17,19 +25,19 @@ const aliases: Record<string, string> = {
   "Chisato Nishikigi": "Chisato",
   "Takina Inoue": "Takina",
   "Queen (Makoto Niijima)": "Queen: Makoto Niijima",
-  "Yukiko Amagi": "Yukiko"
+  "Yukiko Amagi": "Yukiko",
 };
 const weapons: Record<string, string> = {
   "Assault Rifle": "AR",
   "Rocket Launcher": "RL",
-  "Shotgun": "SG",
+  Shotgun: "SG",
   "Machine Gun": "MG",
   "Sniper Rifle": "SR",
-  "Sub Machine Gun": "SMG"
+  "Sub Machine Gun": "SMG",
 };
 const manufacturers: Record<string, string> = {
   "Tetra Line": "Tetra",
-  "Missilis Industry": "Missilis"
+  "Missilis Industry": "Missilis",
 };
 
 // Parse only the data rows. Never evaluate or import the upstream JavaScript.
@@ -104,7 +112,11 @@ export function compareSdkCatalog(
     found.add(local.name);
     const diffs = Object.entries(row.fields).flatMap(([field, sourceValue]) => {
       const localValue =
-        field === "favoriteItem" ? (local.favoriteItem ? "yes" : "no") : local[field as Exclude<keyof ComparableCharacter, "favoriteItem">];
+        field === "favoriteItem"
+          ? local.favoriteItem
+            ? "yes"
+            : "no"
+          : local[field as Exclude<keyof ComparableCharacter, "favoriteItem">];
       return !sourceValue || localValue !== sourceValue
         ? [{ field, local: localValue, source: sourceValue || null }]
         : [];
