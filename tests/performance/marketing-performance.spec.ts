@@ -472,9 +472,12 @@ for (const width of [390, 768, 1440, 1920]) {
     const specIcon = page.locator("[data-spec-id] img").first();
     await expect(specIcon).toBeVisible();
     await expect(specIcon).toHaveAttribute("loading", "lazy");
+    await specIcon.scrollIntoViewIfNeeded();
+    await expect(specIcon).toHaveJSProperty("complete", true);
     const specCurrentSrc = await specIcon.evaluate(
       (element) => (element as HTMLImageElement).currentSrc,
     );
+    expect(specCurrentSrc).not.toBe("");
     expect(new URL(specCurrentSrc).pathname).not.toBe("/_next/image");
     expect(specCurrentSrc).toContain(".webp");
     const specResponse = await request.get(specCurrentSrc);

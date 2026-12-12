@@ -194,7 +194,7 @@ export function WowMethodology() {
     ],
     [
       "What does the snapshot status mean?",
-      "The status describes evidence freshness against the stored Beta publication policy at the time of capture. It does not mean these Beta rankings are current for the live post-launch game. The page remains archived until a separately reviewed post-launch dataset is available.",
+      "The Beta snapshot status describes evidence freshness against the stored Level 30 Beta publication policy at capture time. Current Phase 2 Level 60 boards, leveling tiers, race availability and PvP decisions are published separately in the Live WoW Forever section above, while this Level 30 board stays frozen as a historical archive.",
     ],
     [
       "Which dungeons are included?",

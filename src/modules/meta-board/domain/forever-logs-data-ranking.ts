@@ -13,6 +13,7 @@ export type ForeverLogsObservation = {
   readonly bracket: string;
   readonly metric: ForeverLogsMetric;
   readonly damageMode: string;
+  readonly weekNumber?: number | null;
   readonly className: string;
   readonly specName: string;
   readonly avg: number | null;
@@ -87,6 +88,7 @@ export type ForeverLogsParseIssue = {
 export type ForeverLogsParseResult = {
   readonly observations: readonly ForeverLogsObservation[];
   readonly issues: readonly ForeverLogsParseIssue[];
+  readonly verifiedWeekNumber?: number | null;
 };
 
 const METRIC_ROLE: Readonly<Record<ForeverLogsMetric, ForeverLogsRole>> = {
@@ -136,6 +138,7 @@ export function parseForeverLogsStatisticsPayload(
       readonly difficulty: string;
       readonly bracket: string;
       readonly damageMode: string;
+      readonly weekNumber?: number | null;
     };
   },
 ): ForeverLogsParseResult {
@@ -153,6 +156,15 @@ export function parseForeverLogsStatisticsPayload(
   const difficulty = typeof root.difficulty === "string" ? root.difficulty : "";
   const bracket = typeof root.bracket === "string" ? root.bracket : "";
   const damageMode = typeof root.damage_mode === "string" ? root.damage_mode : "";
+  const hasWeekField = Object.hasOwn(root, "week_number");
+  let weekNumber: number | null = null;
+  if (hasWeekField && root.week_number !== null && root.week_number !== undefined) {
+    const parsedWeek = asFiniteNumber(root.week_number);
+    if (parsedWeek === null || !Number.isInteger(parsedWeek) || parsedWeek <= 0) {
+      return { observations: [], issues: [{ reason: "invalid_response" }] };
+    }
+    weekNumber = parsedWeek;
+  }
 
   if (
     phase === null ||
@@ -173,7 +185,11 @@ export function parseForeverLogsStatisticsPayload(
       root.metric !== expected.metric ||
       difficulty !== expected.difficulty ||
       bracket !== expected.bracket ||
-      damageMode !== expected.damageMode)
+      damageMode !== expected.damageMode ||
+      (expected.weekNumber !== undefined &&
+        (expected.weekNumber !== null
+          ? !hasWeekField || weekNumber !== expected.weekNumber
+          : weekNumber !== null)))
   ) {
     return { observations: [], issues: [{ reason: "context_mismatch" }] };
   }
@@ -231,6 +247,7 @@ export function parseForeverLogsStatisticsPayload(
         bracket,
         metric: root.metric,
         damageMode,
+        weekNumber,
         className,
         specName,
         avg: asFiniteNumber(spec.avg),
@@ -243,7 +260,7 @@ export function parseForeverLogsStatisticsPayload(
     }
   }
 
-  return { observations, issues };
+  return { observations, issues, verifiedWeekNumber: weekNumber };
 }
 
 function isFinitePositive(value: number | null | undefined): value is number {
