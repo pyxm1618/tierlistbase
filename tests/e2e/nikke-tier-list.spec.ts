@@ -4,6 +4,7 @@ import nikkeData from "../../nikke-real-data.json" with { type: "json" };
 import { routeRegistry } from "@/config/routes.config";
 import type { ModeKey } from "@/modules/nikke-tier-list/data";
 import { matchesBurstType } from "@/modules/nikke-tier-list/list-controls";
+import { editorialRatings } from "@/modules/nikke-tier-list/editorial-data";
 import {
   snapshotDate,
   snapshotPhase,
@@ -34,17 +35,13 @@ const characters = [
     name: row.name,
     burst: row.name === "Rapi: Red Hood" ? "Burst I/III" : row.burstType,
     weapon: row.weapon,
-    ratings: {
-      campaign: row.rawPrimaryTiers.story,
-      boss: row.rawPrimaryTiers.boss,
-      pvp: row.rawPrimaryTiers.pvp,
-    },
+    ratings: editorialRatings(row.name, "Reviewed build", row.hasFavoriteItem),
   })),
   ...catalogAdditions.map((row) => ({
     name: row.name,
     burst: row.burst,
     weapon: row.weapon,
-    ratings: { campaign: "NR", boss: "NR", pvp: "NR" },
+    ratings: editorialRatings(row.name, "Reviewed build", false),
   })),
 ];
 
@@ -297,7 +294,7 @@ test("NIKKE exposes catalog additions and nominal cooldown without inventing gra
   await search.fill("Quiry: Blind Rudolph");
   const list = page.getByRole("region", { name: "Character List", exact: true });
   await expect(list.locator("button > strong")).toHaveText(["Quiry: Blind Rudolph"]);
-  await expect(list.locator("button > span")).toHaveText(["NR"]);
+  await expect(list.locator("button > span")).toHaveText(["A"]);
   await page
     .getByRole("group", { name: "Burst Cooldown (nominal)" })
     .getByRole("button", { name: "20s", exact: true })
@@ -309,8 +306,37 @@ test("NIKKE exposes catalog additions and nominal cooldown without inventing gra
     .click();
   await list.getByRole("button", { name: /Quiry: Blind Rudolph/ }).click();
   await expect(page.getByRole("complementary", { name: "Character Detail" })).toContainText(
-    "NR is not a low tier",
+    "Provisional",
   );
   await expect(page.locator("#banner-advice")).toContainText("Bready: Santa Stollen");
   await expect(page.locator("#banner-advice")).toContainText("Quiry: Blind Rudolph");
 });
+
+for (const viewport of [{width: 1440, height: 1000}, {width: 390, height: 844}]) {
+  test(`NIKKE editorial build and phase evidence at ${viewport.width}px`, async ({page}) => {
+    await page.setViewportSize(viewport);
+    await page.goto(route);
+    const list = page.getByRole("region", { name: "Character List", exact: true });
+    const detail = page.getByRole("complementary", { name: "Character Detail" });
+    const build = page.getByRole("combobox", { name: "Build / ranking view" });
+    await page.getByRole("searchbox", { name: "Search characters", exact: true }).fill("Viper");
+    await list.getByRole("button", { name: /Viper/ }).click();
+    await build.selectOption("Base");
+    await expect(detail).toContainText("Base · Editorial");
+    await build.selectOption("Phase 3");
+    await expect(detail).toContainText("Phase 3 · Editorial");
+    await expect(detail).toContainText("re-enters B2");
+    await build.selectOption("Phase 1");
+    await expect(list.locator("button > span")).toHaveText(["NR"]);
+    await expect(detail).toContainText("NR is not a low tier");
+    await build.selectOption("Archive");
+    await expect(detail).toContainText("October archive only");
+    await build.selectOption("Reviewed build");
+    await page.getByRole("searchbox", { name: "Search characters", exact: true }).fill("Crown");
+    await list.getByRole("button", { name: /Crown/ }).click();
+    await expect(detail).toContainText("Battle-supported");
+    await expect(detail.getByRole("link", {name: "Observed battle or controlled test"})).toHaveCount(1);
+    await page.getByRole("button", {name:"Boss / Raid Team",exact:true}).click();
+    await expect(page.getByRole("region",{name:"Reviewed team plans"}).locator("article")).toHaveCount(5);
+  });
+}

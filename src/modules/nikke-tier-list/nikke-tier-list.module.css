@@ -1360,3 +1360,43 @@
     gap: 4px;
   }
 }
+
+.reviewLabel {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+.roleFilter {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.roleFilter select {
+  max-width: 100%;
+  background: #102536;
+  color: #eaf3f8;
+  border: 1px solid #345268;
+  padding: 4px;
+}
+
+.editorialTeams {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.editorialTeams article {
+  border: 1px solid #345268;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+.editorialTeams p {
+  margin: 4px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
