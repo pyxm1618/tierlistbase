@@ -62,7 +62,8 @@ describe("Genshin dated player decisions and archived evidence", () => {
     expect(members).toHaveLength(8);
     expect(new Set(members).size).toBe(8);
     expect(data.abyss.reportedTeams[0]?.note).toContain("C1");
-    expect(data.bosses.teams.every((team) => team.reportedExample.includes("player") || team.reportedExample.includes("Player"))).toBe(true);
+    const reported = data.bosses.teams.every((team) => /player/i.test(team.reportedExample));
+    expect(reported).toBe(true);
   });
 
   it("attaches precise evidence links and explicit review dates to dated decisions", () => {

@@ -209,7 +209,7 @@
       "strengths": ["Healing", "Electro and reaction support"],
       "limitations": ["Stellar dependence", "Constellation-sensitive"],
       "context": "Stellar-Conduct",
-      "investment": "Build ATK and adequate energy for intended support; account for C2/C6 and actual healing needs.",
+      "investment": "Skill first for the ATK buff; Burst levels improve personal damage, not the fixed Stellar-Conduct bonus. Meet healing and energy needs; leave Normal Attack unlevelled.",
       "url": "https://keqingmains.com/q/alyosha-quickguide/",
       "additionalUrls": []
     },
@@ -252,7 +252,7 @@
       "strengths": ["Single-target Cryo", "Consistent build"],
       "limitations": ["Small area", "Field time and premium partners"],
       "context": "Melt / Hexerei",
-      "investment": "Build the Skill-state damage and CRIT; test Nicole/Durin or budget Melt before investing in constellations.",
+      "investment": "Skill before Burst. His converted Masterstroke attacks use Skill multipliers, so ordinary Normal Attack talent can be left unlevelled. Test affordable team options before constellations.",
       "url": "https://keqingmains.com/q/lohen-quickguide/",
       "additionalUrls": []
     },
@@ -261,11 +261,15 @@
       "tier": "S",
       "status": "Mechanics-based editorial",
       "role": "Support",
-      "reason": "Buffs off-field as well as active ATK scalers and provides a shield, reducing the positional and healing-slot pressure of Bennett. Her full Hexerei bonus requires specific teammates, so Bennett remains valuable for accounts with fewer premium partners.",
+      "reason": "Her Skill gives both active and off-field ATK-scalers a buff and supplies shielding. Full Burst benefit requires an on-field Hexerei character; the second Hexerei also matters for set synergy. Bennett can remain superior where his larger ATK buff or snapshotting matters.",
       "strengths": ["ATK buffs", "Shield", "Hexerei access"],
-      "limitations": ["ATK-dependent", "Full Burst benefit restricted"],
+      "limitations": [
+        "Full Burst benefit depends on Hexerei on-fielder",
+        "Second Hexerei for full set benefit",
+        "Not a universal Bennett upgrade"
+      ],
       "context": "Hexerei / ATK teams",
-      "investment": "Skill and ATK first; choose Burst frequency for the actual team rather than forcing energy at the expense of buffs.",
+      "investment": "Skill first for buff and shield. Raise Burst if used; level 90 is lower priority than relevant carry investment.",
       "url": "https://keqingmains.com/q/nicole-quickguide/",
       "additionalUrls": []
     },
@@ -274,11 +278,15 @@
       "tier": "A+",
       "status": "Mechanics-based editorial",
       "role": "Support",
-      "reason": "C6 provides a wide team damage and flat ATK package in Hexerei lineups. She can compete with Faruzan in Venti teams and is useful outside Hexerei, but does not replace Sucrose's reaction-specific EM support.",
+      "reason": "Swirl-triggered support grants a general team damage bonus, a separate ATK% buff for Hexerei Anemo units and a flat ATK buff at C6. She competes with Faruzan in eligible Venti teams but does not replicate Sucrose's EM role.",
       "strengths": ["Team buffs", "Anemo utility"],
-      "limitations": ["Constellation-dependent", "Energy and Hexerei requirements"],
+      "limitations": [
+        "C6 flat ATK bonus is conditional",
+        "Hexerei Anemo ATK% restriction",
+        "Needs Swirl and Burst uptime"
+      ],
       "context": "Hexerei / ATK carry",
-      "investment": "Meet energy and ATK buff needs; use Skill and Burst timing appropriate to passive uptime.",
+      "investment": "Meet ER and ATK requirements before levelling damage talents: her buffs do not scale with talent level. Prioritize the carry before optional level 90.",
       "url": "https://keqingmains.com/q/prune-quickguide/",
       "additionalUrls": []
     },
@@ -302,9 +310,13 @@
       "role": "Main DPS",
       "reason": "Mixed elemental teams give him a way to exploit Anemo encounters without restricting him to conventional pure Anemo supports. His best performance still competes for Nicole/Prune/Durin, making those supports higher priority when missing.",
       "strengths": ["Mixed elemental damage", "Flexible cores"],
-      "limitations": ["Premium partners", "Dedicated field time"],
+      "limitations": [
+        "Double Anemo and matching elemental teammates favor damage",
+        "Hexerei synergy",
+        "Pyro teams generally stronger than other element variants"
+      ],
       "context": "Hexerei / mixed elemental",
-      "investment": "Build his main Skill-state combo and test low-cost alternatives before premium investment.",
+      "investment": "Raise Skill and character level. Skill-state attacks use Skill multipliers; ordinary Normal Attack talent and the usually skipped Burst are low priority. Test team elements before premium investment.",
       "url": "https://keqingmains.com/q/varka-quickguide/",
       "additionalUrls": []
     },
@@ -317,7 +329,7 @@
       "strengths": ["Multi-Lunar access", "Off-field Hydro"],
       "limitations": ["Team-slot contention", "Non-Lunar value lower"],
       "context": "Lunar-Charged / Lunar-Bloom / Lunar-Crystallize",
-      "investment": "Build sufficient energy for the chosen team; in Nefer/Lauma teams her Burst matters for resource allocation.",
+      "investment": "Off-field: Skill and Burst, ordering by Burst usage and team buff relevance. On-field Lunar-Bloom: Normal Attack and Skill matter more. Build required ER and HP; do not assume every team needs Burst each rotation.",
       "url": "https://keqingmains.com/q/columbina-quickguide/",
       "additionalUrls": []
     },
@@ -352,11 +364,14 @@
       "tier": "S",
       "status": "Mechanics-based editorial",
       "role": "Sub DPS",
-      "reason": "Off-field Pyro and resistance reduction across two combat modes solve multiple team needs. His role in both Lohen and Hexerei cores gives more cross-team allocation value than a specialized Burning-only damage unit.",
+      "reason": "White form offers AoE off-field Pyro and resistance reduction for Pyro-related reactions other than Melt/Vaporize. Dark form instead emphasizes his own Melt/Vaporize damage and single-target output. These distinct roles broaden allocation value but must not be combined in one assessment.",
       "strengths": ["Two modes", "Off-field Pyro", "Resistance reduction"],
-      "limitations": ["Mode and reaction requirements"],
+      "limitations": [
+        "White and Dark roles are exclusive per rotation",
+        "White form does not grant Melt/Vaporize reaction shred"
+      ],
       "context": "Hexerei / reaction teams",
-      "investment": "Prioritize Burst and rotation reliability; select the mode that matches team aura and damage type.",
+      "investment": "Burst first for damage; Skill levels also help energy generation. Select White or Dark mode for the actual team's needs; leave Normal Attack low for off-field builds.",
       "url": "https://keqingmains.com/q/durin-quickguide/",
       "additionalUrls": []
     },
@@ -369,7 +384,7 @@
       "strengths": ["Healing", "EM and Moonsign"],
       "limitations": ["Skill charge time", "C6 dependence"],
       "context": "Lunar support / healing",
-      "investment": "Build healing and energy; outside Ascendant Gleam cancel Skill charging instead of wasting field time.",
+      "investment": "Prioritize Burst for healing and sufficient ER. Skill levels are usually optional for support; outside Ascendant Gleam avoid unnecessary charging time.",
       "url": "https://keqingmains.com/q/jahoda-quickguide/",
       "additionalUrls": []
     },
@@ -382,7 +397,7 @@
       "strengths": ["Direct Lunar-Bloom", "Focused carry kit"],
       "limitations": ["Dew generation", "Premium support dependence"],
       "context": "Lunar-Bloom",
-      "investment": "Prioritize Skill-related Charged Attack mechanics and reaction scaling; check dew generation before costly upgrades.",
+      "investment": "Skill first, then Burst if the combo uses it. Ascend to 80/90 and build EM; do not level to 90 solely on the assumption that direct Lunar-Bloom scales like ordinary Bloom. Generate Verdant Dew before taking the field.",
       "url": "https://keqingmains.com/q/nefer-quickguide/",
       "additionalUrls": []
     },
@@ -408,7 +423,7 @@
       "strengths": ["Lunar-Charged carry", "Short rotation options"],
       "limitations": ["Partner dependence", "Dedicated carry"],
       "context": "Lunar-Charged",
-      "investment": "Secure Lunar enabler and energy; evaluate Columbina versus Ineffa by current team gaps.",
+      "investment": "Burst first, then level 90 and Skill. Ordinary Normal Attack talent is low value in Skill state. Secure reaction access, energy and suitable team members before premium gear.",
       "url": "https://keqingmains.com/q/flins-quickguide/",
       "additionalUrls": []
     },
@@ -421,7 +436,7 @@
       "strengths": ["Lunar-Bloom support", "Dendro application"],
       "limitations": ["Bloom dependence", "Resource management"],
       "context": "Lunar-Bloom",
-      "investment": "Coordinate tap/hold Skill with Nefer's dew needs; prioritize EM and required Burst uptime.",
+      "investment": "Raise Skill and Burst; build EM and rotation energy. Level 90 matters more for ordinary Bloom or Spread ownership than for direct Lunar-Bloom support. Coordinate Skill mode with team resource needs.",
       "url": "https://keqingmains.com/q/lauma-quickguide/",
       "additionalUrls": []
     },
@@ -434,7 +449,7 @@
       "strengths": ["Off-field Lunar-Charged", "Shield"],
       "limitations": ["Narrower than Columbina"],
       "context": "Lunar-Charged",
-      "investment": "Build Skill and relevant ATK/CRIT; adjust Burst energy to actual rotation.",
+      "investment": "Level 90 first for reaction damage; Skill levels improve shield durability. Build ATK/CRIT and sufficient ER; Burst damage is secondary and Normal Attack talent unnecessary.",
       "url": "https://keqingmains.com/q/ineffa-quickguide/",
       "additionalUrls": []
     },
@@ -493,7 +508,7 @@
       "strengths": ["Reaction driving", "Healing"],
       "limitations": ["Consumes field time", "Specific reaction partners"],
       "context": "Lunar-Charged / Swirl",
-      "investment": "Level 90 and EM for reaction damage; build talent damage only for the chosen playstyle.",
+      "investment": "Level 90 and EM first for reaction driving. Raise Skill for healing and relevant damage; Burst is secondary, and ordinary Normal Attack scaling is low priority.",
       "url": "https://keqingmains.com/q/ifa-quickguide/",
       "additionalUrls": []
     },
@@ -506,7 +521,7 @@
       "strengths": ["Mobile ATK buff", "Scroll support"],
       "limitations": ["Movement dependent", "Limited healing"],
       "context": "Mobile ATK carry",
-      "investment": "Prioritize Burst and ATK, then energy; confirm movement and sustain before replacing Bennett.",
+      "investment": "Burst level raises her ATK buff cap; meet ER and ATK needs. Character levels are secondary to carry investment, and Normal Attack/Skill talent levels add little to her support role.",
       "url": "https://keqingmains.com/q/iansan-quickguide/",
       "additionalUrls": []
     },
@@ -519,7 +534,7 @@
       "strengths": ["Area damage", "Flexible rotation"],
       "limitations": ["Premium weapon gap", "Support dependency"],
       "context": "Electro Plunge / Overload",
-      "investment": "Develop Plunge and Burst-related talents, then optimize energy for the actual number of short Bursts.",
+      "investment": "Normal Attack talent first for Plunge scaling, then Burst; character level and Skill are lower priorities. Test the actual short-Burst rotation and support availability.",
       "url": "https://keqingmains.com/q/varesa-quickguide/",
       "additionalUrls": []
     },
@@ -614,7 +629,7 @@
       "strengths": ["Role compression", "Broad elemental support"],
       "limitations": ["Composition constraints", "No interruption protection"],
       "context": "Pyro / Hydro / Electro / Cryo / Geo",
-      "investment": "Prioritize Skill and required healing, then energy. Verify sample activation in unusual compositions.",
+      "investment": "Skill first for resistance reduction, then Burst for needed healing. Level 90 is optional for routine support; verify sample activation and ER. Normal Attack is unnecessary for this role.",
       "url": "https://keqingmains.com/q/xilonen-quickguide/",
       "additionalUrls": []
     },
@@ -743,11 +758,11 @@
       "tier": "A",
       "status": "Mechanics-based editorial",
       "role": "Main DPS",
-      "reason": "At C6, an affordable Plunge carry benefits from Nicole shields or Xianyun/Furina support. His grade reflects low rarity and strong team synergy rather than a guarantee he beats premium Pyro carries.",
+      "reason": "At C6, an affordable Plunge carry can benefit from Nicole, Xianyun or Furina. He needs reliable healing to maintain his above-half-HP mechanics; Nicole shielding alone does not satisfy that condition.",
       "strengths": ["C6 Plunge", "Accessible carry"],
       "limitations": ["Partner and constellation dependence"],
       "context": "Vaporize / Melt Plunge",
-      "investment": "Skill and Burst uptime first; check C6 and healing/HP changes before artifact optimization.",
+      "investment": "Skill first for enhanced Plunges, then Burst and relevant ordinary attacks. With Xianyun and C6 Bennett Vaporize teams, ordinary Plunge talent can outrank Burst. Secure healing and energy first.",
       "url": "https://keqingmains.com/q/gaming-quickguide/",
       "additionalUrls": []
     },
@@ -818,7 +833,7 @@
         "Some reaction damage ignores generic buff"
       ],
       "context": "Conventional damage teams",
-      "investment": "Skill and Burst; meet energy requirements; prioritize party healing capacity before constellations.",
+      "investment": "Raise Burst for team buffs and Skill for damage; level 90 is valuable for HP scaling. Secure ER and healing; ordinary Normal Attack talent is not required for standard off-field support.",
       "url": "https://keqingmains.com/q/furina-quickguide/",
       "additionalUrls": []
     },
@@ -831,7 +846,7 @@
       "strengths": ["Ranged area damage", "Self-healing"],
       "limitations": ["Interruption at C0", "Hydro resistance"],
       "context": "Hydro hypercarry",
-      "investment": "Normal Attack talent first for charged beams; solve interruption and team reaction conditions.",
+      "investment": "Normal Attack talent and level 90 first for enhanced Charged Attacks and HP scaling. Skill and Burst mainly provide droplets; raise them after core damage. Solve interruption and reaction conditions.",
       "url": "https://keqingmains.com/q/neuvillette-quickguide/",
       "additionalUrls": []
     },
@@ -840,7 +855,7 @@
       "tier": "A",
       "status": "Mechanics-based editorial",
       "role": "Main DPS",
-      "reason": "Stellar-Conduct improves his single-target damage, but long combos and HP thresholds make a shield more useful than indiscriminate healing. Sandrone and Mitya are alternatives with different field-time needs.",
+      "reason": "Stellar-Conduct enhances his sustained single-target output. C0 still benefits from both interruption protection and healing to maintain HP-dependent damage. Mitya and Sandrone offer different field-time and team constraints.",
       "strengths": ["Strong Stellar-Conduct", "No Burst requirement in that mode"],
       "limitations": ["Interruption", "C0 HP management"],
       "context": "Stellar-Conduct",
@@ -1052,7 +1067,7 @@
       "strengths": ["Stellar-Conduct compatibility", "Shorter field windows"],
       "limitations": ["Specific partners", "Quest unlock"],
       "context": "Stellar-Conduct / Quickbloom",
-      "investment": "Unlock Revelation first and build the actual Skill/Burst rotation with EM, CRIT and needed energy.",
+      "investment": "Unlock Revelation and verify the Skill-triggered six-second transformation versus Burst-based rotation. Do not count C1 shared EM or C2 additional damage buffs at C0. Build EM, CRIT and the energy actually needed.",
       "url": "https://library.keqingmains.com/characters/electro/cyno",
       "additionalUrls": []
     },
@@ -1065,7 +1080,7 @@
       "strengths": ["Area Bloom damage", "Low talent cost"],
       "limitations": ["Strict Hydro/Dendro team", "Self-damage"],
       "context": "Bloom",
-      "investment": "Level 90 and HP before talent upgrades; build team healing and reaction ownership.",
+      "investment": "Level 90 and HP first for Bloom support; her Bloom damage buff does not increase with talent levels. Prioritize healing and reaction ownership; optional damage talents come later.",
       "url": "https://keqingmains.com/q/nilou-quickguide/",
       "additionalUrls": []
     },
@@ -1429,7 +1444,7 @@
       "strengths": ["Ranged damage", "Area Burst"],
       "limitations": ["Charged-shot exposure", "Aura setup"],
       "context": "Melt / Freeze",
-      "investment": "Normal Attack for Melt carry; Burst for off-field role; keep the two investment paths distinct.",
+      "investment": "Melt: Normal Attack first. Freeze: Normal Attack and Burst; off-field support: Burst first. Maintain aura and protect charged-shot windows where applicable.",
       "url": "https://keqingmains.com/q/ganyu-quickguide/",
       "additionalUrls": []
     },
@@ -1442,7 +1457,7 @@
       "strengths": ["Shield", "Healing", "C6 Stellar buff"],
       "limitations": ["C6 dependence", "Area restriction"],
       "context": "Stellar-Conduct / Cryo sustain",
-      "investment": "Unlock Revelation; HP and Skill/Burst uptime first, with no unnecessary attack talent investment.",
+      "investment": "Unlock Revelation; use HP, Skill for shielding and Burst for healing. Shield duration reaches its cap at Skill level 7; higher levels can still improve strength. Do not assume C6 buffs before C6.",
       "url": "https://keqingmains.com/q/diona-quickguide/",
       "additionalUrls": []
     },
@@ -1618,7 +1633,7 @@
       "strengths": ["Short rotations", "Flexible Electro"],
       "limitations": ["Dedicated newer carries have stronger specialization"],
       "context": "Aggravate / Lunar-Charged",
-      "investment": "Develop talents used by short rotation; secure reaction and partner energy instead of replacing a working core.",
+      "investment": "Level 90 for Dendro reactions, then Normal Attack, Burst and Skill. All three damage talents contribute; with Thundering Fury, Skill can be close to Burst. Preserve working reaction cores.",
       "url": "https://keqingmains.com/q/keqing-quickguide/",
       "additionalUrls": []
     },
@@ -1657,7 +1672,7 @@
       "strengths": ["Burst buff", "Conditional Hexerei support"],
       "limitations": ["Energy", "Setup and teammates"],
       "context": "Vaporize / Hexerei",
-      "investment": "Unlock Homework, Burst and energy first; practice Omen extension only with the required team.",
+      "investment": "Unlock Homework; prioritize Burst and ER. Omen duration caps at Burst level 7, while its damage bonus grows to level 10. Practice extension only in compatible teams.",
       "url": "https://keqingmains.com/q/mona-quickguide/",
       "additionalUrls": []
     },
@@ -1822,9 +1837,9 @@
       "role": "Main DPS",
       "reason": "The free Cryo form enables Stellar reactions and can fill on-field damage or an enabler slot. Odette's sustained off-field package is different; the C0 baseline limits uptime and should not imply all Traveler forms share this grade.",
       "strengths": ["Free Stellar enabler", "Flexible role"],
-      "limitations": ["Form-specific", "C0 uptime constraint"],
+      "limitations": ["Form-specific", "C0 excludes C1 energy, C2 EM and C4 duration extension"],
       "context": "Stellar-Conduct / Stellar Swirl",
-      "investment": "Check constellation and form-specific Skill uptime; invest in the Cryo form separately from other talents.",
+      "investment": "Evaluate Skill and Burst by the actual Stellar role. At C0, do not assume C1 energy, C2 EM or C4 extended Skill duration; resonance-unlocked stat bonuses are separate from constellations.",
       "url": "https://library.keqingmains.com/characters/cryo/traveler-cryo",
       "additionalUrls": []
     },
@@ -1837,7 +1852,7 @@
       "strengths": ["Grouping", "Energy refund", "Hexerei flexibility"],
       "limitations": ["Ungroupable targets", "Team condition"],
       "context": "Anemo support / Hexerei carry",
-      "investment": "Unlock Homework; EM/level for support or Normal Attack/Burst for direct carry.",
+      "investment": "Unlock Homework. EM support or reaction driver: level 90 first. CRIT support: Burst first. On-field Hexerei DPS: Normal Attack, Burst and Skill. Keep builds distinct.",
       "url": "https://keqingmains.com/q/venti-quickguide/",
       "additionalUrls": []
     },

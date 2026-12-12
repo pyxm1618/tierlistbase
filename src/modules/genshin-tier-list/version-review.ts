@@ -28,7 +28,8 @@ export function buildVersionReview(
     const added = reviewPackage.addedCharacters.find((character) => character.name === name);
     if (!existing && !added) throw new Error("Unknown review entity: " + name);
     const item = assessments.get(name);
-    const check = reviewPackage.version === mechanicsChecks.targetVersion ? checks.get(name) : undefined;
+    const check =
+      reviewPackage.version === mechanicsChecks.targetVersion ? checks.get(name) : undefined;
     const element = form?.[1] ?? existing?.element ?? added!.element;
     const rarity = (existing?.rarity ?? added!.rarity) as Character["rarity"];
     const fallbackRole = form ? "Support" : (existing?.primaryRole ?? "Support");

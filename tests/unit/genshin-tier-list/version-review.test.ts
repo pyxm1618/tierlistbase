@@ -46,7 +46,9 @@ describe("Genshin versioned editorial review", () => {
     expect(new Set(checks.checks.map((check) => check.name)).size).toBe(checks.checks.length);
     for (const check of checks.checks) {
       const entry = entries.find((character) => character.name === check.name);
-      expect(entry?.evidenceSources.find((source) => source.url === check.url)?.observationNote).toContain(check.sourceVersion);
+      expect(
+        entry?.evidenceSources.find((source) => source.url === check.url)?.observationNote,
+      ).toContain(check.sourceVersion);
       expect(check.scope.length).toBeGreaterThan(20);
     }
   });

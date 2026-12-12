@@ -170,6 +170,240 @@
       "sourceVersion": "5.5",
       "url": "https://keqingmains.com/q/pyro-traveler-quickguide/",
       "scope": "Nightsoul, Scroll support and constellation conditions; no C1 effects at C0."
+    },
+    {
+      "name": "Alyosha",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/alyosha-quickguide/",
+      "scope": "Skill ATK buff, fixed Stellar bonus and secondary damage talent."
+    },
+    {
+      "name": "Lohen",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/lohen-quickguide/",
+      "scope": "Main damage scaling and dependence on off-field partners."
+    },
+    {
+      "name": "Nicole",
+      "sourceVersion": "Luna VIII",
+      "url": "https://keqingmains.com/q/nicole-quickguide/",
+      "scope": "Skill and shield priority; separate Hexerei restrictions."
+    },
+    {
+      "name": "Prune",
+      "sourceVersion": "Luna VII",
+      "url": "https://keqingmains.com/q/prune-quickguide/",
+      "scope": "Buff recipients, C6 and talent-level independence."
+    },
+    {
+      "name": "Varka",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/varka-quickguide/",
+      "scope": "Skill-state scaling and team element conditions."
+    },
+    {
+      "name": "Columbina",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/columbina-quickguide/",
+      "scope": "Distinct talent needs for off-field support and on-field Lunar-Bloom."
+    },
+    {
+      "name": "Durin",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/durin-quickguide/",
+      "scope": "Corrected mutually exclusive support and personal-damage modes."
+    },
+    {
+      "name": "Jahoda",
+      "sourceVersion": "Luna III",
+      "url": "https://keqingmains.com/q/jahoda-quickguide/",
+      "scope": "Burst sustain and field-time cost of Ascendant Gleam application."
+    },
+    {
+      "name": "Nefer",
+      "sourceVersion": "Luna II",
+      "url": "https://keqingmains.com/q/nefer-quickguide/",
+      "scope": "Skill damage, Dew preparation and distinction from ordinary Bloom level scaling."
+    },
+    {
+      "name": "Flins",
+      "sourceVersion": "Luna VI",
+      "url": "https://keqingmains.com/q/flins-quickguide/",
+      "scope": "Burst-dominant output and direct-versus-reaction damage scaling."
+    },
+    {
+      "name": "Lauma",
+      "sourceVersion": "Luna V",
+      "url": "https://keqingmains.com/q/lauma-quickguide/",
+      "scope": "Skill/Burst priority and ordinary versus Lunar reaction scaling."
+    },
+    {
+      "name": "Ineffa",
+      "sourceVersion": "Luna V",
+      "url": "https://keqingmains.com/q/ineffa-quickguide/",
+      "scope": "Reaction-level scaling and shield-versus-damage talent priorities."
+    },
+    {
+      "name": "Ifa",
+      "sourceVersion": "Luna I",
+      "url": "https://keqingmains.com/q/ifa-quickguide/",
+      "scope": "Reaction scaling, Skill healing and optional talent damage."
+    },
+    {
+      "name": "Iansan",
+      "sourceVersion": "Luna II",
+      "url": "https://keqingmains.com/q/iansan-quickguide/",
+      "scope": "Movement-dependent ATK buff and Burst scaling."
+    },
+    {
+      "name": "Varesa",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/varesa-quickguide/",
+      "scope": "Talent order and weapon/team constraints."
+    },
+    {
+      "name": "Yumemizuki Mizuki",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/mizuki-quickguide/",
+      "scope": "Skill provides party Stellar Swirl bonus; Revelation damage is largely talent-independent; Burst is healing-driven."
+    },
+    {
+      "name": "Xilonen",
+      "sourceVersion": "5.4",
+      "url": "https://keqingmains.com/q/xilonen-quickguide/",
+      "scope": "Base support scaling; older guide does not establish 7.2 comparative strength."
+    },
+    {
+      "name": "Gaming",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/gaming-quickguide/",
+      "scope": "Enhanced Plunge scaling, HP threshold and conditional ordinary Plunge investment."
+    },
+    {
+      "name": "Furina",
+      "sourceVersion": "Luna II",
+      "url": "https://keqingmains.com/q/furina-quickguide/",
+      "scope": "HP-scaled Skill and party damage buffs; healing needs."
+    },
+    {
+      "name": "Neuvillette",
+      "sourceVersion": "Luna IV",
+      "url": "https://keqingmains.com/q/neuvillette-quickguide/",
+      "scope": "Charged Attack scaling, HP and Sourcewater Droplet role."
+    },
+    {
+      "name": "Wriothesley",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/wriothesley-quickguide/",
+      "scope": "C0 sustain and shield requirements; Burst can be skipped in Stellar teams."
+    },
+    {
+      "name": "Nahida",
+      "sourceVersion": "5.6",
+      "url": "https://keqingmains.com/q/nahida-quickguide/",
+      "scope": "Base persistent Skill application, reaction scaling and team-dependent Burst value."
+    },
+    {
+      "name": "Nilou",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/nilou-quickguide/",
+      "scope": "Hydro/Dendro restriction and HP-based Bloom buff."
+    },
+    {
+      "name": "Yae Miko",
+      "sourceVersion": "7.0",
+      "url": "https://keqingmains.com/q/yae-quickguide/",
+      "scope": "Skill priority and optional Burst in Revelation Stellar-Conduct teams."
+    },
+    {
+      "name": "Kaedehara Kazuha",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/kazuha-quickguide/",
+      "scope": "PHEC support, Viridescent Venerer, EM/level and optional Burst by rotation."
+    },
+    {
+      "name": "Ganyu",
+      "sourceVersion": "Luna IV",
+      "url": "https://keqingmains.com/q/ganyu-quickguide/",
+      "scope": "Role-specific talent and aura requirements."
+    },
+    {
+      "name": "Diona",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/diona-quickguide/",
+      "scope": "C6 EM/Stellar Glimmer support and shield-duration cap."
+    },
+    {
+      "name": "Keqing",
+      "sourceVersion": "Luna I",
+      "url": "https://keqingmains.com/q/keqing-quickguide/",
+      "scope": "Reaction level scaling and distributed talent damage."
+    },
+    {
+      "name": "Klee",
+      "sourceVersion": "Luna IV",
+      "url": "https://keqingmains.com/q/klee-quickguide/",
+      "scope": "Hexerei homework, Normal Attack priority and C2 support outside C0."
+    },
+    {
+      "name": "Mona",
+      "sourceVersion": "7.1",
+      "url": "https://keqingmains.com/q/mona-quickguide/",
+      "scope": "Omen duration and bonus levels; support versus C6 DPS."
+    },
+    {
+      "name": "Sucrose",
+      "sourceVersion": "Luna VI",
+      "url": "https://keqingmains.com/q/sucrose-quickguide/",
+      "scope": "EM buffs, Swirl/chain reactions and low-priority talent levels."
+    },
+    {
+      "name": "Venti",
+      "sourceVersion": "Luna V",
+      "url": "https://keqingmains.com/q/venti-quickguide/",
+      "scope": "Separate four Venti playstyles and their investment order."
+    },
+    {
+      "name": "Mitya",
+      "sourceVersion": "2026-11-28",
+      "url": "https://www.icy-veins.com/genshin-impact/mitya-guide-best-builds",
+      "scope": "On-field Normal Attack versus off-field Skill priority. Source rank not adopted."
+    },
+    {
+      "name": "Vesna",
+      "sourceVersion": "2026-11-03",
+      "url": "https://www.icy-veins.com/genshin-impact/vesna-guide-best-builds",
+      "scope": "Skill and Burst are the primary Stellar Swirl damage talents; ordinary Normal Attack is low priority."
+    },
+    {
+      "name": "Cyno",
+      "sourceVersion": "TCL Revelation kit",
+      "url": "https://library.keqingmains.com/characters/electro/cyno",
+      "scope": "Six-second Skill entry, separate Burst route, C1 and C2 effects."
+    },
+    {
+      "name": "Traveler (Cryo)",
+      "sourceVersion": "TCL kit",
+      "url": "https://library.keqingmains.com/characters/cryo/traveler-cryo",
+      "scope": "Stellar reaction conversion, resonance stat bonuses, constellation separation."
+    },
+    {
+      "name": "Fischl",
+      "sourceVersion": "Luna VI (Flins guide)",
+      "url": "https://keqingmains.com/q/flins-quickguide/",
+      "scope": "Confirmed Hexerei-dependent Lunar-Charged/Overloaded buffs in Flins teams; Fischl's own quick guide predates Hexerei."
+    },
+    {
+      "name": "Qiqi",
+      "sourceVersion": "Luna VIII",
+      "url": "https://keqingmains.com/q/qiqi-quickguide/",
+      "scope": "Revelation sustain and reaction buff; Skill for healing, optional Burst damage."
+    },
+    {
+      "name": "Razor",
+      "sourceVersion": "6.2 update",
+      "url": "https://gamewith.net/genshin-impact/article/show/71621",
+      "scope": "Updated C6 EM and CRIT-related benefit; not a current comparative grade."
     }
   ]
 }
