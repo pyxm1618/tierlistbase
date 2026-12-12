@@ -1,0 +1,25 @@
+name: Genshin Prettier Probe
+
+on:
+  push:
+    branches:
+      - tmp/genshin-v1-prettier-probe
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun install --frozen-lockfile
+      - name: Format probe
+        run: |
+          bunx prettier --config .prettierrc.json --write 'src/app/(marketing)/genshin-impact/tier-list/page.tsx'
+          git diff -- 'src/app/(marketing)/genshin-impact/tier-list/page.tsx'
