@@ -57,15 +57,13 @@ export function buildVersionReview(
         : "Catalog membership only; not an evaluation.",
       updatedAt: reviewPackage.checkedAt,
       evidenceSources: item
-        ? [
-            {
-              id: name + "-mechanics",
-              name: "Mechanics or team reference",
-              url: item.url,
-              observationCount: 1,
-              observationNote: "Reference for mechanics, not an independent test or copied tier.",
-            },
-          ]
+        ? [item.url, ...item.additionalUrls].map((url, index) => ({
+            id: name + "-reference-" + index,
+            name: index === 0 ? "Mechanics or team reference" : "Additional reference",
+            url,
+            observationCount: 1,
+            observationNote: "Reference for mechanics, not an independent test or copied tier.",
+          }))
         : [],
       evaluationStatus: (item?.status ?? "Unrated") as ReviewStatus,
       ...(item ? { investment: item.investment } : {}),

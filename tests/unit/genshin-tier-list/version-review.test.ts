@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import review from "../../../src/modules/genshin-tier-list/version-review-data.json";
 import snapshot from "../../../src/modules/genshin-tier-list/archived-snapshots/genshin-impact.json";
-import { buildVersionReview, versionReview } from "../../../src/modules/genshin-tier-list/version-review";
+import {
+  buildVersionReview,
+  versionReview,
+} from "../../../src/modules/genshin-tier-list/version-review";
 import { tiers, type Character } from "../../../src/modules/genshin-tier-list/characters";
 
 describe("Genshin versioned editorial review", () => {
@@ -29,8 +32,10 @@ describe("Genshin versioned editorial review", () => {
     expect(pending?.evidenceSources).toEqual([]);
     expect(pending?.investment).toBeUndefined();
     expect(versionReview.assessed).toBe(versionReview.count);
-    expect(entries.find((entry) => entry.name === "Mitya")?.evaluationStatus).toBe("Provisional");
-    expect(entries.find((entry) => entry.name === "Valeriy")?.evaluationStatus).toBe("Provisional");
+    const mitya = entries.find((entry) => entry.name === "Mitya");
+    const valeriy = entries.find((entry) => entry.name === "Valeriy");
+    expect(mitya?.evaluationStatus).toBe("Provisional");
+    expect(valeriy?.evaluationStatus).toBe("Provisional");
   });
 
   it("has a unique explicit source, reason, role and investment for each graded entry", () => {
@@ -41,7 +46,9 @@ describe("Genshin versioned editorial review", () => {
       expect(tiers.map((tier) => tier.name)).toContain(item.tier);
       expect(item.reason.length).toBeGreaterThan(40);
       expect(item.investment.length).toBeGreaterThan(10);
-      expect(new URL(item.url).protocol).toBe("https:");
+      const urls = [item.url, ...item.additionalUrls];
+      expect(new Set(urls).size).toBe(urls.length);
+      for (const url of urls) expect(new URL(url).protocol).toBe("https:");
     }
   });
 });

@@ -69,6 +69,17 @@ export default async function GenshinImpactTierListPage() {
   const reviewCharacters = data.version === "7.1" ? buildVersionReview(data.characters) : null;
   const reviewDue = new Date().toISOString().slice(0, 10) >= versionReview.reviewBy;
   const reviewLabel = `${versionReview.version} editorial review`;
+  const reviewHeading = `Version ${versionReview.version} Editorial Review`;
+  const archiveHeading = `Version ${data.version} Archive`;
+  const snapshotHeading = `Version ${data.version} Snapshot · Endgame Overall Character Rankings`;
+  const editionHeading = reviewCharacters
+    ? `${reviewHeading} · ${archiveHeading}`
+    : snapshotHeading;
+  const coverageTitle = `${reviewHeading} · ${versionReview.assessed}/${versionReview.count} assessed combat entries`;
+  const editorialCount = versionReview.assessed - versionReview.provisional;
+  const reviewStatus = reviewDue
+    ? "Historical reference — review required."
+    : "Provisional grades require further evidence review.";
   return (
     <main className={styles.page}>
       <JsonLd
@@ -110,11 +121,7 @@ export default async function GenshinImpactTierListPage() {
               </div>
               <div>
                 <h1>Genshin Tier List</h1>
-                <p>
-                  {reviewCharacters
-                    ? `Version ${versionReview.version} Editorial Review · Version ${data.version} Archive`
-                    : `Version ${data.version} Snapshot · Endgame Overall Character Rankings`}
-                </p>
+                <p>{editionHeading}</p>
                 <p className={styles.subtitle}>
                   Compare characters for endgame play under shared assumptions, with clear tier
                   explanations and linked evidence. Editorial and provisional grades are not measured
@@ -167,18 +174,17 @@ export default async function GenshinImpactTierListPage() {
         </div>
         {reviewCharacters && (
           <div className={styles.mockNotice}>
-            <strong>
-              Version {versionReview.version} editorial review · {versionReview.assessed}/
-              {versionReview.count} assessed combat entries
-            </strong>
+            <strong>{coverageTitle}</strong>
             <span>
-              {versionReview.assessed - versionReview.provisional} mechanics-based editorial;{" "}
-              {versionReview.provisional} provisional. Unreviewed entries have no grade. Checked{" "}
-              {versionReview.checkedAt}; review checkpoint {versionReview.reviewBy}. Traveler forms
-              are evaluated separately.{" "}
-              {reviewDue
-                ? "Historical reference — review required."
-                : "Provisional grades require further evidence review."}
+              {editorialCount} mechanics-based editorial; {versionReview.provisional} provisional.
+              Unreviewed entries have no grade. Checked {versionReview.checkedAt}; review checkpoint{" "}
+              {versionReview.reviewBy}. Traveler forms are alternatives of one character, not
+              separate team slots. {reviewStatus}
+            </span>
+            <span>
+              Qualitative tiers weigh role utility, encounter fit, roster flexibility and investment
+              cost. Mechanics-based judgments use linked references; provisional grades need further
+              comparison. Neither is an independently measured damage ranking.
             </span>
           </div>
         )}

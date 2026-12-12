@@ -77,14 +77,12 @@ describe("Genshin dated player decisions and archived evidence", () => {
   });
 
   it("keeps role comparisons conditional and marks review checkpoints without a live API", () => {
-    expect(data.comparisons.records).toHaveLength(7);
-    expect(new Set(data.comparisons.records.map((record) => record.name)).size).toBe(7);
-    expect(data.comparisons.records.filter((record) => record.status === "Provisional")).toHaveLength(
-      2,
-    );
-    const conditional = data.comparisons.records.every((record) =>
-      record.priority.startsWith("Conditional"),
-    );
+    const records = data.comparisons.records;
+    const provisional = records.filter((record) => record.status === "Provisional");
+    const conditional = records.every((record) => record.priority.startsWith("Conditional"));
+    expect(records).toHaveLength(7);
+    expect(new Set(records.map((record) => record.name)).size).toBe(7);
+    expect(provisional).toHaveLength(2);
     expect(conditional).toBe(true);
     expect(decisionReviewStatus("2026-12-16", "2026-12-15")).toBe("dated");
     expect(decisionReviewStatus("2026-12-16", "2026-12-16")).toBe("review-due");

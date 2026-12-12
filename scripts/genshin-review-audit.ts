@@ -33,7 +33,9 @@ for (const entry of review.assessments) {
   if (entry.status !== "Mechanics-based editorial" && entry.status !== "Provisional") {
     errors.push("Unknown evaluation status: " + entry.name);
   }
-  if (entry.tier === "Pending Evaluation" || new URL(entry.url).protocol !== "https:") {
+  const sourceUrls = [entry.url, ...entry.additionalUrls];
+  const invalidUrl = sourceUrls.some((url) => new URL(url).protocol !== "https:");
+  if (entry.tier === "Pending Evaluation" || invalidUrl) {
     errors.push("Invalid graded evidence: " + entry.name);
   }
 }
@@ -41,23 +43,20 @@ if (review.checkedAt >= review.reviewBy) errors.push("Invalid review checkpoint"
 const reviewDue = new Date().toISOString().slice(0, 10) >= review.reviewBy;
 const coverageComplete = !counts.Unrated;
 const full = coverageComplete && !counts.Provisional;
-console.log(
-  JSON.stringify(
-    {
-      version: review.version,
-      total: entries.length,
-      counts,
-      reviewDue,
-      coverageComplete,
-      full,
-      errors,
-    },
-    null,
-    2,
-  ),
-);
+const report = {
+  version: review.version,
+  total: entries.length,
+  counts,
+  reviewDue,
+  coverageComplete,
+  full,
+  errors,
+};
+console.log(JSON.stringify(report, null, 2));
 const requireCoverage = process.argv.includes("--require-coverage");
 const requireFull = process.argv.includes("--require-full");
-if (errors.length || (requireCoverage && !coverageComplete) || (requireFull && (!full || reviewDue))) {
+const failsCoverage = requireCoverage && !coverageComplete;
+const failsFull = requireFull && (!full || reviewDue);
+if (errors.length || failsCoverage || failsFull) {
   process.exitCode = 1;
 }
