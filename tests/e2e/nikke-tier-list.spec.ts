@@ -390,7 +390,9 @@ test("NIKKE shows effective cycle warnings with nominal filters", async ({ page 
   const list = page.getByRole("region", { name: "Character List", exact: true });
   await search.fill("Milk");
   await build.selectOption("Phase 1");
-  await expect(list.getByRole("button", { name: /Milk/ })).toContainText("effective 20s");
+  const milk = list.getByRole("button").filter({ has: page.getByText("Milk", { exact: true }) });
+  await expect(milk).toHaveCount(1);
+  await expect(milk).toContainText("effective 20s");
   await search.fill("Viper");
   await build.selectOption("Phase 3");
   await expect(list.getByRole("button", { name: /Viper/ })).toContainText("another advancing B2");
