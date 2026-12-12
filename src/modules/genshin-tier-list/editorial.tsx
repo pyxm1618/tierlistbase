@@ -115,7 +115,11 @@ export function GenshinEditorial({ data }: { data: GenshinData }) {
         </h2>
         <p>
           Evidence for this archived Genshin Tier List snapshot includes {data.sources.length}{" "}
-          evidence-linked sources · {data.evidenceCount} verified evidence observations.
+          evidence-linked sources · {data.evidenceCount} recorded evidence observations.
+        </p>
+        <p>
+          Historical usage signals do not establish individual strength. The archived observations
+          have no verified sample sizes and do not establish current-version performance.
         </p>
         <ul className={styles.sourceList}>
           {data.sources.map((source) => (

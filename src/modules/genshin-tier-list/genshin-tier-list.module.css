@@ -1045,3 +1045,36 @@
     margin-bottom: 4px;
   }
 }
+
+.decisionGuide {
+  margin-top: 20px;
+}
+.decisionGuide > h3 {
+  margin-top: 16px;
+  font-size: 14px;
+}
+.decisionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 12px;
+}
+.decisionCard {
+  padding: 12px;
+  min-width: 0;
+  border: 1px solid #244354;
+  border-radius: 6px;
+}
+.decisionCard h3,
+.decisionCard h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+.decisionCard p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+.decisionSources a {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}

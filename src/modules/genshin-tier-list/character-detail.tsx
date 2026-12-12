@@ -81,6 +81,7 @@ export function CharacterDetail({ character, titleId }: { character: Character; 
                   · {source.observationCount}{" "}
                   {source.observationCount === 1 ? "observation" : "observations"}
                 </span>
+                {source.observationNote && <p>{source.observationNote}</p>}
               </li>
             ))}
           </ul>

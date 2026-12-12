@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+
+import data from "../../../src/modules/genshin-tier-list/decision-guide-data.json";
+import snapshot from "../../../src/modules/genshin-tier-list/archived-snapshots/genshin-impact.json";
+import evidence from "../../../data/editorial/genshin-impact/7.1/evidence.json";
+import master from "../../../data/editorial/genshin-impact/7.1/character-master.json";
+import { presentArchivedCharacters } from "../../../src/modules/genshin-tier-list/archive-presentation";
+import type { Character } from "../../../src/modules/genshin-tier-list/characters";
+
+describe("Genshin dated player decisions and archived evidence", () => {
+  const characters = snapshot.data.characters as Character[];
+
+  it("preserves all archived tiers and roles and restores every exact source URL", () => {
+    const presented = presentArchivedCharacters("7.1", characters);
+    expect(presented).toHaveLength(121);
+    for (const [index, character] of presented.entries()) {
+      expect(character.tier).toBe(characters[index]!.tier);
+      expect(character.primaryRole).toBe(characters[index]!.primaryRole);
+      const slug = master.find((entry) => entry.name === character.name)?.slug;
+      expect(slug).toBeTruthy();
+      expect(character.evidenceSources.map((source) => source.url).sort()).toEqual(
+        evidence
+          .filter((entry) => entry.entitySlug === slug)
+          .map((entry) => entry.sourceUrl)
+          .sort(),
+      );
+    }
+    expect(presented.flatMap((character) => character.evidenceSources)).toHaveLength(130);
+    expect(presentArchivedCharacters("7.2", characters)).toEqual(characters);
+  });
+
+  it("keeps new character facts separate from the archived tier list", () => {
+    expect(data.newCharacters.map((character) => character.name)).toEqual(["Mitya", "Valeriy"]);
+    expect(data.newCharacters.find((character) => character.name === "Valeriy")?.weapon).toBe(
+      "Sword",
+    );
+    expect(characters.some((character) => character.name === "Mitya")).toBe(false);
+    expect(characters.some((character) => character.name === "Valeriy")).toBe(false);
+  });
+
+  it("uses distinct existing or newly released characters for all three boss teams", () => {
+    const names = new Set([
+      ...characters.map((character) => character.name),
+      ...data.newCharacters.map((character) => character.name),
+    ]);
+    expect(data.bosses.teams).toHaveLength(3);
+    for (const team of data.bosses.teams) expect(team.members).toHaveLength(4);
+    const members = data.bosses.teams.flatMap((team) => team.members);
+    expect(new Set(members).size).toBe(12);
+    expect(members.every((name) => names.has(name))).toBe(true);
+  });
+
+  it("attaches precise evidence links and explicit review dates to dated decisions", () => {
+    const records = [
+      ...data.newCharacters,
+      data.abyss,
+      data.theater,
+      ...data.bosses.teams,
+      ...data.pulls.options,
+      data.pulls,
+    ];
+    for (const record of records) {
+      expect(record.sources.length).toBeGreaterThan(0);
+      for (const key of record.sources) expect(Object.hasOwn(data.sourceLinks, key)).toBe(true);
+    }
+    for (const source of Object.values(data.sourceLinks))
+      expect(new URL(source.url).protocol).toBe("https:");
+    for (const record of [data.abyss, data.theater, data.bosses, data.pulls])
+      expect(record.reviewBy > data.reviewedOn).toBe(true);
+  });
+});

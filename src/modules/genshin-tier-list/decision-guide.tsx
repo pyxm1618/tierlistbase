@@ -1,0 +1,107 @@
+import data from "./decision-guide-data.json";
+import styles from "./genshin-tier-list.module.css";
+
+type SourceKey = keyof typeof data.sourceLinks;
+
+function SourceLinks({ keys }: { keys: readonly string[] }) {
+  return (
+    <p className={styles.decisionSources}>
+      Evidence:{" "}
+      {keys.map((key, index) => {
+        const source = data.sourceLinks[key as SourceKey];
+        return (
+          <span key={key}>
+            {index > 0 && " · "}
+            <a href={source.url} target="_blank" rel="noopener noreferrer">
+              {source.name}
+            </a>
+          </span>
+        );
+      })}
+    </p>
+  );
+}
+
+function DateBound({ reviewBy }: { reviewBy: string }) {
+  return (
+    <p className={styles.label}>
+      Dated reference · recheck before use on or after <time dateTime={reviewBy}>{reviewBy}</time>
+    </p>
+  );
+}
+
+export function GenshinDecisionGuide() {
+  return (
+    <section
+      className={`${styles.editorialPanel} ${styles.decisionGuide}`}
+      data-ia-section="decision-guide"
+      aria-labelledby="genshin-decisions-heading"
+    >
+      <h2 id="genshin-decisions-heading">Endgame and resource decisions</h2>
+      <p>
+        Version {data.version} reference · checked{" "}
+        <time dateTime={data.reviewedOn}>{data.reviewedOn}</time>. These dated mechanics-based
+        examples are separate from the 7.1 archived rankings. They are not measured clear-time
+        claims or a complete new ranking.
+      </p>
+      <div className={styles.decisionGrid}>
+        <article className={styles.decisionCard}>
+          <h3>New 7.2 characters — not yet rated</h3>
+          {data.newCharacters.map((character) => (
+            <div key={character.name}>
+              <h4>{character.name}</h4>
+              <p>
+                {character.rarity}★ · {character.element} · {character.weapon} · {character.role}
+              </p>
+              <p>{character.note}</p>
+              <SourceLinks keys={character.sources} />
+            </div>
+          ))}
+        </article>
+        <article className={styles.decisionCard}>
+          <h3>{data.abyss.title}</h3>
+          <DateBound reviewBy={data.abyss.reviewBy} />
+          <p>{data.abyss.description}</p>
+          <SourceLinks keys={data.abyss.sources} />
+        </article>
+        <article className={styles.decisionCard}>
+          <h3>{data.theater.title}</h3>
+          <DateBound reviewBy={data.theater.reviewBy} />
+          <p>{data.theater.description}</p>
+          <SourceLinks keys={data.theater.sources} />
+        </article>
+      </div>
+      <h3>{data.bosses.title}</h3>
+      <DateBound reviewBy={data.bosses.reviewBy} />
+      <p>
+        An illustrative allocation of three non-overlapping teams. Confirm difficulty, equipment,
+        constellations and execution before attempting; these are not verified clears.
+      </p>
+      <div className={styles.decisionGrid}>
+        {data.bosses.teams.map((team) => (
+          <article key={team.boss} className={styles.decisionCard}>
+            <h4>{team.boss}</h4>
+            <p>{team.members.join(" · ")}</p>
+            <p>{team.reason}</p>
+            <SourceLinks keys={team.sources} />
+          </article>
+        ))}
+      </div>
+      <h3>{data.pulls.title}</h3>
+      <DateBound reviewBy={data.pulls.reviewBy} />
+      <p>{data.pulls.note}</p>
+      <div className={styles.decisionGrid}>
+        {data.pulls.options.map((option) => (
+          <article key={option.name} className={styles.decisionCard}>
+            <h4>{option.name}</h4>
+            <p>{option.advice}</p>
+            <p>
+              <strong>Investment:</strong> {option.investment}
+            </p>
+            <SourceLinks keys={option.sources} />
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

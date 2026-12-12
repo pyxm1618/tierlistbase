@@ -98,6 +98,7 @@ export type Character = {
     name: string;
     url: string;
     observationCount: number;
+    observationNote?: string;
   }[];
   avatar?: {
     "128": string;

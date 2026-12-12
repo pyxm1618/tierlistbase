@@ -61,6 +61,7 @@ test("Genshin V1 preserves the complete architecture, local filters and reviewed
     "tier-board",
     "character-detail",
     "changes",
+    "decision-guide",
     "methodology",
     "sources",
     "tier-definitions",
@@ -79,7 +80,7 @@ test("Genshin V1 preserves the complete architecture, local filters and reviewed
     "Archived Version 7.1 Snapshot",
   );
   await expect(page.locator('[data-ia-section="sources"]')).toContainText(
-    "4 evidence-linked sources · 130 verified evidence observations",
+    "4 evidence-linked sources · 130 recorded evidence observations",
   );
   await expect(page.locator('[data-ia-section="changes"]')).toContainText("Vesna");
   await expect(page.locator('[data-ia-section="changes"]')).toContainText("Vodyanitsa");
@@ -175,6 +176,11 @@ test("Genshin V1 preserves the complete architecture, local filters and reviewed
     ...nahida.limitations,
   ])
     await expect(detail).toContainText(value);
+  await expect(detail.getByRole("link", { name: "Genshin Builds", exact: true })).toHaveAttribute(
+    "href",
+    "https://genshin-builds.com/admin/abyss/use-rate",
+  );
+  await expect(detail).toContainText("sample size and denominator were not verified");
   await expect(detail).not.toContainText('["');
   await expect(detail).toContainText("C0 / No Signature Weapon");
   await expect(detail).toContainText("Snapshot Tier");
@@ -245,4 +251,15 @@ test("a failed detail avatar does not hide the next character's valid avatar", a
   await expect(detail.locator('img[alt=""]')).toBeVisible();
   await page.getByRole("button", { name: /Bennett, Pyro/ }).click();
   await expect(detail.getByRole("img", { name: "Bennett", exact: true })).toBeVisible();
+});
+
+test("dated decisions are distinct from the archived grades", async ({ page }) => {
+  await page.goto(route);
+  const guide = page.locator('[data-ia-section="decision-guide"]');
+  await expect(guide).toContainText("New 7.2 characters");
+  await expect(guide.getByRole("heading", { name: "Mitya", exact: true })).toBeVisible();
+  await expect(guide.getByRole("heading", { name: "Valeriy", exact: true })).toBeVisible();
+  await expect(guide).toContainText("not a complete new ranking");
+  await expect(guide).toContainText("three non-overlapping teams");
+  await expect(page.locator("[data-character-card]")).toHaveCount(121);
 });

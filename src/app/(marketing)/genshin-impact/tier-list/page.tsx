@@ -8,7 +8,9 @@ import { routeRegistry } from "@/config/routes.config";
 import {
   loadGenshinData,
   GenshinChanges,
+  GenshinDecisionGuide,
   GenshinEditorial,
+  presentArchivedCharacters,
   GenshinTierBoard,
   genshinHero as hero,
   genshinStyles as styles,
@@ -154,7 +156,11 @@ export default async function GenshinImpactTierListPage() {
             live-version ranking.
           </span>
         </div>
-        <GenshinTierBoard characters={data.characters} changes={<GenshinChanges data={data} />} />
+        <GenshinTierBoard
+          characters={presentArchivedCharacters(data.version, data.characters)}
+          changes={<GenshinChanges data={data} />}
+        />
+        <GenshinDecisionGuide />
         <GenshinEditorial data={data} />
       </div>
     </main>
