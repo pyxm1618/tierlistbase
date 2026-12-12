@@ -647,6 +647,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
 }
+.liveClassGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 9px;
+}
 .methodology details {
   padding: 12px;
   border: 1px solid #34536c;

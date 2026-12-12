@@ -6,8 +6,9 @@ NIKKE V1.0 demand/product/data/implementation/independent-audit/production seque
 
 ## Scope and evidence
 
-- Class choice and solo/group leveling: compare conditional starting builds and race
-  compatibility, not a measured leveling tier list. Player evidence:
+- Class choice and solo/group leveling: original S/A/B editorial tiers for forgiving solo
+  questing with ordinary equipment, plus conditional starting builds and race compatibility.
+  Not a measured speed, dungeon or PvP tier list. Player evidence:
   https://www.reddit.com/r/wowforever/comments/1xvif6b/what_specs_have_you_found_strong_levelling/
   and https://www.reddit.com/r/wowforever/comments/1yif46f/some_notes_on_early_leveling_with_different/.
 - Endgame DPS/tank/healer: retain role distinctions; separate dungeon and raid contexts.
@@ -17,8 +18,9 @@ NIKKE V1.0 demand/product/data/implementation/independent-audit/production seque
 - PvP remains unrated pending mode-specific evidence; do not use a universal grade.
 - No new keyword selection, paid API, copied competitor grades, or new unrelated page.
   Historical search volumes have not been re-obtained; no fabricated volume.
-- December 11 hotfix affects lower-level spell ranks and Hyjal encounters; review
-  affected contexts separately. Existing Beta data is not current.
+- December 10 official hotfix changes raid difficulty and Hunter traps. December 11
+  client-file comparison (MaxDPS) reports low-rank spell changes, not a certified
+  official note or max-rank change. Existing Beta data is not current.
 - Race eligibility is based on Blizzard's published Forever matrix (ten faction/race rows).
   Class guidance is conditional editorial advice, not logged rankings.
 
@@ -38,7 +40,8 @@ bun scripts/probe-wow-forever-live-data.ts --location "<exact active location>"
 ```
 
 The first discovers the provider phase and location names; the second checks three
-existing statistics contract variants for one exact location. No ranks, raw log
+existing statistics contract variants and returns aggregate medians and sample counts
+for one exact location. Keep diagnostic results private until usage and scope are reviewed. No ranks, raw log
 redistribution, database writes, secret output or publication switch. Validate
 actual API responses and role taxonomy before extending this to a production source.
 Provider phase alone does not establish level cap, patch window or eligible roles.
@@ -49,7 +52,8 @@ Provider phase alone does not establish level cap, patch window or eligible role
   hotfix time segmentation; add independently derived dungeon/raid score methods.
   DTPS and HPS are descriptive metrics rather than complete tank/healer ratings.
 - Add reviewed spec-level rankings and decision detail when supported; keep
-  preliminary and pending states distinct. PvP/leveling grades require evidence.
+  preliminary and pending states distinct. Leveling grades are editorial only;
+  spec-level comparative speed and PvP remain without adequate evidence.
 - Establish repeatable snapshot generation with official changes as review triggers;
   never route live data into the frozen Beta archive.
 - Complete exact-head CI, independent product/data/code Audit 2 and owner merge,

@@ -11,7 +11,7 @@ const active = {
 };
 
 describe("WoW live source discovery", () => {
-  it("discovers active taxonomy without a publish path or automatic statistics requests", async () => {
+  it("discovers active taxonomy without publishing", async () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ phases: [active] }));
     const result = await probeForeverLogs({ apiKey: "test-key", fetcher });
     expect(fetcher).toHaveBeenCalledTimes(1);
@@ -24,9 +24,8 @@ describe("WoW live source discovery", () => {
 
   it("rejects ambiguous phases and locations not returned by the provider", async () => {
     const second = { ...active, id: 18, phase_number: 3 };
-    const ambiguous = vi
-      .fn<typeof fetch>()
-      .mockResolvedValue(Response.json({ phases: [active, second] }));
+    const payload = Response.json({ phases: [active, second] });
+    const ambiguous = vi.fn<typeof fetch>().mockResolvedValue(payload);
     await expect(probeForeverLogs({ apiKey: "test-key", fetcher: ambiguous })).rejects.toThrow(
       "exactly one active phase",
     );
@@ -43,6 +42,53 @@ describe("WoW live source discovery", () => {
     await expect(probeForeverLogs({ apiKey: "test-key", fetcher })).rejects.toThrow("HTTP 401");
     await expect(probeForeverLogs({ apiKey: "", fetcher })).rejects.toThrow("API_KEY");
     expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns source-attributed aggregate evidence without grades", async () => {
+    const fetcher = vi.fn<typeof fetch>();
+    fetcher.mockResolvedValueOnce(Response.json({ phases: [active] }));
+    for (const metric of ["avg_dps", "avg_hps", "avg_dtps"]) {
+      fetcher.mockResolvedValueOnce(
+        Response.json({
+          success: true,
+          phase: 2,
+          phase_name: "Test phase",
+          location: "Test dungeon",
+          difficulty: "all",
+          bracket: "all",
+          damage_mode: "standard",
+          metric,
+          statistics: {
+            Hunter: {
+              specs: {
+                "Beast Mastery": {
+                  avg: 12,
+                  median: 11,
+                  min: 5,
+                  max: 20,
+                  total_parses: 25,
+                  percentiles: {},
+                },
+              },
+            },
+          },
+        }),
+      );
+    }
+    const result = await probeForeverLogs({
+      apiKey: "test-key",
+      location: "Test dungeon",
+      fetcher,
+    });
+    expect(fetcher).toHaveBeenCalledTimes(4);
+    expect(result.samples).toHaveLength(3);
+    expect(result.samples[0]?.statistics[0]).toMatchObject({
+      spec: "Hunter::Beast Mastery",
+      median: 11,
+      totalParses: 25,
+      phaseName: "Test phase",
+    });
+    expect(result.publicationEligible).toBe(false);
   });
 
   it("rejects mismatched statistics rather than producing a candidate rank", async () => {

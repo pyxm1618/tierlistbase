@@ -7,5 +7,6 @@ if (args.length !== 0 && (args.length !== 2 || args[0] !== "--location" || !args
 
 const apiKey = process.env.FOREVER_LOGS_API_KEY;
 if (!apiKey) throw new Error("FOREVER_LOGS_API_KEY is required");
-const result = await probeForeverLogs({ apiKey, location: args[1] });
+const location = args[1];
+const result = await probeForeverLogs(location === undefined ? { apiKey } : { apiKey, location });
 console.log(JSON.stringify(result, null, 2));

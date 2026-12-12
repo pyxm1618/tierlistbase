@@ -75,6 +75,13 @@ export async function probeForeverLogs(input: {
         metric,
         observationCount: parsed.observations.length,
         observedSpecs: parsed.observations.map((row) => `${row.className}::${row.specName}`),
+        statistics: parsed.observations.map((row) => ({
+          spec: `${row.className}::${row.specName}`,
+          median: row.median,
+          totalParses: row.totalParses,
+          phaseName: row.phaseName,
+          apiPath: row.apiPath,
+        })),
       });
     }
   }

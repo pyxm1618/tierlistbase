@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { WOW_CLASSES } from "@/platform/games/wow-classes";
 import {
   WOW_CLASS_DECISIONS,
+  WOW_LEVELING_EVALUATIONS,
+  WOW_LEVELING_TIERS,
   WOW_LIVE_PERFORMANCE_STATUS,
   WOW_LIVE_RAIDS,
   WOW_LIVE_SOURCES,
@@ -23,6 +25,19 @@ describe("WoW Forever live decision data", () => {
       expect(decision).not.toHaveProperty("rank");
       expect(decision).not.toHaveProperty("tier");
     }
+  });
+
+  it("assigns one conditional editorial leveling grade to each class", () => {
+    expect(Object.keys(WOW_LEVELING_EVALUATIONS).sort()).toEqual([...WOW_CLASSES].sort());
+    for (const evaluation of Object.values(WOW_LEVELING_EVALUATIONS)) {
+      expect(WOW_LEVELING_TIERS).toContain(evaluation.tier);
+      expect(evaluation.reason.length).toBeGreaterThan(20);
+      expect(evaluation.condition.length).toBeGreaterThan(20);
+      expect(evaluation.sources.length).toBeGreaterThanOrEqual(2);
+      expect(evaluation).not.toHaveProperty("score");
+    }
+    expect(WOW_LEVELING_EVALUATIONS.Hunter.tier).toBe("S");
+    expect(WOW_LEVELING_EVALUATIONS.Warrior.tier).toBe("B");
   });
 
   it("preserves Forever-only faction combinations", () => {

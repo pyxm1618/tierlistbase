@@ -4,14 +4,20 @@ export type WowClass = (typeof WOW_CLASSES)[number];
 
 export const WOW_LIVE_REVIEWED_AT = "2026-12-12";
 export const WOW_LIVE_SOURCES = {
-  classes: "https://worldofwarcraft.blizzard.com/en-us/news/24304075/",
+  classes:
+    "https://news.blizzard.com/en-us/article/24304075/create-the-hero-you-want-to-be-in-world-of-warcraft-forever",
   launch:
     "https://worldofwarcraft.blizzard.com/en-us/news/24315820/world-of-warcraft-forever-now-live",
   dungeons: "https://worldofwarcraft.blizzard.com/en-us/news/24301455",
   raids:
-    "https://worldofwarcraft.blizzard.com/en-us/news/24320506/las-bandas-de-world-of-warcraft-forever-comienzan-el-9-de-diciembre",
+    "https://worldofwarcraft.blizzard.com/en-us/news/24303009/resumen-de-las-bandas-de-world-of-warcraft-forever-ubicaciones-tama%C3%B1o-de-las-bandas-y-armonizaci%C3%B3n",
   hotfixes:
-    "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/1",
+    "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-10-2026",
+  levelingPatch: "https://maxdps.com/forever/patch-notes/2026-12-11",
+  clientGuides: "https://foreverwow.com/class-guides/",
+  petFeedback: "https://us.forums.blizzard.com/en/wow/t/hunter-community-pulse-128/2443838",
+  raceAccess:
+    "https://worldofwarcraft.blizzard.com/en-us/news/24315643/regresa-a-azeroth-en-world-of-warcraft-forever",
   classTuning:
     "https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-%E2%80%93-december-4-7/2438971",
   leveling: "https://overgear.com/guides/wow-forever/best-leveling-class/",
@@ -66,8 +72,8 @@ export const WOW_CLASS_DECISIONS: Readonly<Record<WowClass, ClassDecision>> = {
     leveling: "Shadow for solo damage; consider a healing build with regular group access.",
     solo: "Balance damage against mana recovery and use shields to manage risky fights.",
     group: "Compare Holy healing with Discipline prevention according to group damage patterns.",
-    caveat: "Lower-rank shields improved December 11; that does not establish a raid healing buff.",
-    sources: ["classes", "leveling", "classTuning", "hotfixes"],
+    caveat: "A December 11 client-data comparison reports improved early shields, not max rank.",
+    sources: ["classes", "leveling", "classTuning", "levelingPatch"],
   },
   Shaman: {
     leveling: "Enhancement for melee questing; consider Elemental for ranged spell damage.",
@@ -80,15 +86,15 @@ export const WOW_CLASS_DECISIONS: Readonly<Record<WowClass, ClassDecision>> = {
     leveling: "Frost if you want to use range and control while questing.",
     solo: "Control pull size and allow for mana recovery; do not assume a mass-pull route is safe.",
     group: "Use control and damage in combination, and choose the build for the encounter.",
-    caveat: "December 11 improved lower-rank defensive spells, not their maximum ranks.",
-    sources: ["classes", "leveling", "hotfixes", "playerExperience"],
+    caveat: "December 11 client-data comparison reports lower-rank ward and shield changes.",
+    sources: ["classes", "leveling", "levelingPatch", "clientGuides"],
   },
   Warlock: {
     leveling: "Affliction for sustained questing; a pet-focused alternative is worth comparing.",
     solo: "Balance damage-over-time uptime, pet survival and your own health recovery.",
     group: "Consider sustained damage and utility rather than ranking by a short damage burst.",
-    caveat: "Lower-rank Drain Life improved December 11; max-rank Drain Life was unchanged.",
-    sources: ["classes", "leveling", "hotfixes", "playerExperience"],
+    caveat: "December 11 client-data comparison reports early Drain Life changes, not max rank.",
+    sources: ["classes", "leveling", "levelingPatch", "clientGuides"],
   },
   Druid: {
     leveling: "Feral for questing with the option to explore tanking.",
@@ -197,3 +203,88 @@ export const WOW_LIVE_PERFORMANCE_STATUS = [
     reason: "Battleground objectives, duels and open-world fights need separate evidence.",
   },
 ] as const;
+
+export const WOW_LEVELING_TIERS = ["S", "A", "B"] as const;
+type LevelingTier = (typeof WOW_LEVELING_TIERS)[number];
+
+type LevelingEvaluation = {
+  readonly tier: LevelingTier;
+  readonly build: string;
+  readonly reason: string;
+  readonly condition: string;
+  readonly sources: readonly DecisionSource[];
+};
+
+// Original editorial judgement for ordinary solo questing, emphasizing safe repeated
+// pulls, recovery and modest gear. Not a timed race, optimized AoE route or group ranking.
+export const WOW_LEVELING_EVALUATIONS: Readonly<Record<WowClass, LevelingEvaluation>> = {
+  Hunter: {
+    tier: "S",
+    build: "Beast Mastery",
+    reason: "Distance and a trained pet reduce direct damage in small pulls.",
+    condition: "After obtaining a pet; check its threat and survival after recent tuning.",
+    sources: ["clientGuides", "classTuning", "petFeedback", "hotfixes"],
+  },
+  Paladin: {
+    tier: "S",
+    build: "Retribution",
+    reason: "Armor and healing offer repeatable recovery without relying on crowd control.",
+    condition: "Weapon upgrades still matter, and long fights consume mana.",
+    sources: ["classes", "clientGuides", "leveling"],
+  },
+  Druid: {
+    tier: "S",
+    build: "Feral",
+    reason: "Bear defense, cat damage and healing allow recovery from different pull sizes.",
+    condition: "Cat Form arrives at level 20; early levels and form changes cost time.",
+    sources: ["clientGuides", "leveling", "classTuning"],
+  },
+  Warlock: {
+    tier: "A",
+    build: "Affliction",
+    reason: "Demons, damage over time and health-to-mana conversion support sustained questing.",
+    condition: "Manage pet survival and health while using Life Tap; do not assume safe large pulls.",
+    sources: ["clientGuides", "levelingPatch", "petFeedback"],
+  },
+  Mage: {
+    tier: "A",
+    build: "Frost",
+    reason: "Slows and range limit incoming hits, with strong situational pack-clearing tools.",
+    condition: "Requires space, control timing and mana management; risky when trapped.",
+    sources: ["clientGuides", "leveling", "levelingPatch"],
+  },
+  Priest: {
+    tier: "A",
+    build: "Shadow",
+    reason: "Shields and damage over time make sequential quest pulls more manageable.",
+    condition: "Mana and access to deeper talents constrain early progress; no raid grade implied.",
+    sources: ["clientGuides", "classTuning", "levelingPatch"],
+  },
+  Shaman: {
+    tier: "A",
+    build: "Enhancement",
+    reason: "Healing and weapon enhancements help sustain melee questing.",
+    condition: "Weapon quality and mana expenditure affect pace; Windfury arrives later.",
+    sources: ["clientGuides", "leveling", "classTuning"],
+  },
+  Rogue: {
+    tier: "B",
+    build: "Combat",
+    reason: "Stealth and interrupts improve pull selection, but do not restore lost health.",
+    condition: "Weapon upgrades and recovery between fights matter; December damage buffs help.",
+    sources: ["clientGuides", "leveling", "classTuning"],
+  },
+  Warrior: {
+    tier: "B",
+    build: "Arms",
+    reason: "Weapon damage and rage depend on the fight; recovery is more constrained.",
+    condition: "Victory Rush helps after kills; gear and a healing partner change the comparison.",
+    sources: ["clientGuides", "leveling", "classes"],
+  },
+};
+
+export const WOW_LEVELING_DEFINITIONS: Readonly<Record<LevelingTier, string>> = {
+  S: "Repeatable defensive or recovery advantages in ordinary solo pulls.",
+  A: "Useful sustained questing with a material execution or resource constraint.",
+  B: "More sensitive to equipment and recovery; a partner can change the comparison.",
+};
