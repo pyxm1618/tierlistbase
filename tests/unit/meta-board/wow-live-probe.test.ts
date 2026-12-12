@@ -1,5 +1,10 @@
+import { createHash } from "node:crypto";
+import { mkdtemp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
+import { captureWowLiveManifest } from "../../../scripts/probe-wow-forever-live-data";
 import { probeForeverLogs } from "../../../src/modules/meta-board/data/forever-logs-live-probe";
 
 const fixtureCredential = "test-key";
@@ -192,5 +197,269 @@ describe("WoW live source discovery", () => {
     const request = probeForeverLogs({ apiKey: fixtureCredential, fetcher, location });
     await expect(request).rejects.toThrow("context validation");
     expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+});
+
+function sha256File(content: Buffer | string) {
+  return createHash("sha256").update(content).digest("hex");
+}
+
+function createManifestFetcher(delayMs = 0) {
+  const twoLocPhase = {
+    id: 2,
+    phase_number: 2,
+    name: "Synthetic phase",
+    is_active: true,
+    locations: [{ location: "Loc A" }, { location: "Loc B" }],
+  };
+  return vi.fn<typeof fetch>(async (url) => {
+    if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
+    const parsed = new URL(String(url));
+    if (parsed.pathname.endsWith("/phases")) {
+      return Response.json({ phases: [twoLocPhase] });
+    }
+    const location = parsed.searchParams.get("location") ?? "Loc A";
+    const metric = parsed.searchParams.get("metric") ?? "avg_dps";
+    return Response.json({
+      success: true,
+      phase: 2,
+      phase_name: "Synthetic phase",
+      location,
+      difficulty: "all",
+      bracket: "all",
+      damage_mode: "standard",
+      week_number: null,
+      metric,
+      statistics: {
+        Hunter: {
+          specs: {
+            "Beast Mastery": {
+              avg: 120,
+              median: 110,
+              min: 90,
+              max: 150,
+              total_parses: 25,
+              percentiles: {},
+            },
+          },
+        },
+        Mage: {
+          specs: {
+            Arcane: {
+              avg: 100,
+              median: 100,
+              min: 80,
+              max: 130,
+              total_parses: 25,
+              percentiles: {},
+            },
+          },
+        },
+      },
+    });
+  });
+}
+
+describe("G1 private receipt overwrite protection (--out-dir)", () => {
+  const manifestData = [
+    {
+      scopeLabel: "Synthetic Dungeon DPS",
+      mode: "dungeon",
+      role: "dps",
+      phase: { number: 2, name: "Synthetic phase" },
+      filters: { difficulty: "all", bracket: "all", damageMode: "standard" },
+      weekNumber: null,
+      levelCap: 60,
+      checkedAt: "2026-12-12T10:00:00.000Z",
+      officialSourceUrl: "https://worldofwarcraft.blizzard.com/en-us/news/24301455",
+      scopeReason: "Synthetic manifest for testing exclusive private receipt retention.",
+      locationKind: "dungeon",
+      locations: ["Loc A", "Loc B"],
+      eligibleSpecs: ["Hunter::Beast Mastery", "Mage::Arcane"],
+      excludedSpecs: [],
+      sourceTermsReviewed: true,
+      scopeVerified: true,
+    },
+  ];
+
+  async function withTempWorkspace(run: (root: string, manifestPath: string) => Promise<void>) {
+    const root = await mkdtemp(join(tmpdir(), "wow-g1-retention-"));
+    const manifestPath = join(root, "manifest.json");
+    await writeFile(manifestPath, JSON.stringify(manifestData, null, 2), "utf8");
+    try {
+      await run(root, manifestPath);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  }
+
+  it("writes a new unique batch directory with restricted permissions and matching SHA-256", async () => {
+    await withTempWorkspace(async (root, manifestPath) => {
+      const outDir = join(root, "batch-2026-12-12T110000Z");
+      const fetcher = createManifestFetcher();
+      const result = await captureWowLiveManifest({
+        apiKey: fixtureCredential,
+        manifestPath,
+        outDir,
+        fetcher,
+      });
+
+      expect(result.summary).not.toBeNull();
+      expect(fetcher).toHaveBeenCalledTimes(4);
+      const dirStat = await stat(outDir);
+      const bundleStat = await stat(join(outDir, "bundle.json"));
+      const provStat = await stat(join(outDir, "provenance.json"));
+      expect(dirStat.mode & 0o777).toBe(0o700);
+      expect(bundleStat.mode & 0o777).toBe(0o600);
+      expect(provStat.mode & 0o777).toBe(0o600);
+      await expect(stat(join(outDir, ".capture-in-progress.lock"))).rejects.toThrow();
+
+      const bundleContent = await readFile(join(outDir, "bundle.json"), "utf8");
+      const prov = JSON.parse(await readFile(join(outDir, "provenance.json"), "utf8")) as {
+        bundleSha256: string;
+      };
+      expect(sha256File(bundleContent)).toBe(prov.bundleSha256);
+      expect(bundleContent).not.toContain(fixtureCredential);
+    });
+  });
+
+  it("rejects an existing complete batch before fetching and preserves original SHA-256", async () => {
+    await withTempWorkspace(async (root, manifestPath) => {
+      const outDir = join(root, "existing-complete");
+      await mkdir(outDir, { mode: 0o700 });
+      const origBundle = '{"reviewed":"bundle"}\n';
+      const origProv = '{"reviewed":"provenance"}\n';
+      await writeFile(join(outDir, "bundle.json"), origBundle, { mode: 0o600 });
+      await writeFile(join(outDir, "provenance.json"), origProv, { mode: 0o600 });
+      const origBundleHash = sha256File(origBundle);
+      const origProvHash = sha256File(origProv);
+
+      const fetcher = createManifestFetcher();
+      await expect(
+        captureWowLiveManifest({ apiKey: fixtureCredential, manifestPath, outDir, fetcher }),
+      ).rejects.toThrow("Refusing to reuse existing capture directory");
+      expect(fetcher).not.toHaveBeenCalled();
+
+      expect(sha256File(await readFile(join(outDir, "bundle.json")))).toBe(origBundleHash);
+      expect(sha256File(await readFile(join(outDir, "provenance.json")))).toBe(origProvHash);
+    });
+  });
+
+  it("rejects existing partial batches (bundle-only, lock-only, empty dir) before fetching and preserves hashes", async () => {
+    await withTempWorkspace(async (root, manifestPath) => {
+      const cases = [
+        { name: "partial-bundle", file: "bundle.json", content: '{"partial":true}\n' },
+        { name: "partial-lock", file: ".capture-in-progress.lock", content: '{"pid":1}\n' },
+        { name: "empty-existing", file: null, content: null },
+      ] as const;
+
+      for (const testCase of cases) {
+        const outDir = join(root, testCase.name);
+        await mkdir(outDir, { mode: 0o700 });
+        let origHash: string | null = null;
+        if (testCase.file && testCase.content) {
+          await writeFile(join(outDir, testCase.file), testCase.content, { mode: 0o600 });
+          origHash = sha256File(testCase.content);
+        }
+
+        const fetcher = createManifestFetcher();
+        await expect(
+          captureWowLiveManifest({ apiKey: fixtureCredential, manifestPath, outDir, fetcher }),
+        ).rejects.toThrow("Refusing to reuse existing capture directory");
+        expect(fetcher).not.toHaveBeenCalled();
+
+        if (testCase.file && origHash) {
+          expect(sha256File(await readFile(join(outDir, testCase.file)))).toBe(origHash);
+        }
+      }
+    });
+  });
+
+  it("rejects concurrent capture attempts targeting the same directory without corrupting the winner", async () => {
+    await withTempWorkspace(async (root, manifestPath) => {
+      const outDir = join(root, "concurrent-batch");
+      const fetcherA = createManifestFetcher(15);
+      const fetcherB = createManifestFetcher(15);
+
+      const results = await Promise.allSettled([
+        captureWowLiveManifest({
+          apiKey: fixtureCredential,
+          manifestPath,
+          outDir,
+          fetcher: fetcherA,
+        }),
+        captureWowLiveManifest({
+          apiKey: fixtureCredential,
+          manifestPath,
+          outDir,
+          fetcher: fetcherB,
+        }),
+      ]);
+
+      const fulfilled = results.filter((entry) => entry.status === "fulfilled");
+      const rejected = results.filter(
+        (entry): entry is PromiseRejectedResult => entry.status === "rejected",
+      );
+      expect(fulfilled).toHaveLength(1);
+      expect(rejected).toHaveLength(1);
+      expect(String(rejected[0]?.reason)).toContain("Refusing to reuse existing capture directory");
+
+      // Loser never invoked fetch; winner produced a verified bundle + provenance pair
+      const callCounts = [fetcherA.mock.calls.length, fetcherB.mock.calls.length].sort(
+        (a, b) => a - b,
+      );
+      expect(callCounts).toEqual([0, 4]);
+
+      const bundleContent = await readFile(join(outDir, "bundle.json"), "utf8");
+      const prov = JSON.parse(await readFile(join(outDir, "provenance.json"), "utf8")) as {
+        bundleSha256: string;
+      };
+      expect(sha256File(bundleContent)).toBe(prov.bundleSha256);
+    });
+  });
+
+  it("leaves a failed partial directory locked against same-dir retry while allowing a new unique directory", async () => {
+    await withTempWorkspace(async (root, manifestPath) => {
+      const failedDir = join(root, "batch-attempt-1");
+      const failingFetcher = vi
+        .fn<typeof fetch>()
+        .mockResolvedValue(new Response("boom", { status: 500 }));
+      await expect(
+        captureWowLiveManifest({
+          apiKey: fixtureCredential,
+          manifestPath,
+          outDir: failedDir,
+          fetcher: failingFetcher,
+        }),
+      ).rejects.toThrow("HTTP 500");
+
+      const lockHash = sha256File(await readFile(join(failedDir, ".capture-in-progress.lock")));
+
+      // Retrying into the same failed directory must be refused before any network request
+      const retryFetcherSameDir = createManifestFetcher();
+      await expect(
+        captureWowLiveManifest({
+          apiKey: fixtureCredential,
+          manifestPath,
+          outDir: failedDir,
+          fetcher: retryFetcherSameDir,
+        }),
+      ).rejects.toThrow("Refusing to reuse existing capture directory");
+      expect(retryFetcherSameDir).not.toHaveBeenCalled();
+      expect(sha256File(await readFile(join(failedDir, ".capture-in-progress.lock")))).toBe(
+        lockHash,
+      );
+
+      // Retrying into a brand-new unique batch directory succeeds cleanly
+      const retryDir = join(root, "batch-attempt-2");
+      const retryFetcherNewDir = createManifestFetcher();
+      const result = await captureWowLiveManifest({
+        apiKey: fixtureCredential,
+        manifestPath,
+        outDir: retryDir,
+        fetcher: retryFetcherNewDir,
+      });
+      expect(result.summary?.bundlePath).toBe(join(retryDir, "bundle.json"));
+    });
   });
 });

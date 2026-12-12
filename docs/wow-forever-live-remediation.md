@@ -50,21 +50,25 @@ bun scripts/probe-wow-forever-live-data.ts --location "<exact active location>"
    - Update `phase`, `locations`, `eligibleSpecs`, `excludedSpecs`, `officialSourceUrl`, `scopeReason`, and optional `weekNumber` (`null` for `phase-aggregate`, or a verified positive integer for `phase-week` once post-hotfix week timing is manually confirmed).
    - Never guess provider values or reuse old grades without re-capturing.
 
-3. **Capture and retain private receipts outside the repository** (`0700` dir, `0600` files, persistent location outside `/tmp` so independent audit recomputation remains reproducible):
+3. **Capture and retain private receipts outside the repository** (`0700` dir, `0600` files, persistent location outside `/tmp` so independent audit recomputation remains reproducible). **Always use a unique UTC-timestamped batch directory** (never reuse a date-only or previously created directory):
 
 ```bash
+BATCH_DIR="$HOME/.local/state/tierlistbase-audit/wow-live-receipts-$(date -u +%Y-%m-%dT%H%M%SZ)"
 bun scripts/probe-wow-forever-live-data.ts \
   --manifest src/modules/meta-board/wow/live-review-scopes.json \
-  --out-dir "$HOME/.local/state/tierlistbase-audit/wow-live-receipts-YYYY-MM-DD"
+  --out-dir "$BATCH_DIR"
 ```
 
-This writes `bundle.json` (private receipts without API keys) and `provenance.json` (capture timestamps, request contexts, `bundleSha256`, and offline recompute command) with `0600` permissions. Never delete the active release's private receipt directory before independent audit and merge complete.
+Overwrite protection & retry rules:
+- `--out-dir` atomically claims a brand-new directory via non-recursive `mkdir(..., { recursive: false })` and creates an exclusive `.capture-in-progress.lock` (`O_EXCL` / `wx`) **before** issuing any API request, then writes `bundle.json` and `provenance.json` with `flag: "wx"` (`0600`).
+- Existing complete batches, partial/interrupted batches, and concurrent invocations targeting the same `--out-dir` are immediately rejected without modifying any existing file.
+- For same-day refreshes or retries after an interrupted capture, always generate a new unique `BATCH_DIR` (new UTC timestamp or suffix such as `-r2`) rather than overwriting or deleting an already-reviewed batch directory. Never delete the active release's private receipt directory before independent audit and merge complete.
 
 4. **Dry-run build & review complete diff** against the checked-in snapshot registry:
 
 ```bash
 bun scripts/build-wow-live-board.ts \
-  --batch "$HOME/.local/state/tierlistbase-audit/wow-live-receipts-YYYY-MM-DD/bundle.json" \
+  --batch "$BATCH_DIR/bundle.json" \
   --compare src/modules/meta-board/wow/live-performance-snapshots.json
 ```
 
@@ -74,7 +78,7 @@ Review `boards` (`fullCoverageSpecs`, `partialSpecs`, `insufficientSpecs`), `dif
 
 ```bash
 bun scripts/build-wow-live-board.ts \
-  --batch "$HOME/.local/state/tierlistbase-audit/wow-live-receipts-YYYY-MM-DD/bundle.json" \
+  --batch "$BATCH_DIR/bundle.json" \
   --compare src/modules/meta-board/wow/live-performance-snapshots.json \
   --write src/modules/meta-board/wow/live-performance-snapshots.json
 ```
