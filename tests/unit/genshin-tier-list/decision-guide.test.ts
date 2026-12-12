@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
 
 import data from "../../../src/modules/genshin-tier-list/decision-guide-data.json";
+import review from "../../../src/modules/genshin-tier-list/version-review-data.json";
 import snapshot from "../../../src/modules/genshin-tier-list/archived-snapshots/genshin-impact.json";
 import evidence from "../../../data/editorial/genshin-impact/7.1/evidence.json";
 import master from "../../../data/editorial/genshin-impact/7.1/character-master.json";
 import { presentArchivedCharacters } from "../../../src/modules/genshin-tier-list/archive-presentation";
-import { decisionReviewStatus } from "../../../src/modules/genshin-tier-list/decision-review-status";
+import { GenshinDecisionGuide } from "../../../src/modules/genshin-tier-list/decision-guide";
+import {
+  decisionReviewStatus,
+  evaluateDecisionSchedule,
+} from "../../../src/modules/genshin-tier-list/decision-review-status";
 import type { Character } from "../../../src/modules/genshin-tier-list/characters";
 
 describe("Genshin dated player decisions and archived evidence", () => {
@@ -98,5 +104,71 @@ describe("Genshin dated player decisions and archived evidence", () => {
     expect(decisionReviewStatus("2026-12-16", "2026-12-15")).toBe("dated");
     expect(decisionReviewStatus("2026-12-16", "2026-12-16")).toBe("review-due");
     expect(decisionReviewStatus("2026-12-16", "2026-12-17")).toBe("review-due");
+  });
+
+  it("qualifies Wavebinder on-field Mitya, enforces separate equipment, and structures Theater eligibility", () => {
+    const wavebinder = data.bosses.teams.find((team) => team.boss.includes("Wavebinder"));
+    expect(wavebinder?.reason).toMatch(/C6 Valeriy|Yae Miko/);
+    expect(wavebinder?.conditionalAlternative).toMatch(/off-field/i);
+    expect(wavebinder?.conditionalAlternative).toMatch(/Sandrone|Wriothesley|Traveler \(Cryo\)/);
+    expect(data.bosses.constraints.join(" ")).toMatch(
+      /weapons and artifact sets cannot be shared/i,
+    );
+    expect(data.bosses.attributionNote).toMatch(/Mobalytics/);
+    for (const team of data.bosses.teams) {
+      expect(team.conditionalAlternative.length).toBeGreaterThan(20);
+      expect(team.equipmentNote.length).toBeGreaterThan(20);
+    }
+    expect(data.theater.elements).toEqual(["Pyro", "Hydro", "Geo"]);
+    expect(data.theater.openingCharacters).toHaveLength(6);
+    expect(data.theater.specialGuests).toHaveLength(4);
+    expect(data.theater.difficultyRequirements.map((req) => req.minimumEligible)).toEqual([
+      16, 22, 28,
+    ]);
+    expect(data.theater.noUniversalTierNote).toMatch(
+      /rather than a universal character tier list/i,
+    );
+    expect(data.pulls.decisionFactors.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("handles independent expiry boundaries without retiring active Theater on patch rollover", () => {
+    const checkpoints = {
+      reviewBoard: review.reviewBy,
+      abyss: data.abyss.reviewBy,
+      theater: data.theater.reviewBy,
+      bosses: data.bosses.reviewBy,
+      pulls: data.pulls.reviewBy,
+      comparisons: data.comparisons.reviewBy,
+    };
+    expect(evaluateDecisionSchedule(checkpoints, "2026-12-14")).toEqual({
+      reviewBoard: "dated",
+      abyss: "dated",
+      theater: "dated",
+      bosses: "dated",
+      pulls: "dated",
+      comparisons: "dated",
+    });
+    expect(evaluateDecisionSchedule(checkpoints, "2026-12-15")).toEqual({
+      reviewBoard: "dated",
+      abyss: "dated",
+      theater: "dated",
+      bosses: "review-due",
+      pulls: "review-due",
+      comparisons: "dated",
+    });
+    expect(evaluateDecisionSchedule(checkpoints, "2026-12-16")).toEqual({
+      reviewBoard: "review-due",
+      abyss: "review-due",
+      theater: "dated",
+      bosses: "review-due",
+      pulls: "review-due",
+      comparisons: "review-due",
+    });
+    expect(evaluateDecisionSchedule(checkpoints, "2027-01-01").theater).toBe("review-due");
+
+    const renderedAtRollover = renderToStaticMarkup(GenshinDecisionGuide({ today: "2026-12-16" }));
+    expect(renderedAtRollover).toContain("Expired / historical reference — review required since ");
+    expect(renderedAtRollover).toContain("Dated reference — review checkpoint ");
+    expect(renderedAtRollover).toContain("2027-01-01");
   });
 });

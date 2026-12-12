@@ -23,18 +23,34 @@ function SourceLinks({ keys }: { keys: readonly string[] }) {
   );
 }
 
-function DateBound({ reviewBy }: { reviewBy: string }) {
+function DateBound({
+  reviewBy,
+  scheduleNote,
+  today,
+}: {
+  reviewBy: string;
+  scheduleNote?: string;
+  today: string;
+}) {
+  const status = decisionReviewStatus(reviewBy, today);
   return (
-    <p className={styles.label}>
-      {decisionReviewStatus(reviewBy, new Date().toISOString().slice(0, 10)) === "review-due"
-        ? "Historical reference — review required since "
-        : "Dated reference — review checkpoint "}
-      <time dateTime={reviewBy}>{reviewBy}</time>
-    </p>
+    <div
+      className={status === "review-due" ? styles.reviewDueBanner : styles.reviewDatedBanner}
+      data-review-status={status}
+    >
+      <p className={styles.label}>
+        {status === "review-due"
+          ? "Expired / historical reference — review required since "
+          : "Dated reference — review checkpoint "}
+        <time dateTime={reviewBy}>{reviewBy}</time>
+      </p>
+      {scheduleNote && <p className={styles.scheduleNote}>{scheduleNote}</p>}
+    </div>
   );
 }
 
-export function GenshinDecisionGuide() {
+export function GenshinDecisionGuide({ today }: { today?: string } = {}) {
+  const currentDate = today ?? new Date().toISOString().slice(0, 10);
   return (
     <section
       className={`${styles.editorialPanel} ${styles.decisionGuide}`}
@@ -45,8 +61,8 @@ export function GenshinDecisionGuide() {
       <p>
         Version {data.version} reference · checked{" "}
         <time dateTime={data.reviewedOn}>{data.reviewedOn}</time>. These dated mechanics-based
-        examples are separate from the 7.1 archived rankings. They are not measured clear-time
-        claims. This guide is not a complete new ranking.
+        examples are separate from the 7.1 archived rankings and do not claim measured clear times.
+        This guide is not a complete new ranking.
       </p>
       <div className={styles.decisionGrid}>
         <article className={styles.decisionCard} aria-label="New 7.2 characters">
@@ -62,9 +78,13 @@ export function GenshinDecisionGuide() {
             </div>
           ))}
         </article>
-        <article className={styles.decisionCard}>
+        <article className={styles.decisionCard} aria-label="Spiral Abyss decisions">
           <h3>{data.abyss.title}</h3>
-          <DateBound reviewBy={data.abyss.reviewBy} />
+          <DateBound
+            reviewBy={data.abyss.reviewBy}
+            scheduleNote={data.abyss.scheduleNote}
+            today={currentDate}
+          />
           <p>{data.abyss.description}</p>
           {data.abyss.reportedTeams.map((team) => (
             <div key={team.side}>
@@ -76,33 +96,77 @@ export function GenshinDecisionGuide() {
           ))}
           <SourceLinks keys={data.abyss.sources} />
         </article>
-        <article className={styles.decisionCard}>
+        <article className={styles.decisionCard} aria-label="Imaginarium Theater planning">
           <h3>{data.theater.title}</h3>
-          <DateBound reviewBy={data.theater.reviewBy} />
+          <DateBound
+            reviewBy={data.theater.reviewBy}
+            scheduleNote={data.theater.scheduleNote}
+            today={currentDate}
+          />
+          <p>
+            <strong>Roster &amp; eligibility focus:</strong> {data.theater.noUniversalTierNote}
+          </p>
+          <ul className={styles.decisionBullets}>
+            <li>
+              <strong>Required elements:</strong> {data.theater.elements.join(", ")}
+            </li>
+            <li>
+              <strong>Opening characters (6):</strong> {data.theater.openingCharacters.join(", ")}
+            </li>
+            <li>
+              <strong>Special guests (4):</strong> {data.theater.specialGuests.join(", ")}
+            </li>
+            <li>
+              <strong>Minimum Lv. 70+ roster:</strong>{" "}
+              {data.theater.difficultyRequirements
+                .map((req) => `${req.difficulty} ${req.minimumEligible}+`)
+                .join(" · ")}
+            </li>
+          </ul>
           <p>{data.theater.description}</p>
           <SourceLinks keys={data.theater.sources} />
         </article>
       </div>
       <h3>{data.bosses.title}</h3>
-      <DateBound reviewBy={data.bosses.reviewBy} />
-      <p>Review checkpoint only; public encounter calendars disagree on the cycle end date.</p>
+      <DateBound
+        reviewBy={data.bosses.reviewBy}
+        scheduleNote={data.bosses.scheduleNote}
+        today={currentDate}
+      />
       <p>
-        An illustrative allocation of three non-overlapping teams. Linked player reports support
-        feasibility, not independently reproduced clears or individual rank claims.
+        An illustrative allocation of three non-overlapping teams with separate equipment.{" "}
+        {data.bosses.attributionNote}
       </p>
+      <ul className={styles.decisionBullets}>
+        {data.bosses.constraints.map((constraint) => (
+          <li key={constraint}>{constraint}</li>
+        ))}
+      </ul>
       <div className={styles.decisionGrid}>
         {data.bosses.teams.map((team) => (
           <article key={team.boss} className={styles.decisionCard}>
             <h4>{team.boss}</h4>
-            <p>{team.members.join(" · ")}</p>
+            <p>
+              <strong>Illustrative lineup:</strong> {team.members.join(" · ")}
+            </p>
             <p>{team.reason}</p>
+            <p>
+              <strong>Conditional alternative:</strong> {team.conditionalAlternative}
+            </p>
+            <p>
+              <strong>Separate equipment:</strong> {team.equipmentNote}
+            </p>
             <p>{team.reportedExample}</p>
             <SourceLinks keys={team.sources} />
           </article>
         ))}
       </div>
       <h3>{data.comparisons.title}</h3>
-      <DateBound reviewBy={data.comparisons.reviewBy} />
+      <DateBound
+        reviewBy={data.comparisons.reviewBy}
+        scheduleNote={data.comparisons.scheduleNote}
+        today={currentDate}
+      />
       <p>{data.comparisons.assumptions}</p>
       <p>
         {data.comparisons.records.length} selected character comparisons for additional decision
@@ -127,8 +191,17 @@ export function GenshinDecisionGuide() {
         ))}
       </div>
       <h3>{data.pulls.title}</h3>
-      <DateBound reviewBy={data.pulls.reviewBy} />
+      <DateBound
+        reviewBy={data.pulls.reviewBy}
+        scheduleNote={data.pulls.scheduleNote}
+        today={currentDate}
+      />
       <p>{data.pulls.note}</p>
+      <ul className={styles.decisionBullets}>
+        {data.pulls.decisionFactors.map((factor) => (
+          <li key={factor}>{factor}</li>
+        ))}
+      </ul>
       <div className={styles.decisionGrid}>
         {data.pulls.options.map((option) => (
           <article key={option.name} className={styles.decisionCard}>

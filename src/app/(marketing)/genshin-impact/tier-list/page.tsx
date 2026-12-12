@@ -89,6 +89,7 @@ export default async function GenshinImpactTierListPage() {
   ].join(" ");
   const reviewMethodology = [
     "Qualitative tiers weigh role utility, encounter fit, roster flexibility and investment cost.",
+    "Cross-team enablers and multi-role supports occupy S tier; dedicated carries typically peak at A+.",
     "Mechanics-based judgments use linked references; provisional grades need further comparison.",
     "Neither is an independently measured damage ranking.",
   ].join(" ");
@@ -192,7 +193,9 @@ export default async function GenshinImpactTierListPage() {
           </div>
         )}
         <GenshinTierBoard
-          {...(reviewCharacters ? { reviewCharacters, reviewLabel } : {})}
+          {...(reviewCharacters
+            ? { reviewCharacters, reviewLabel, reviewDue, reviewBy: versionReview.reviewBy }
+            : {})}
           characters={presentArchivedCharacters(data.version, data.characters)}
           changes={<GenshinChanges data={data} />}
         />

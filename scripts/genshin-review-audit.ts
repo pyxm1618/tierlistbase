@@ -1,7 +1,9 @@
 import review from "../src/modules/genshin-tier-list/version-review-data.json";
 import checks from "../src/modules/genshin-tier-list/mechanics-source-checks.json";
+import decisionGuide from "../src/modules/genshin-tier-list/decision-guide-data.json";
 import snapshot from "../src/modules/genshin-tier-list/archived-snapshots/genshin-impact.json";
 import { buildVersionReview } from "../src/modules/genshin-tier-list/version-review";
+import { evaluateDecisionSchedule } from "../src/modules/genshin-tier-list/decision-review-status";
 import { roles, tiers, type Character } from "../src/modules/genshin-tier-list/characters";
 
 const entries = buildVersionReview(snapshot.data.characters as Character[]);
@@ -20,6 +22,9 @@ for (const entry of entries) {
   }
   if (state !== "Unrated" && (!entry.investment || !entry.evidenceSources.length)) {
     errors.push("Missing evidence or investment: " + entry.name);
+  }
+  if (state === "Provisional" && entry.limitations.length === 0) {
+    errors.push("Missing provisional limitations: " + entry.name);
   }
 }
 const ids = new Set(entries.map((entry) => entry.id));
@@ -51,7 +56,66 @@ for (const check of checks.checks) {
   }
 }
 if (review.checkedAt >= review.reviewBy) errors.push("Invalid review checkpoint");
-const reviewDue = new Date().toISOString().slice(0, 10) >= review.reviewBy;
+
+// Decision guide structural and cross-roster checks
+if (decisionGuide.version !== review.version) {
+  errors.push("Decision guide version mismatch");
+}
+for (const [key, source] of Object.entries(decisionGuide.sourceLinks)) {
+  if (new URL(source.url).protocol !== "https:") {
+    errors.push("Non-HTTPS decision source: " + key);
+  }
+}
+const bossMembers = decisionGuide.bosses.teams.flatMap((team) => team.members);
+if (decisionGuide.bosses.teams.length !== 3 || new Set(bossMembers).size !== 12) {
+  errors.push("Stygian boss teams must allocate 12 distinct characters");
+}
+for (const member of bossMembers) {
+  if (!names.has(member)) errors.push("Unknown Stygian member: " + member);
+}
+for (const team of decisionGuide.bosses.teams) {
+  if (!team.conditionalAlternative || !team.equipmentNote) {
+    errors.push("Missing conditional alternative or equipment note: " + team.boss);
+  }
+}
+const abyssMembers = decisionGuide.abyss.reportedTeams.flatMap((team) => team.members);
+if (decisionGuide.abyss.reportedTeams.length !== 2 || new Set(abyssMembers).size !== 8) {
+  errors.push("Abyss teams must allocate 8 distinct characters");
+}
+for (const member of abyssMembers) {
+  if (!names.has(member)) errors.push("Unknown Abyss member: " + member);
+}
+for (const member of [
+  ...decisionGuide.theater.openingCharacters,
+  ...decisionGuide.theater.specialGuests,
+]) {
+  if (!names.has(member)) errors.push("Unknown Theater member: " + member);
+}
+for (const [section, reviewBy] of Object.entries({
+  abyss: decisionGuide.abyss.reviewBy,
+  theater: decisionGuide.theater.reviewBy,
+  bosses: decisionGuide.bosses.reviewBy,
+  pulls: decisionGuide.pulls.reviewBy,
+  comparisons: decisionGuide.comparisons.reviewBy,
+})) {
+  if (decisionGuide.reviewedOn >= reviewBy) {
+    errors.push("Invalid decision checkpoint: " + section);
+  }
+}
+
+const today = new Date().toISOString().slice(0, 10);
+const decisionSchedule = evaluateDecisionSchedule(
+  {
+    reviewBoard: review.reviewBy,
+    abyss: decisionGuide.abyss.reviewBy,
+    theater: decisionGuide.theater.reviewBy,
+    bosses: decisionGuide.bosses.reviewBy,
+    pulls: decisionGuide.pulls.reviewBy,
+    comparisons: decisionGuide.comparisons.reviewBy,
+  },
+  today,
+);
+const reviewDue = decisionSchedule.reviewBoard === "review-due";
 const coverageComplete = !counts.Unrated;
 const full = coverageComplete && !counts.Provisional;
 const report = {
@@ -61,6 +125,7 @@ const report = {
   mechanicsSourcesChecked: checkedNames.size,
   mechanicsSourcesRemaining: review.assessments.length - checkedNames.size,
   reviewDue,
+  decisionSchedule,
   coverageComplete,
   full,
   errors,

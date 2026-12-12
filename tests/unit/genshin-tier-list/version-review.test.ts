@@ -67,4 +67,45 @@ describe("Genshin versioned editorial review", () => {
       for (const url of urls) expect(new URL(url).protocol).toBe("https:");
     }
   });
+
+  it("enforces verified high-risk mechanics corrections and explicit provisional caveats", () => {
+    const byName = new Map(entries.map((entry) => [entry.name, entry]));
+    const editorialCount = entries.filter(
+      (entry) => entry.evaluationStatus === "Mechanics-based editorial",
+    ).length;
+    const provisionalEntries = entries.filter((entry) => entry.evaluationStatus === "Provisional");
+    expect(editorialCount).toBe(84);
+    expect(provisionalEntries).toHaveLength(45);
+    for (const entry of provisionalEntries) {
+      expect(entry.limitations.some((item) => /provisional|limited|older|guide/i.test(item))).toBe(
+        true,
+      );
+    }
+
+    // Skirk: Skill scales on-field attacks, not Normal Attack talent
+    expect(byName.get("Skirk")?.investment).toMatch(/Skill first/i);
+    expect(byName.get("Skirk")?.investment).toMatch(/Normal Attack talent does not scale/i);
+
+    // Beidou: 6.7 Witch's Revelation buff included
+    const beidou = byName.get("Beidou");
+    expect(beidou?.evaluationStatus).toBe("Mechanics-based editorial");
+    expect(beidou?.whyThisTier).toMatch(/Witch's Revelation/i);
+    expect(beidou?.bestUseContext).toContain("Stellar-Conduct");
+    expect(beidou?.evidenceSources.some((source) => source.url.includes("76325"))).toBe(true);
+
+    // Candace: Support talents do not scale infusion or A4 buff
+    const candace = byName.get("Candace");
+    expect(candace?.evaluationStatus).toBe("Mechanics-based editorial");
+    expect(candace?.investment).toMatch(/Level 90/i);
+    expect(candace?.investment).toMatch(/left unleveled/i);
+
+    // Qiqi: Wriothesley healing interaction caveat
+    expect(byName.get("Qiqi")?.limitations.join(" ")).toMatch(/Wriothesley/i);
+
+    // Mitya: official Trounce Domain known issue without crediting 7.3 fix
+    const mitya = byName.get("Mitya");
+    expect(mitya?.evaluationStatus).toBe("Provisional");
+    expect(mitya?.limitations.join(" ")).toMatch(/Trounce Domains/i);
+    expect(mitya?.limitations.join(" ")).toMatch(/7\.3 fix not credited/i);
+  });
 });

@@ -144,8 +144,48 @@
   align-items: end;
   padding: 12px 0;
 }
-.editionFilter {
+.editionFilter,
+.fullRowFilter {
   grid-column: 1 / -1;
+}
+.boardExpiredNotice {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 1px solid #d4943a;
+  border-radius: 5px;
+  background: #3a2307;
+  color: #ffe2ad;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.provisionalNotice {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #b5832f;
+  border-left: 3px solid #ffdc69;
+  border-radius: 4px;
+  background: #2b2009;
+}
+.provisionalNotice strong {
+  display: block;
+  font-size: 12px;
+  color: #ffe08a;
+  margin-bottom: 4px;
+}
+.provisionalNotice p {
+  color: #f3dfad;
+}
+.editorialStatusBadge {
+  margin-top: 8px;
+}
+.editorialStatusBadge strong {
+  display: inline-block;
+  font-size: 11px;
+  color: #8ee8d4;
+  border: 1px solid #1e6d68;
+  background: #072c2e;
+  border-radius: 4px;
+  padding: 2px 7px;
 }
 .provisional {
   color: #ffdc9c;
@@ -825,6 +865,7 @@
   .filters {
     grid-template-columns: 190px minmax(0, 1fr);
   }
+  .elementFilter,
   .filters fieldset:last-child {
     grid-column: 1/-1;
   }
@@ -960,6 +1001,9 @@
     grid-template-columns: 1fr;
     gap: 10px;
   }
+  .editionFilter,
+  .elementFilter,
+  .fullRowFilter,
   .filters fieldset:last-child {
     grid-column: auto;
   }
@@ -1086,4 +1130,36 @@
 .decisionSources a {
   text-decoration: underline;
   overflow-wrap: anywhere;
+}
+.reviewDatedBanner,
+.reviewDueBanner {
+  margin: 6px 0 8px;
+  padding: 7px 9px;
+  border-radius: 4px;
+  border: 1px solid #205676;
+  background: #072236;
+}
+.reviewDueBanner {
+  border-color: #d4943a;
+  background: #352008;
+}
+.reviewDueBanner .label {
+  color: #ffe2ad;
+  font-weight: 700;
+}
+.scheduleNote {
+  color: #c2d6ec;
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 4px 0 0;
+}
+.decisionBullets {
+  margin: 8px 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #cfe0f4;
+}
+.decisionBullets li {
+  margin-top: 4px;
 }

@@ -15,7 +15,7 @@ vi.mock("@/modules/genshin-tier-list", () => ({
     reviewBy: "2026-12-16",
     count: 129,
     assessed: 129,
-    provisional: 80,
+    provisional: 45,
   },
   presentArchivedCharacters: (_version: string, characters: unknown[]) => characters,
   GenshinDecisionGuide: () => null,

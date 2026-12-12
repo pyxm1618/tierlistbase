@@ -34,8 +34,40 @@ export function CharacterDetail({ character, titleId }: { character: Character; 
           <dt>Rarity</dt>
           <dd>{character.rarity}★</dd>
         </div>
+        <div>
+          <dt>Weapon</dt>
+          <dd>{character.weapon}</dd>
+        </div>
+        <div>
+          <dt>Release</dt>
+          <dd>v{character.officialReleaseVersion}</dd>
+        </div>
       </dl>
-      {character.evaluationStatus && <p className={styles.label}>{character.evaluationStatus}</p>}
+      {character.evaluationStatus && (
+        <div
+          className={
+            character.evaluationStatus === "Provisional" || character.evaluationStatus === "Unrated"
+              ? styles.provisionalNotice
+              : styles.editorialStatusBadge
+          }
+          data-detail-status={character.evaluationStatus}
+        >
+          <strong>{character.evaluationStatus}</strong>
+          {character.evaluationStatus === "Provisional" && (
+            <p>
+              Mechanics checked, but current 7.2 cross-roster comparison is incomplete. Review the
+              limitations below and weigh your own constellations, weapons and roster before
+              spending resources.
+            </p>
+          )}
+          {character.evaluationStatus === "Unrated" && (
+            <p>
+              No current-version comparative evaluation has been completed; historical archive tiers
+              are not inherited.
+            </p>
+          )}
+        </div>
+      )}
       <section className={styles.why}>
         <h3>Why this Tier</h3>
         <p>{character.whyThisTier}</p>

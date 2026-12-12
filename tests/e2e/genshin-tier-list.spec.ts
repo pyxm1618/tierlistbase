@@ -260,6 +260,9 @@ test("dated decisions are distinct from the archived grades", async ({ page }) =
   await expect(newCharacters.getByRole("heading", { name: "Valeriy", exact: true })).toBeVisible();
   await expect(guide).toContainText("not a complete new ranking");
   await expect(guide).toContainText("three non-overlapping teams");
+  await expect(guide).toContainText("weapons and artifact sets cannot be shared");
+  await expect(guide).toContainText("C6 Valeriy");
+  await expect(guide).toContainText("Hard 16+");
   await expect(page.locator("[data-character-card]")).toHaveCount(129);
 });
 
@@ -274,7 +277,20 @@ test("version review separates new grades and Traveler forms from the historical
     "true",
   );
   await expect(page.locator("[data-character-card]")).toHaveCount(129);
-  await expect(page.locator('[data-evaluation-status="Provisional"]')).toHaveCount(80);
+  await expect(page.locator('[data-evaluation-status="Provisional"]')).toHaveCount(45);
+
+  const tierGroup = page.getByRole("group", { name: "Tier", exact: true });
+  await tierGroup.getByRole("button", { name: "S", exact: true }).click();
+  await expect(page.locator("[data-character-card]")).toHaveCount(7);
+  await tierGroup.getByRole("button", { name: "All tiers", exact: true }).click();
+
+  const statusGroup = page.getByRole("group", { name: "Evidence status", exact: true });
+  await statusGroup.getByRole("button", { name: "Provisional only", exact: true }).click();
+  await expect(page.locator("[data-character-card]")).toHaveCount(45);
+  await statusGroup.getByRole("button", { name: "Mechanics-based editorial", exact: true }).click();
+  await expect(page.locator("[data-character-card]")).toHaveCount(84);
+  await statusGroup.getByRole("button", { name: "All statuses", exact: true }).click();
+
   await page.getByRole("searchbox", { name: "Search characters" }).fill("Traveler");
   await expect(page.locator("[data-character-card]")).toHaveCount(7);
   await page.getByRole("searchbox", { name: "Search characters" }).fill("Mitya");
@@ -283,6 +299,8 @@ test("version review separates new grades and Traveler forms from the historical
   await mitya.click();
   const detail = page.locator('[data-ia-section="character-detail"]');
   await expect(detail).toContainText("Provisional");
+  await expect(detail).toContainText("Catalyst");
+  await expect(detail).toContainText("v7.2");
   await expect(detail).toContainText("Investment priority");
   await edition.getByRole("button", { name: "7.1 archive" }).click();
   await expect(page.locator("[data-character-card]")).toHaveCount(121);
