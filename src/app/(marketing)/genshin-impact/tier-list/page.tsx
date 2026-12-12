@@ -72,14 +72,26 @@ export default async function GenshinImpactTierListPage() {
   const reviewHeading = `Version ${versionReview.version} Editorial Review`;
   const archiveHeading = `Version ${data.version} Archive`;
   const snapshotHeading = `Version ${data.version} Snapshot · Endgame Overall Character Rankings`;
-  const editionHeading = reviewCharacters
-    ? `${reviewHeading} · ${archiveHeading}`
-    : snapshotHeading;
-  const coverageTitle = `${reviewHeading} · ${versionReview.assessed}/${versionReview.count} assessed combat entries`;
+  const currentHeading = `${reviewHeading} · ${archiveHeading}`;
+  const editionHeading = reviewCharacters ? currentHeading : snapshotHeading;
+  const coverageCount = `${versionReview.assessed}/${versionReview.count}`;
+  const coverageTitle = `${reviewHeading} · ${coverageCount} assessed combat entries`;
   const editorialCount = versionReview.assessed - versionReview.provisional;
   const reviewStatus = reviewDue
     ? "Historical reference — review required."
     : "Provisional grades require further evidence review.";
+  const reviewDescription = [
+    `${editorialCount} mechanics-based editorial; ${versionReview.provisional} provisional.`,
+    "Unreviewed entries have no grade.",
+    `Checked ${versionReview.checkedAt}; review checkpoint ${versionReview.reviewBy}.`,
+    "Traveler forms are alternatives of one character, not separate team slots.",
+    reviewStatus,
+  ].join(" ");
+  const reviewMethodology = [
+    "Qualitative tiers weigh role utility, encounter fit, roster flexibility and investment cost.",
+    "Mechanics-based judgments use linked references; provisional grades need further comparison.",
+    "Neither is an independently measured damage ranking.",
+  ].join(" ");
   return (
     <main className={styles.page}>
       <JsonLd
@@ -175,17 +187,8 @@ export default async function GenshinImpactTierListPage() {
         {reviewCharacters && (
           <div className={styles.mockNotice}>
             <strong>{coverageTitle}</strong>
-            <span>
-              {editorialCount} mechanics-based editorial; {versionReview.provisional} provisional.
-              Unreviewed entries have no grade. Checked {versionReview.checkedAt}; review checkpoint{" "}
-              {versionReview.reviewBy}. Traveler forms are alternatives of one character, not
-              separate team slots. {reviewStatus}
-            </span>
-            <span>
-              Qualitative tiers weigh role utility, encounter fit, roster flexibility and investment
-              cost. Mechanics-based judgments use linked references; provisional grades need further
-              comparison. Neither is an independently measured damage ranking.
-            </span>
+            <span>{reviewDescription}</span>
+            <span>{reviewMethodology}</span>
           </div>
         )}
         <GenshinTierBoard

@@ -1553,8 +1553,8 @@
       "limitations": ["Reaction conditions", "Mostly single-target"],
       "context": "Aggravate / Lunar-Charged / Overload",
       "investment": "Unlock Hexerei, prioritize Skill and alternate casts to maintain Oz; verify the intended reaction actually triggers the buff.",
-      "url": "https://keqingmains.com/q/flins-quickguide/",
-      "additionalUrls": []
+      "url": "https://keqingmains.com/q/fischl-quickguide/",
+      "additionalUrls": ["https://keqingmains.com/q/flins-quickguide/"]
     },
     {
       "name": "Jean",
@@ -1670,7 +1670,7 @@
       "limitations": ["Energy generation", "Reaction conditions"],
       "context": "Stellar-Conduct / Stellar Swirl",
       "investment": "Unlock Revelation; prioritize healing and team rotation, with additional ATK scaling reviewed at owned constellations.",
-      "url": "https://library.keqingmains.com/qiqi/",
+      "url": "https://keqingmains.com/q/qiqi-quickguide/",
       "additionalUrls": []
     },
     {
@@ -1683,8 +1683,8 @@
       "limitations": ["Constellation and partner dependence"],
       "context": "Hexerei / reaction carry",
       "investment": "Unlock Homework; choose EM for reaction ownership or direct-damage talents for conventional carry.",
-      "url": "https://keqingmains.com/q/nicole-quickguide/",
-      "additionalUrls": []
+      "url": "https://keqingmains.com/q/razor-quickguide/",
+      "additionalUrls": ["https://keqingmains.com/q/nicole-quickguide/"]
     },
     {
       "name": "Sucrose",

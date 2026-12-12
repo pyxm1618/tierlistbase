@@ -26,7 +26,8 @@ describe("Genshin versioned editorial review", () => {
       ...review,
       assessments: review.assessments.filter((entry) => entry.name !== "Nahida"),
     };
-    const pending = buildVersionReview(archive, incomplete).find((entry) => entry.name === "Nahida");
+    const pendingEntries = buildVersionReview(archive, incomplete);
+    const pending = pendingEntries.find((entry) => entry.name === "Nahida");
     expect(pending?.tier).toBe("Pending Evaluation");
     expect(pending?.evaluationStatus).toBe("Unrated");
     expect(pending?.evidenceSources).toEqual([]);
