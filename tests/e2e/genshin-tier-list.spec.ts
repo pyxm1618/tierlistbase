@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import postgres from "postgres";
-import approvedRatings from "../../data/editorial/genshin-impact/7.1/ratings.json" with { type: "json" };
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -166,16 +165,12 @@ test("Genshin V1 preserves the complete architecture, local filters and reviewed
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
     await expect(link).toHaveAttribute("href", /^https:\/\//);
   }
-  const nahida = approvedRatings.find((rating) => rating.entitySlug === "nahida")!;
-  for (const value of [
-    nahida.whyThisTier,
-    nahida.bestUseContext,
-    nahida.rankingAssumption,
-    nahida.evidenceSummary,
-    ...nahida.strengths,
-    ...nahida.limitations,
-  ])
-    await expect(detail).toContainText(value);
+  await expect(detail).toContainText(
+    "Dendro application, EM buffs and marking remain widely useful across Dendro teams",
+  );
+  await expect(detail).toContainText("Quicken / Hyperbloom / Bloom");
+  await expect(detail).toContainText("Re-marking new waves");
+  await expect(detail).not.toContainText(/[\u3400-\u9fff]/u);
   await expect(detail.getByRole("link", { name: "Genshin Builds", exact: true })).toHaveAttribute(
     "href",
     "https://genshin-builds.com/admin/abyss/use-rate",

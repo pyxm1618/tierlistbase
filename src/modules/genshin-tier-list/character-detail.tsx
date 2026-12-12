@@ -66,6 +66,7 @@ export function CharacterDetail({ character, titleId }: { character: Character; 
       <section>
         <h3>Evidence Summary</h3>
         <p>{character.evidenceSummary}</p>
+        <p>Original snapshot assessment context, not a current-version verification.</p>
       </section>
       <section>
         <h3>Evidence Sources</h3>

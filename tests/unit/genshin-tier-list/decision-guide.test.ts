@@ -16,6 +16,11 @@ describe("Genshin dated player decisions and archived evidence", () => {
     for (const [index, character] of presented.entries()) {
       expect(character.tier).toBe(characters[index]!.tier);
       expect(character.primaryRole).toBe(characters[index]!.primaryRole);
+      expect(character.rankingAssumption).toBe(characters[index]!.rankingAssumption);
+      expect(character.whyThisTier).not.toMatch(/[\u3400-\u9fff]/u);
+      expect(character.bestUseContext).not.toMatch(/[\u3400-\u9fff]/u);
+      expect(character.strengths.join(" ")).not.toMatch(/[\u3400-\u9fff]/u);
+      expect(character.limitations.join(" ")).not.toMatch(/[\u3400-\u9fff]/u);
       const slug = master.find((entry) => entry.name === character.name)?.slug;
       expect(slug).toBeTruthy();
       expect(character.evidenceSources.map((source) => source.url).sort()).toEqual(
