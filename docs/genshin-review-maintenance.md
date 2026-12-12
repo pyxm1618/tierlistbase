@@ -47,9 +47,15 @@ Update only the affected section in `decision-guide-data.json` — each mode kee
 - **Stygian Onslaught**: ~42-day cycle closing `03:59` server time on the final day. Maintain 12 distinct characters across 3 bosses, separate-equipment constraints, conditional alternatives for constellation-gated setups, and explicit source attribution.
 - **Event Wishes**: update Phase I / II featured units and `reviewBy` when banners rotate; keep advice conditional on existing roster gaps, owned constellations, weapons/artifacts, and team dependencies.
 
-### 4. Expired / Stale State Handling
+### 4. Expired / Stale & Regional Rollover Handling
 
-`decisionReviewStatus(reviewBy, today)` and `evaluateDecisionSchedule(...)` automatically transition any surface whose conservative UTC `reviewBy` date has been reached into `review-due`, displaying explicit historical/expired banners on the page without taking down still-valid modes (such as an active monthly Imaginarium Theater season during a mid-month patch transition).
+`decisionTransitionStatus({ earliestEndUtc, latestEndUtc }, nowIso)` and `evaluateDecisionSchedule(...)` track exact regional server reset windows (`Asia UTC+8` earliest → `America UTC-5` latest):
+
+- Before `earliestEndUtc`: renders `dated`.
+- Between `earliestEndUtc` and `latestEndUtc`: renders `region-transition` (warning that the earliest region has already closed and players must check their regional timer).
+- At or after `latestEndUtc`: renders `review-due` (`Expired / historical reference`).
+
+Because each surface has its own window, a mid-month global patch maintenance (`2026-12-15T22:00:00Z`) transitions the 7.2 review board without falsely expiring the still-active December Imaginarium Theater season (`2026-12-31T20:00:00Z`–`2027-01-01T09:00:00Z`).
 
 ## Required Verification Gates
 

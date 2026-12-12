@@ -13,6 +13,7 @@ vi.mock("@/modules/genshin-tier-list", () => ({
     version: "7.2",
     checkedAt: "2026-12-12",
     reviewBy: "2026-12-16",
+    reviewByUtc: "2026-12-15T22:00:00Z",
     count: 129,
     assessed: 129,
     provisional: 45,

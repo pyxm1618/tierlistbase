@@ -2,6 +2,7 @@
   "version": "7.2",
   "checkedAt": "2026-12-12",
   "reviewBy": "2026-12-16",
+  "reviewByUtc": "2026-12-15T22:00:00Z",
   "context": "endgame-overall",
   "scope": "122 released non-Traveler entities and seven Traveler combat forms; exclude Wonderland Manekin and unreleased 7.3 units.",
   "catalogSources": [
@@ -883,11 +884,15 @@
       "tier": "A",
       "status": "Mechanics-based editorial",
       "role": "Main DPS",
-      "reason": "Stellar-Conduct enhances his sustained single-target output. C0 still benefits from both interruption protection and healing to maintain HP-dependent damage. Mitya and Sandrone offer different field-time and team constraints.",
-      "strengths": ["Strong Stellar-Conduct", "No Burst requirement in that mode"],
-      "limitations": ["Interruption", "C0 HP management"],
-      "context": "Stellar-Conduct",
-      "investment": "Normal Attack and Skill first; in Stellar teams skip unnecessary Burst/ER investment.",
+      "reason": "Witch's Revelation enhances his sustained single-target Stellar-Conduct output: below 60% HP his special Charged Attack has no cooldown and self-heals on a 2s interval, so pure healers are generally avoided in Stellar-Conduct teams because overhealing prevents <60% HP procs. In non-Stellar teams (where his base A1 has a 5s cooldown), C0 more often wants a healer or stamina-heavy N3C combos to stay above 50% HP.",
+      "strengths": ["Strong Stellar-Conduct", "Self-healing sustains Revelation combos"],
+      "limitations": [
+        "Interruption risk favors shielders over pure healers in Stellar-Conduct",
+        "Consistent healing anti-synergizes with <60% HP special Charged Attack procs in Stellar-Conduct",
+        "Non-Stellar C0 teams still face tighter 50% HP management"
+      ],
+      "context": "Stellar-Conduct / Melt",
+      "investment": "Unlock Witch's Revelation. Prioritize Normal Attack and Skill; skip unnecessary Burst/ER in Stellar-Conduct teams. Pair with shielders rather than pure healers in Stellar-Conduct, and reserve dedicated healers for non-Stellar C0 teams.",
       "url": "https://keqingmains.com/q/wriothesley-quickguide/",
       "additionalUrls": []
     },
@@ -1428,7 +1433,7 @@
       "tier": "C",
       "status": "Provisional",
       "role": "Support",
-      "reason": "Healing and Anemo resistance reduction in one slot are useful for limited rosters; Jean or Xianyun offers stronger distinct team functions. Long rolling sequences also consume field time a dedicated carry may need.",
+      "reason": "Healing and Swirl-triggered elemental resistance reduction via 4pc Viridescent Venerer (not Anemo RES shred) combine into one slot for limited rosters; Jean or Xianyun offers stronger distinct team functions. Long rolling sequences also consume field time a dedicated carry may need.",
       "strengths": ["Healing", "Anemo utility"],
       "limitations": [
         "Burst energy",
@@ -1812,7 +1817,7 @@
       "tier": "B+",
       "status": "Mechanics-based editorial",
       "role": "Sub DPS",
-      "reason": "DEF reduction and C4 multi-target Burst support her Electro role. The updated guide also describes Quickburn with Durin, Fischl and Prune; Lisa is not Hexerei herself. Energy and stationary field constraints remain important.",
+      "reason": "DEF reduction and C4 multi-target Burst support her Electro role. Although Lisa is not Hexerei herself, the 7.2 guide highlights Quickburn teams (pairing a Dendro applier with Durin and Fischl) as well as Overloaded or Aggravate teams using Hexerei teammates such as Durin, Fischl, Prune or Sucrose. Energy and stationary field constraints remain important.",
       "strengths": ["DEF reduction", "C4 multi-target Electro"],
       "limitations": ["Energy", "Stationary Burst"],
       "context": "Aggravate / Quickburn / Electro support",

@@ -10,6 +10,7 @@ import { presentArchivedCharacters } from "../../../src/modules/genshin-tier-lis
 import { GenshinDecisionGuide } from "../../../src/modules/genshin-tier-list/decision-guide";
 import {
   decisionReviewStatus,
+  decisionTransitionStatus,
   evaluateDecisionSchedule,
 } from "../../../src/modules/genshin-tier-list/decision-review-status";
 import type { Character } from "../../../src/modules/genshin-tier-list/characters";
@@ -128,19 +129,38 @@ describe("Genshin dated player decisions and archived evidence", () => {
     expect(data.theater.noUniversalTierNote).toMatch(
       /rather than a universal character tier list/i,
     );
+    expect(data.theater.eligibilityRules.join(" ")).toMatch(/free Trial/i);
+    expect(data.theater.eligibilityRules.join(" ")).toMatch(/cannot borrow an Opening Character/i);
+    expect(data.theater.eligibilityRules.join(" ")).toMatch(/do NOT include free Trials/i);
     expect(data.pulls.decisionFactors.length).toBeGreaterThanOrEqual(4);
   });
 
-  it("handles independent expiry boundaries without retiring active Theater on patch rollover", () => {
-    const checkpoints = {
-      reviewBoard: review.reviewBy,
-      abyss: data.abyss.reviewBy,
-      theater: data.theater.reviewBy,
-      bosses: data.bosses.reviewBy,
-      pulls: data.pulls.reviewBy,
-      comparisons: data.comparisons.reviewBy,
+  it("handles exact regional UTC rollover windows without retiring active Theater on patch rollover", () => {
+    const windows = {
+      reviewBoard: { earliestEndUtc: review.reviewByUtc, latestEndUtc: review.reviewByUtc },
+      abyss: {
+        earliestEndUtc: data.abyss.earliestEndUtc,
+        latestEndUtc: data.abyss.latestEndUtc,
+      },
+      theater: {
+        earliestEndUtc: data.theater.earliestEndUtc,
+        latestEndUtc: data.theater.latestEndUtc,
+      },
+      bosses: {
+        earliestEndUtc: data.bosses.earliestEndUtc,
+        latestEndUtc: data.bosses.latestEndUtc,
+      },
+      pulls: {
+        earliestEndUtc: data.pulls.earliestEndUtc,
+        latestEndUtc: data.pulls.latestEndUtc,
+      },
+      comparisons: {
+        earliestEndUtc: data.comparisons.earliestEndUtc,
+        latestEndUtc: data.comparisons.latestEndUtc,
+      },
     };
-    expect(evaluateDecisionSchedule(checkpoints, "2026-12-14")).toEqual({
+    // Before earliest Asia Stygian close (2026-12-14T19:59:00Z)
+    expect(evaluateDecisionSchedule(windows, "2026-12-14T19:58:59Z")).toEqual({
       reviewBoard: "dated",
       abyss: "dated",
       theater: "dated",
@@ -148,25 +168,55 @@ describe("Genshin dated player decisions and archived evidence", () => {
       pulls: "dated",
       comparisons: "dated",
     });
-    expect(evaluateDecisionSchedule(checkpoints, "2026-12-15")).toEqual({
+    // At Asia Stygian close (2026-12-14T20:00:00Z): Stygian enters region-transition
+    expect(evaluateDecisionSchedule(windows, "2026-12-14T20:00:00Z")).toEqual({
       reviewBoard: "dated",
       abyss: "dated",
+      theater: "dated",
+      bosses: "region-transition",
+      pulls: "dated",
+      comparisons: "dated",
+    });
+    // After America Stygian close & Asia Phase II close (2026-12-15T08:59:00Z)
+    expect(evaluateDecisionSchedule(windows, "2026-12-15T08:59:00Z")).toEqual({
+      reviewBoard: "dated",
+      abyss: "dated",
+      theater: "dated",
+      bosses: "review-due",
+      pulls: "region-transition",
+      comparisons: "dated",
+    });
+    // At Asia Abyss reset (2026-12-15T20:00:00Z)
+    expect(evaluateDecisionSchedule(windows, "2026-12-15T20:00:00Z")).toEqual({
+      reviewBoard: "dated",
+      abyss: "region-transition",
       theater: "dated",
       bosses: "review-due",
       pulls: "review-due",
       comparisons: "dated",
     });
-    expect(evaluateDecisionSchedule(checkpoints, "2026-12-16")).toEqual({
+    // At global 7.3 maintenance start (2026-12-15T22:00:00Z): board expires, Theater stays dated
+    expect(evaluateDecisionSchedule(windows, "2026-12-15T22:00:00Z")).toEqual({
       reviewBoard: "review-due",
-      abyss: "review-due",
+      abyss: "region-transition",
       theater: "dated",
       bosses: "review-due",
       pulls: "review-due",
       comparisons: "review-due",
     });
-    expect(evaluateDecisionSchedule(checkpoints, "2027-01-01").theater).toBe("review-due");
+    // After America Abyss reset (2026-12-16T09:00:00Z): Abyss expired, Theater still dated
+    expect(evaluateDecisionSchedule(windows, "2026-12-16T09:00:00Z").abyss).toBe("review-due");
+    expect(evaluateDecisionSchedule(windows, "2026-12-16T09:00:00Z").theater).toBe("dated");
+    // Asia Theater reset (2026-12-31T20:00:00Z) vs America Theater reset (2027-01-01T09:00:00Z)
+    expect(decisionTransitionStatus(windows.theater, "2026-12-31T20:00:00Z")).toBe(
+      "region-transition",
+    );
+    expect(decisionTransitionStatus(windows.theater, "2027-01-01T09:00:00Z")).toBe("review-due");
 
-    const renderedAtRollover = renderToStaticMarkup(GenshinDecisionGuide({ today: "2026-12-16" }));
+    const renderedAtRollover = renderToStaticMarkup(
+      GenshinDecisionGuide({ nowIso: "2026-12-15T22:00:00Z" }),
+    );
+    expect(renderedAtRollover).toContain("Regional rollover in progress");
     expect(renderedAtRollover).toContain("Expired / historical reference — review required since ");
     expect(renderedAtRollover).toContain("Dated reference — review checkpoint ");
     expect(renderedAtRollover).toContain("2027-01-01");

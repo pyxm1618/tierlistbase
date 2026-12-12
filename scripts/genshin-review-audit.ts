@@ -91,31 +91,50 @@ for (const member of [
 ]) {
   if (!names.has(member)) errors.push("Unknown Theater member: " + member);
 }
-for (const [section, reviewBy] of Object.entries({
-  abyss: decisionGuide.abyss.reviewBy,
-  theater: decisionGuide.theater.reviewBy,
-  bosses: decisionGuide.bosses.reviewBy,
-  pulls: decisionGuide.pulls.reviewBy,
-  comparisons: decisionGuide.comparisons.reviewBy,
+for (const [section, window] of Object.entries({
+  abyss: decisionGuide.abyss,
+  theater: decisionGuide.theater,
+  bosses: decisionGuide.bosses,
+  pulls: decisionGuide.pulls,
+  comparisons: decisionGuide.comparisons,
 })) {
-  if (decisionGuide.reviewedOn >= reviewBy) {
+  if (
+    decisionGuide.reviewedOn >= window.reviewBy ||
+    Date.parse(window.earliestEndUtc) > Date.parse(window.latestEndUtc) ||
+    Date.parse(decisionGuide.reviewedOn + "T00:00:00Z") >= Date.parse(window.earliestEndUtc)
+  ) {
     errors.push("Invalid decision checkpoint: " + section);
   }
 }
 
-const today = new Date().toISOString().slice(0, 10);
+const nowIso = new Date().toISOString();
 const decisionSchedule = evaluateDecisionSchedule(
   {
-    reviewBoard: review.reviewBy,
-    abyss: decisionGuide.abyss.reviewBy,
-    theater: decisionGuide.theater.reviewBy,
-    bosses: decisionGuide.bosses.reviewBy,
-    pulls: decisionGuide.pulls.reviewBy,
-    comparisons: decisionGuide.comparisons.reviewBy,
+    reviewBoard: { earliestEndUtc: review.reviewByUtc, latestEndUtc: review.reviewByUtc },
+    abyss: {
+      earliestEndUtc: decisionGuide.abyss.earliestEndUtc,
+      latestEndUtc: decisionGuide.abyss.latestEndUtc,
+    },
+    theater: {
+      earliestEndUtc: decisionGuide.theater.earliestEndUtc,
+      latestEndUtc: decisionGuide.theater.latestEndUtc,
+    },
+    bosses: {
+      earliestEndUtc: decisionGuide.bosses.earliestEndUtc,
+      latestEndUtc: decisionGuide.bosses.latestEndUtc,
+    },
+    pulls: {
+      earliestEndUtc: decisionGuide.pulls.earliestEndUtc,
+      latestEndUtc: decisionGuide.pulls.latestEndUtc,
+    },
+    comparisons: {
+      earliestEndUtc: decisionGuide.comparisons.earliestEndUtc,
+      latestEndUtc: decisionGuide.comparisons.latestEndUtc,
+    },
   },
-  today,
+  nowIso,
 );
-const reviewDue = decisionSchedule.reviewBoard === "review-due";
+const reviewDue = decisionSchedule.reviewBoard !== "dated";
 const coverageComplete = !counts.Unrated;
 const full = coverageComplete && !counts.Provisional;
 const report = {

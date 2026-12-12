@@ -67,7 +67,7 @@ export default async function GenshinImpactTierListPage() {
     );
   const { data } = result;
   const reviewCharacters = data.version === "7.1" ? buildVersionReview(data.characters) : null;
-  const reviewDue = new Date().toISOString().slice(0, 10) >= versionReview.reviewBy;
+  const reviewDue = new Date().toISOString() >= versionReview.reviewByUtc;
   const reviewLabel = `${versionReview.version} editorial review`;
   const reviewHeading = `Version ${versionReview.version} Editorial Review`;
   const archiveHeading = `Version ${data.version} Archive`;

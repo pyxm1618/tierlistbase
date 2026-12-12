@@ -293,6 +293,8 @@ test("version review separates new grades and Traveler forms from the historical
 
   await page.getByRole("searchbox", { name: "Search characters" }).fill("Traveler");
   await expect(page.locator("[data-character-card]")).toHaveCount(7);
+  await page.getByRole("button", { name: /^Traveler \(Cryo\), Cryo/ }).click();
+  await expect(page.locator('[data-ia-section="character-detail"]')).toContainText("v7.0");
   await page.getByRole("searchbox", { name: "Search characters" }).fill("Mitya");
   const mitya = page.getByRole("button", { name: /^Mitya, Electro/ });
   await expect(mitya).toContainText("Provisional");

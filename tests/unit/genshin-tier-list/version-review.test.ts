@@ -107,5 +107,30 @@ describe("Genshin versioned editorial review", () => {
     expect(mitya?.evaluationStatus).toBe("Provisional");
     expect(mitya?.limitations.join(" ")).toMatch(/Trounce Domains/i);
     expect(mitya?.limitations.join(" ")).toMatch(/7\.3 fix not credited/i);
+
+    // Lisa (A2-01): Quickburn requires Dendro; separate from Prune/Sucrose Hexerei options
+    const lisa = byName.get("Lisa");
+    expect(lisa?.whyThisTier).toMatch(/Quickburn.*Dendro/i);
+    expect(lisa?.whyThisTier).not.toMatch(/Quickburn with Durin, Fischl and Prune/i);
+
+    // Sayu (A2-02): 4pc VV Swirl shred, not Anemo RES shred
+    const sayu = byName.get("Sayu");
+    expect(sayu?.whyThisTier).toMatch(/Viridescent Venerer/i);
+    expect(sayu?.whyThisTier).toMatch(/not Anemo RES shred/i);
+
+    // Traveler forms (A2-03): distinct official release versions per element form
+    expect(byName.get("Traveler (Anemo)")?.officialReleaseVersion).toBe("1.0");
+    expect(byName.get("Traveler (Geo)")?.officialReleaseVersion).toBe("1.0");
+    expect(byName.get("Traveler (Electro)")?.officialReleaseVersion).toBe("2.0");
+    expect(byName.get("Traveler (Dendro)")?.officialReleaseVersion).toBe("3.0");
+    expect(byName.get("Traveler (Hydro)")?.officialReleaseVersion).toBe("4.0");
+    expect(byName.get("Traveler (Pyro)")?.officialReleaseVersion).toBe("5.3");
+    expect(byName.get("Traveler (Cryo)")?.officialReleaseVersion).toBe("7.0");
+
+    // Wriothesley (A2-06): distinguishes Stellar-Conduct <60% HP healer anti-synergy from non-Stellar C0 healing
+    const wrio = byName.get("Wriothesley");
+    expect(wrio?.whyThisTier).toMatch(/below 60% HP/i);
+    expect(wrio?.whyThisTier).toMatch(/pure healers are generally avoided/i);
+    expect(wrio?.whyThisTier).toMatch(/non-Stellar/i);
   });
 });

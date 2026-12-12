@@ -1,5 +1,5 @@
 import data from "./decision-guide-data.json";
-import { decisionReviewStatus } from "./decision-review-status";
+import { decisionTransitionStatus } from "./decision-review-status";
 import styles from "./genshin-tier-list.module.css";
 
 type SourceKey = keyof typeof data.sourceLinks;
@@ -25,32 +25,38 @@ function SourceLinks({ keys }: { keys: readonly string[] }) {
 
 function DateBound({
   reviewBy,
+  earliestEndUtc,
+  latestEndUtc,
   scheduleNote,
-  today,
+  nowIso,
 }: {
   reviewBy: string;
+  earliestEndUtc: string;
+  latestEndUtc: string;
   scheduleNote?: string;
-  today: string;
+  nowIso: string;
 }) {
-  const status = decisionReviewStatus(reviewBy, today);
+  const status = decisionTransitionStatus({ earliestEndUtc, latestEndUtc }, nowIso);
+  const bannerClass = status === "dated" ? styles.reviewDatedBanner : styles.reviewDueBanner;
+  const heading =
+    status === "review-due"
+      ? "Expired / historical reference — review required since "
+      : status === "region-transition"
+        ? "Regional rollover in progress (earliest server closed) — verify in-game timer; checkpoint "
+        : "Dated reference — review checkpoint ";
   return (
-    <div
-      className={status === "review-due" ? styles.reviewDueBanner : styles.reviewDatedBanner}
-      data-review-status={status}
-    >
+    <div className={bannerClass} data-review-status={status}>
       <p className={styles.label}>
-        {status === "review-due"
-          ? "Expired / historical reference — review required since "
-          : "Dated reference — review checkpoint "}
-        <time dateTime={reviewBy}>{reviewBy}</time>
+        {heading}
+        <time dateTime={earliestEndUtc}>{reviewBy}</time>
       </p>
       {scheduleNote && <p className={styles.scheduleNote}>{scheduleNote}</p>}
     </div>
   );
 }
 
-export function GenshinDecisionGuide({ today }: { today?: string } = {}) {
-  const currentDate = today ?? new Date().toISOString().slice(0, 10);
+export function GenshinDecisionGuide({ nowIso }: { nowIso?: string } = {}) {
+  const currentIso = nowIso ?? new Date().toISOString();
   return (
     <section
       className={`${styles.editorialPanel} ${styles.decisionGuide}`}
@@ -82,8 +88,10 @@ export function GenshinDecisionGuide({ today }: { today?: string } = {}) {
           <h3>{data.abyss.title}</h3>
           <DateBound
             reviewBy={data.abyss.reviewBy}
+            earliestEndUtc={data.abyss.earliestEndUtc}
+            latestEndUtc={data.abyss.latestEndUtc}
             scheduleNote={data.abyss.scheduleNote}
-            today={currentDate}
+            nowIso={currentIso}
           />
           <p>{data.abyss.description}</p>
           {data.abyss.reportedTeams.map((team) => (
@@ -100,8 +108,10 @@ export function GenshinDecisionGuide({ today }: { today?: string } = {}) {
           <h3>{data.theater.title}</h3>
           <DateBound
             reviewBy={data.theater.reviewBy}
+            earliestEndUtc={data.theater.earliestEndUtc}
+            latestEndUtc={data.theater.latestEndUtc}
             scheduleNote={data.theater.scheduleNote}
-            today={currentDate}
+            nowIso={currentIso}
           />
           <p>
             <strong>Roster &amp; eligibility focus:</strong> {data.theater.noUniversalTierNote}
@@ -111,10 +121,11 @@ export function GenshinDecisionGuide({ today }: { today?: string } = {}) {
               <strong>Required elements:</strong> {data.theater.elements.join(", ")}
             </li>
             <li>
-              <strong>Opening characters (6):</strong> {data.theater.openingCharacters.join(", ")}
+              <strong>Opening characters (6, free trial available):</strong>{" "}
+              {data.theater.openingCharacters.join(", ")}
             </li>
             <li>
-              <strong>Special guests (4):</strong> {data.theater.specialGuests.join(", ")}
+              <strong>Special guests (4, no trial):</strong> {data.theater.specialGuests.join(", ")}
             </li>
             <li>
               <strong>Minimum Lv. 70+ roster:</strong>{" "}
@@ -122,6 +133,9 @@ export function GenshinDecisionGuide({ today }: { today?: string } = {}) {
                 .map((req) => `${req.difficulty} ${req.minimumEligible}+`)
                 .join(" · ")}
             </li>
+            {data.theater.eligibilityRules.map((rule) => (
+              <li key={rule}>{rule}</li>
+            ))}
           </ul>
           <p>{data.theater.description}</p>
           <SourceLinks keys={data.theater.sources} />
@@ -130,8 +144,10 @@ export function GenshinDecisionGuide({ today }: { today?: string } = {}) {
       <h3>{data.bosses.title}</h3>
       <DateBound
         reviewBy={data.bosses.reviewBy}
+        earliestEndUtc={data.bosses.earliestEndUtc}
+        latestEndUtc={data.bosses.latestEndUtc}
         scheduleNote={data.bosses.scheduleNote}
-        today={currentDate}
+        nowIso={currentIso}
       />
       <p>
         An illustrative allocation of three non-overlapping teams with separate equipment.{" "}
@@ -164,8 +180,10 @@ export function GenshinDecisionGuide({ today }: { today?: string } = {}) {
       <h3>{data.comparisons.title}</h3>
       <DateBound
         reviewBy={data.comparisons.reviewBy}
+        earliestEndUtc={data.comparisons.earliestEndUtc}
+        latestEndUtc={data.comparisons.latestEndUtc}
         scheduleNote={data.comparisons.scheduleNote}
-        today={currentDate}
+        nowIso={currentIso}
       />
       <p>{data.comparisons.assumptions}</p>
       <p>
@@ -193,8 +211,10 @@ export function GenshinDecisionGuide({ today }: { today?: string } = {}) {
       <h3>{data.pulls.title}</h3>
       <DateBound
         reviewBy={data.pulls.reviewBy}
+        earliestEndUtc={data.pulls.earliestEndUtc}
+        latestEndUtc={data.pulls.latestEndUtc}
         scheduleNote={data.pulls.scheduleNote}
-        today={currentDate}
+        nowIso={currentIso}
       />
       <p>{data.pulls.note}</p>
       <ul className={styles.decisionBullets}>

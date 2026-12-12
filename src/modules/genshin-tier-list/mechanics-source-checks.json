@@ -73,7 +73,7 @@
       "name": "Lisa",
       "sourceVersion": "7.2",
       "url": "https://keqingmains.com/q/lisa-quickguide/",
-      "scope": "7.2 guide: Quickburn team context, faction distinction and investment."
+      "scope": "7.2 guide: Quickburn (with Dendro + Durin/Fischl), separate Overloaded/Aggravate Hexerei teammate options (Durin, Fischl, Prune, Sucrose), non-Hexerei status, and investment."
     },
     {
       "name": "Aino",
@@ -295,7 +295,7 @@
       "name": "Wriothesley",
       "sourceVersion": "7.0",
       "url": "https://keqingmains.com/q/wriothesley-quickguide/",
-      "scope": "C0 sustain and shield requirements; Burst can be skipped in Stellar teams."
+      "scope": "Revelation <60% HP Charged Attack self-healing and anti-synergy with pure healers in Stellar-Conduct versus non-Stellar C0 healing needs; Burst skippable in Stellar teams."
     },
     {
       "name": "Nahida",
@@ -649,7 +649,7 @@
       "name": "Sayu",
       "sourceVersion": "4.0",
       "url": "https://keqingmains.com/q/sayu-quickguide/",
-      "scope": "Off-field Burst healer versus rolling Skill driver; reaction damage benefits from level 90. This source supports the described mechanics, not the 7.2 comparative grade."
+      "scope": "Off-field Burst healer with 4pc Viridescent Venerer Swirl shred (not Anemo RES shred) versus rolling Skill driver; reaction damage benefits from level 90. This source supports the described mechanics, not the 7.2 comparative grade."
     },
     {
       "name": "Yoimiya",

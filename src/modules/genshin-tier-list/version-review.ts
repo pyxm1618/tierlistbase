@@ -5,10 +5,21 @@ import mechanicsChecks from "./mechanics-source-checks.json";
 type ReviewStatus = NonNullable<Character["evaluationStatus"]>;
 type ReviewPackage = typeof review;
 
+const travelerFormReleaseVersions: Record<string, string> = {
+  Anemo: "1.0",
+  Geo: "1.0",
+  Electro: "2.0",
+  Dendro: "3.0",
+  Hydro: "4.0",
+  Pyro: "5.3",
+  Cryo: "7.0",
+};
+
 export const versionReview = {
   version: review.version,
   checkedAt: review.checkedAt,
   reviewBy: review.reviewBy,
+  reviewByUtc: review.reviewByUtc,
   count: review.roster.length,
   assessed: review.assessments.length,
   provisional: review.assessments.filter((item) => item.status === "Provisional").length,
@@ -46,7 +57,10 @@ export function buildVersionReview(
       element,
       rarity,
       weapon: existing?.weapon ?? added!.weapon,
-      officialReleaseVersion: existing?.officialReleaseVersion ?? added!.releaseVersion,
+      officialReleaseVersion:
+        (form ? travelerFormReleaseVersions[element] : undefined) ??
+        existing?.officialReleaseVersion ??
+        added!.releaseVersion,
       officialUrl: existing?.officialUrl ?? added!.officialUrl,
       avatar: existing?.avatar ?? null,
       primaryRole,
