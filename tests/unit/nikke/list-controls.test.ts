@@ -4,7 +4,7 @@ import { characters, type ModeKey } from "@/modules/nikke-tier-list/data";
 import { matchesBurstType, sortCharacters } from "@/modules/nikke-tier-list/list-controls";
 
 const modes: ModeKey[] = ["campaign", "boss", "pvp"];
-const tiers = ["SSS", "SS", "S", "A", "B", "C", "D"];
+const tiers = ["SSS", "SS", "S", "A", "B", "C", "D", "E", "F", "NR"];
 
 function tierOrderedNames(mode: ModeKey): string[] {
   return tiers.flatMap((tier) =>
@@ -69,8 +69,8 @@ describe("NIKKE recorded Burst stage filtering", () => {
     expect(matchesBurstType("Unknown", "Burst I")).toBe(false);
 
     const rapi = characters.find((character) => character.name === "Rapi: Red Hood")!;
-    expect(rapi.burst).toBe("Burst III");
-    expect(matchesBurstType(rapi.burst, "Burst I")).toBe(false);
+    expect(rapi.burst).toBe("Burst I/III");
+    expect(matchesBurstType(rapi.burst, "Burst I")).toBe(true);
     expect(matchesBurstType(rapi.burst, "Burst II")).toBe(false);
   });
 });

@@ -1,9 +1,11 @@
 import rawData from "../../../nikke-real-data.json";
 
+import { burstMechanics, catalogAdditions } from "./stage4b-data";
+
 import { snapshot, snapshotDate, snapshotPhase, snapshotVersion } from "./snapshot-metadata";
 
 export type ModeKey = "campaign" | "boss" | "pvp";
-export type Rating = "SSS" | "SS" | "S" | "A" | "B" | "C" | "D";
+export type Rating = "SSS" | "SS" | "S" | "A" | "B" | "C" | "D" | "E" | "F" | "NR";
 
 export type Character = {
   slug: string;
@@ -18,6 +20,12 @@ export type Character = {
   availability: string;
   favoriteItem: boolean;
   ratings: Record<ModeKey, Rating>;
+  rankingStatus: "Historical" | "Unrated";
+  newCatalogEntry: boolean;
+  acquisition: string | null;
+  burstNote: string | null;
+  sources: readonly string[];
+  roles: readonly string[];
   newPlayer: string;
   investment: string;
   summary: string;
@@ -38,11 +46,11 @@ export type Character = {
   cubeRecommendation: string[];
 };
 
-export const characters: Character[] = rawData.characters.map((character) => ({
+const historicalCharacters: Character[] = rawData.characters.map((character) => ({
   slug: character.slug,
   name: character.name,
   rarity: character.rarity as Character["rarity"],
-  burst: character.burstType,
+  burst: character.name === "Rapi: Red Hood" ? "Burst I/III" : character.burstType,
   cooldown: character.burstCooldown as Character["cooldown"],
   element: character.element as Character["element"],
   weapon: character.weapon as Character["weapon"],
@@ -51,17 +59,24 @@ export const characters: Character[] = rawData.characters.map((character) => ({
   availability: character.availability,
   favoriteItem: character.hasFavoriteItem,
   ratings: {
-    campaign: character.campaignTier as Rating,
-    boss: character.bossTier as Rating,
-    pvp: character.pvpTier as Rating,
+    campaign: character.rawPrimaryTiers.story as Rating,
+    boss: character.rawPrimaryTiers.boss as Rating,
+    pvp: character.rawPrimaryTiers.pvp as Rating,
   },
+  rankingStatus: "Historical",
+  newCatalogEntry: false,
+  acquisition: null,
+  burstNote: burstMechanics[character.name]?.note ?? null,
+  sources: burstMechanics[character.name] ? [burstMechanics[character.name]!.source] : [],
+  roles: [],
   newPlayer: character.newPlayerValue,
   investment: character.investment,
   summary: character.summary,
-  strengths: character.strengths,
-  weaknesses: character.weaknesses,
-  whyThisTier: character.whyThisTier,
-  dependencies: character.dependencies,
+  strengths: character.strengths.filter((value) => !value.includes("Favorite Item activation")),
+  weaknesses: character.weaknesses.filter((value) => !value.includes("Favorite Item phase")),
+
+  whyThisTier: null,
+  dependencies: character.dependencies.filter((dependency) => dependency !== "Favorite Item Phase 3"),
   bestUse: character.bestUse,
   corePartners: character.corePartners,
   alternatives: character.alternatives,
@@ -70,29 +85,76 @@ export const characters: Character[] = rawData.characters.map((character) => ({
   cubeRecommendation: character.cubeRecommendation,
 }));
 
+export const characters: Character[] = [
+  ...historicalCharacters,
+  ...catalogAdditions.map(
+    (entry): Character => ({
+      slug: entry.slug,
+      name: entry.name,
+      rarity: "SSR",
+      burst: entry.burst,
+      cooldown: entry.cooldown,
+      element: entry.element,
+      weapon: entry.weapon,
+      classType: entry.classType,
+      manufacturer: entry.manufacturer,
+      availability: entry.availability,
+      favoriteItem: false,
+      ratings: { campaign: "NR", boss: "NR", pvp: "NR" },
+      rankingStatus: "Unrated",
+      newCatalogEntry: true,
+      acquisition: entry.acquisition,
+      burstNote: entry.burstNote,
+      sources: entry.sources,
+      roles: entry.roles,
+      newPlayer: "Unreviewed",
+      investment: "Unreviewed",
+      summary: entry.summary,
+      strengths: [],
+      weaknesses: [],
+      whyThisTier: null,
+      dependencies: [],
+      bestUse: null,
+      corePartners: [],
+      alternatives: [],
+      skillInvestment: null,
+      overloadGearPriority: [],
+      cubeRecommendation: [],
+    }),
+  ),
+];
+
+function highestHistoricalExamples(mode: ModeKey) {
+  return historicalCharacters
+    .filter((character) => character.ratings[mode] === "SSS")
+    .map((character) => character.name)
+    .sort((a, b) => a.localeCompare(b))
+    .slice(0, 5);
+}
+
 export const quickPicks = [
   {
-    title: "Best Campaign Characters",
-    names: rawData.quickPicks.bestCampaignCharacters,
+    title: "Campaign: historical SSS examples",
+    names: highestHistoricalExamples("campaign"),
     tone: "red",
   },
   {
-    title: "Best Boss Characters",
-    names: rawData.quickPicks.bestBossCharacters,
+    title: "Boss: historical SSS examples",
+    names: highestHistoricalExamples("boss"),
     tone: "purple",
   },
   {
-    title: "Best PvP Characters",
-    names: rawData.quickPicks.bestPvPCharacters,
+    title: "PvP: historical SSS examples",
+    names: highestHistoricalExamples("pvp"),
     tone: "blue",
   },
   {
-    title: "Best New Player Picks",
+    title: "Historical new-player examples",
     names: rawData.quickPicks.bestNewPlayerPicks,
     tone: "green",
   },
   {
-    title: "Best Reroll Targets",
+    title: "Historical reroll examples (not tutorial eligibility)",
     names: rawData.quickPicks.bestRerollTargets,
     tone: "orange",
   },
@@ -101,6 +163,6 @@ export const quickPicks = [
 export const recommendedTeams = rawData.recommendedTeams;
 export const rerollTargets = rawData.reroll.rerollTargets;
 export const wishlistData = rawData.wishlist;
-export const currentBanner = rawData.currentBanners[0]!;
+export const historicalBanner = rawData.currentBanners[0]!;
 export { snapshot, snapshotDate, snapshotPhase, snapshotVersion };
 export const sourceSummary = rawData.initialBaseline.sources;

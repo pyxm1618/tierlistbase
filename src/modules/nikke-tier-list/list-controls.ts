@@ -8,6 +8,9 @@ const ratingScore: Record<Rating, number> = {
   B: 3,
   C: 2,
   D: 1,
+  E: 0,
+  F: -1,
+  NR: -2,
 };
 
 export function sortCharacters(

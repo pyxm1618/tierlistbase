@@ -1,0 +1,322 @@
+// Content facts and editorial evidence are deliberately independent of the October ranking archive.
+// The update date describes the catalog and recruitment schedule, never a new tier-list version.
+export const catalogObservedOn = "2026-12-12";
+export const catalogContentUpdate = "December 3 winter update / December 10 release";
+export const catalogSources = {
+  anniversary:
+    "https://press.levelinfinite.com/THE-BATTLE-FOR-HUMANITYS-FUTURE-ESCALATES-AS-GODDESS-OF-VICTORY-NIKKE-",
+  anniversaryRules: "https://nikke.gg/october-29-patch-notes/",
+  winter:
+    "https://press.levelinfinite.com/en-US/HAVE-YOURSELF-A-NIKKE-LITTLE-CHRISTMAS---GODDESS-OF-VICTORY-NIKKE-UNWR",
+  winterRules: "https://nikke.gg/december-3-patch-notes/",
+  catalog: "https://enikk.app/characters",
+  sdk: "https://github.com/Sancti0n/nikke-utils/blob/71cdf67cdfc30d98e0f18be6f3d5c34e0642216d/src/data/characters.js",
+} as const;
+
+type Addition = {
+  slug: string;
+  name: string;
+  releasedOn: string;
+  burst: string;
+  cooldown: "20s" | "40s";
+  element: "Fire" | "Wind" | "Iron";
+  weapon: "AR" | "MG" | "RL" | "SR";
+  classType: "Attacker" | "Supporter";
+  manufacturer: "Pilgrim" | "Elysion" | "Tetra";
+  availability: "Standard" | "Limited" | "Event / Welfare";
+  acquisition: string;
+  summary: string;
+  burstNote: string;
+  roles: readonly string[];
+  sources: readonly string[];
+};
+
+export const catalogAdditions: readonly Addition[] = [
+  {
+    slug: "marian-queen",
+    name: "Marian: Queen",
+    releasedOn: "2026-10-29",
+    burst: "Burst III",
+    cooldown: "40s",
+    element: "Fire",
+    weapon: "MG",
+    classType: "Attacker",
+    manufacturer: "Pilgrim",
+    availability: "Standard",
+    acquisition: "Ordinary Recruit and molds from December 3; not the tutorial pool.",
+    summary: "Fire damage dealer with multi-target attacks. Consider her for fire-weak waves and raids.",
+    burstNote: "Alternate her 40s Burst III with a second damage dealer.",
+    roles: ["Damage", "Wave clear"],
+    sources: [
+      catalogSources.sdk,
+      catalogSources.anniversary,
+      catalogSources.winterRules,
+      "https://nikke.gg/4th-anniversary-livestream-summary/",
+    ],
+  },
+  {
+    slug: "rapunzel-sanctuary",
+    name: "Rapunzel: Sanctuary",
+    releasedOn: "2026-10-29",
+    burst: "Burst II",
+    cooldown: "20s",
+    element: "Fire",
+    weapon: "RL",
+    classType: "Supporter",
+    manufacturer: "Pilgrim",
+    availability: "Event / Welfare",
+    acquisition:
+      "Anniversary distribution ended November 19. Spare bodies are not a way to acquire the first copy.",
+    summary: "Provides healing and shields, with additional support for allies in Into the Fray.",
+    burstNote:
+      "A once-per-battle mass revive requires at least three incapacitated allies; that activation adds 40s to the cooldown.",
+    roles: ["Healing", "Shield", "Buff"],
+    sources: [
+      catalogSources.sdk,
+      catalogSources.anniversaryRules,
+      "https://nikke.gg/characters/rapunzel-sanctuary/",
+    ],
+  },
+  {
+    slug: "scarlet-goddeath",
+    name: "Scarlet: Goddeath",
+    releasedOn: "2026-11-05",
+    burst: "Burst III",
+    cooldown: "40s",
+    element: "Fire",
+    weapon: "AR",
+    classType: "Attacker",
+    manufacturer: "Pilgrim",
+    availability: "Standard",
+    acquisition: "Ordinary Recruit and molds from December 3; not the tutorial pool.",
+    summary: "Fire attacker with piercing normal attacks and a stronger Burst damage window.",
+    burstNote: "Pierce benefits depend on target geometry; alternate Burst III for repeated cycles.",
+    roles: ["Damage", "Pierce"],
+    sources: [
+      catalogSources.sdk,
+      catalogSources.anniversary,
+      catalogSources.winterRules,
+      "https://nikke.gg/characters/scarlet-goddeath/",
+    ],
+  },
+  {
+    slug: "sky",
+    name: "Sky",
+    releasedOn: "2026-11-19",
+    burst: "Burst I",
+    cooldown: "40s",
+    element: "Iron",
+    weapon: "SR",
+    classType: "Supporter",
+    manufacturer: "Elysion",
+    availability: "Standard",
+    acquisition: "Ordinary Recruit, Social Point Recruit and molds from December 3; not the tutorial pool.",
+    summary: "Iron support for piercing attacks. A 40s Burst I requires cooldown planning.",
+    burstNote: "Do not assume a solo 40s Burst I can sustain a 20s rotation.",
+    roles: ["Buff", "Pierce"],
+    sources: [
+      catalogSources.winterRules,
+      "https://nikkehub.com/en/nikkes/sky",
+      "https://nikke.gg/characters/sky/",
+    ],
+  },
+  {
+    slug: "bready-santa-stollen",
+    name: "Bready: Santa Stollen",
+    releasedOn: "2026-12-03",
+    burst: "Burst II",
+    cooldown: "20s",
+    element: "Wind",
+    weapon: "SR",
+    classType: "Attacker",
+    manufacturer: "Tetra",
+    availability: "Limited",
+    acquisition: "Winter limited recruitment; check the dated schedule below.",
+    summary: "Wind attacker with HP-dependent gifts that provide offensive support or healing.",
+    burstNote:
+      "At maximum Gingerbread Cookies, her Burst repeats stage II; bring another stage II unit if using that activation.",
+    roles: ["Damage", "Healing", "Buff"],
+    sources: [
+      catalogSources.winter,
+      catalogSources.winterRules,
+      "https://nikke.gg/characters/bready-santa-stollen",
+      "https://nikkehub.com/en/nikkes/bready-santa-stollen",
+    ],
+  },
+  {
+    slug: "quiry-blind-rudolph",
+    name: "Quiry: Blind Rudolph",
+    releasedOn: "2026-12-10",
+    burst: "Burst III",
+    cooldown: "40s",
+    element: "Wind",
+    weapon: "MG",
+    classType: "Attacker",
+    manufacturer: "Elysion",
+    availability: "Limited",
+    acquisition: "Winter limited recruitment; check the dated schedule below.",
+    summary: "Wind damage dealer whose combat state changes when the stage target appears.",
+    burstNote:
+      "Her stronger critical state depends on the stage target and Burst activation; do not assume it is active throughout every wave.",
+    roles: ["Damage"],
+    sources: [
+      catalogSources.winter,
+      catalogSources.winterRules,
+      "https://nikke.gg/characters/quiry-blind-rudolph",
+      "https://nikkehub.com/en/nikkes/quiry-blind-rudolph",
+    ],
+  },
+];
+
+export const burstMechanics: Record<string, { note: string; source: string }> = {
+  "Red Hood": {
+    note: "All three stages share a cooldown; the stage I and II resets each activate once per battle. Plan later cycles with separate stage I and II units.",
+    source: "https://nikke.gg/characters/red-hood/",
+  },
+  "Rapi: Red Hood": {
+    note: "Stage I is conditional on the absence of another stage I ally; stage III otherwise. Her stage I activation reduces her own nominal 40s cooldown.",
+    source: "https://www.prydwen.gg/nikke/characters/rapi-red-hood/",
+  },
+  Tia: {
+    note: "Her Burst repeats stage I. Bring an advancing stage I unit and account for the cover-repair cooldown reduction.",
+    source: "https://nikke.gg/characters/tia/",
+  },
+  Blanc: {
+    note: "Nominal 60s. After Full Burst ends with a living squad 777 ally, her cooldown is reduced. Otherwise provide another stage II option.",
+    source: "https://nikke.gg/characterguides/blanc/",
+  },
+};
+
+export type Banner = {
+  character: string;
+  opens: string;
+  closes: string;
+  rerun: boolean;
+  source: string;
+};
+
+// The December 3 opening uses the announced maintenance end, not an exact observed server unlock.
+// All close boundaries are exclusive; UTC+9 is explicit to prevent local-time drift.
+export const winterBanners: readonly Banner[] = [
+  {
+    character: "Bready: Santa Stollen",
+    opens: "2026-12-03T18:00:00+09:00",
+    closes: "2026-12-24T05:00:00+09:00",
+    rerun: false,
+    source: catalogSources.winterRules,
+  },
+  {
+    character: "Quiry: Blind Rudolph",
+    opens: "2026-12-10T05:00:00+09:00",
+    closes: "2027-01-01T00:00:00+09:00",
+    rerun: false,
+    source: catalogSources.winterRules,
+  },
+  {
+    character: "Diesel: Winter Sweets",
+    opens: "2026-12-03T18:00:00+09:00",
+    closes: "2026-12-24T05:00:00+09:00",
+    rerun: true,
+    source: catalogSources.winterRules,
+  },
+  {
+    character: "Brid: Silent Track",
+    opens: "2026-12-03T18:00:00+09:00",
+    closes: "2026-12-24T05:00:00+09:00",
+    rerun: true,
+    source: catalogSources.winterRules,
+  },
+];
+
+export function bannerStatus(banner: Banner, now: number) {
+  const opens = Date.parse(banner.opens);
+  const closes = Date.parse(banner.closes);
+  if (!Number.isFinite(opens) || !Number.isFinite(closes) || closes <= opens) return "Unverified";
+  if (now < opens) return "Scheduled";
+  if (now >= closes) return "Ended";
+  return "Within announced window";
+}
+
+export const decisionEvidence: Record<
+  string,
+  Partial<Record<"campaign" | "boss" | "pvp", { note: string; source: string; observedOn: string }>>
+> = {
+  Crown: {
+    campaign: {
+      note: "A shield and offensive support core appears in recorded low-power Hard clears across stages. It is a credible team-building candidate, not proof of an isolated rank.",
+      source: "https://enikk.app/campaign/26-27",
+      observedOn: catalogObservedOn,
+    },
+  },
+  "Rapi: Red Hood": {
+    campaign: {
+      note: "Observed in low-power Hard 26-27 clears; use stage III when another stage I is present. Clear records do not isolate her damage or support contribution.",
+      source: "https://enikk.app/campaign/26-27",
+      observedOn: catalogObservedOn,
+    },
+    boss: {
+      note: "A published Season 43 player report uses her alongside Marian. The result is team-specific and depends on reload and Burst timing.",
+      source: "https://note.com/shiro_gov/n/nea61a6aec590",
+      observedOn: catalogObservedOn,
+    },
+  },
+  "Marian: Queen": {
+    campaign: {
+      note: "Recorded on successful low-power Hard 13-13 teams. Consider fire damage and wave layout rather than assuming a universal ranking.",
+      source: "https://enikk.app/campaign/13-13",
+      observedOn: catalogObservedOn,
+    },
+    boss: {
+      note: "A Season 43 player report documents a successful fire team built around Marian and Rapi. This is one player's result, not a controlled roster-wide comparison.",
+      source: "https://note.com/shiro_gov/n/nea61a6aec590",
+      observedOn: catalogObservedOn,
+    },
+  },
+  "Scarlet: Goddeath": {
+    campaign: {
+      note: "Observed in successful Hard 13-13 clears. Pierce and fire advantage are relevant, but the records do not establish a standalone grade.",
+      source: "https://enikk.app/campaign/13-13",
+      observedOn: catalogObservedOn,
+    },
+    boss: {
+      note: "A Season 43 player report includes her among the fire attack options. Evaluate parts, element and teammates for the particular boss.",
+      source: "https://note.com/shiro_gov/n/nea61a6aec590",
+      observedOn: catalogObservedOn,
+    },
+  },
+  Liter: {
+    campaign: {
+      note: "Observed on a recorded low-power Hard 13-13 clear. Use as a stage I cooldown support when the account needs a stable cycle.",
+      source: "https://enikk.app/campaign/13-13",
+      observedOn: catalogObservedOn,
+    },
+  },
+  "Rapunzel: Sanctuary": {
+    campaign: {
+      note: "Appears with Marian and Scarlet in recorded Hard 13-13 lineups. Her Into the Fray support is conditional; the revive can interrupt a planned repeat cycle.",
+      source: "https://enikk.app/campaign/13-13",
+      observedOn: catalogObservedOn,
+    },
+  },
+};
+
+export const lineupGuidance: Record<string, string> = {
+  "Crown-Naga Meta Core":
+    "Mixed manufacturers: story and general Tribe Tower only, not a manufacturer tower. Liter supplies stage I; keep Crown for stage II and alternate Red Hood and Modernia when required.",
+  "Bunnies Classic Core":
+    "Blanc needs a living squad 777 ally when Full Burst ends for her cooldown reduction. Keep Noir or another verified 777 partner; without one, use another stage II option and reassess sustain.",
+  "Tia-Naga Schoolgirls Core":
+    "Tia repeats stage I, so Liter must advance it. Naga benefits from shields and cover interactions; replacing Tia with a generic stage I loses that synergy.",
+  "Electric Hypercarry":
+    "Use for electric-weak targets where Cinderella fits. This is one raid squad; it overlaps the other raid example and cannot be assigned to both in the same five-team run.",
+  "Pierce Boss Buster":
+    "Alice and Maxwell benefit from appropriate piercing targets and investment. This example shares Liter, Crown and Naga with Electric Hypercarry; allocate them to only one Solo Raid squad.",
+  "Burst Rush (速充核爆)":
+    "Arena is matchup- and position-dependent. Select an advancing stage I and stage II and plan first Burst III; do not infer wins from a nominal cooldown or a PvE grade.",
+  "Stall & Protect (无敌保核)":
+    "Defensive option rather than a guaranteed counter. Noah and Jackal overlap other examples; Special Arena squads must not reuse a character.",
+};
+
+export const recruitGuideSource = "https://www.prydwen.gg/nikke/guides/reroll";
+export const progressionGuideSource =
+  "https://www.invenglobal.com/articles/29108/from-levels-to-favorite-items-a-growth-guide-for-beginner-commanders-in-nikke";
