@@ -1,1 +1,1049 @@
-[]
+[
+  {
+    "schemaVersion": 2,
+    "scopeLabel": "Level 55-60 Core Dungeons · Standard",
+    "source": "Forever Logs",
+    "sourceUrl": "https://foreverlogs.gg/",
+    "levelCap": 60,
+    "mode": "dungeon",
+    "role": "dps",
+    "metric": "avg_dps",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "checkedAt": "2026-12-12T07:24:26.281Z",
+    "capturedAt": "2026-12-12T07:24:30.369Z",
+    "officialSourceUrl": "https://worldofwarcraft.blizzard.com/en-us/news/24301455",
+    "scopeReason": "Core Level 55-60 endgame dungeons in Forever Logs Phase 2 (Blackmaw Hold and Shaper's Terrace are not yet listed in Phase 2 locations); excludes low-level instances and non-standard shield-DPS tags (Justicar, Gladiator).",
+    "locationKind": "dungeon",
+    "locations": [
+      "Lower Blackrock Spire",
+      "Scholomance",
+      "Stratholme - Living",
+      "Stratholme - Undead",
+      "Upper Blackrock Spire"
+    ],
+    "minCoverageRequired": 3,
+    "excludedSpecs": ["Paladin::Justicar", "Warrior::Gladiator"],
+    "timeWindow": "phase-aggregate",
+    "rows": [
+      {
+        "spec": "Shaman::Elemental",
+        "coverage": 5,
+        "sampleCount": 316,
+        "index": 122.1,
+        "tier": "S",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Warlock::Destruction",
+        "coverage": 4,
+        "sampleCount": 159,
+        "index": 118.9,
+        "tier": "A",
+        "coverageStatus": "partial",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Hunter::Marksmanship",
+        "coverage": 5,
+        "sampleCount": 463,
+        "index": 111.9,
+        "tier": "A",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Hunter::Beast Mastery",
+        "coverage": 5,
+        "sampleCount": 333,
+        "index": 110.9,
+        "tier": "A",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Rogue::Assassination",
+        "coverage": 5,
+        "sampleCount": 423,
+        "index": 105.5,
+        "tier": "A",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Priest::Shadow",
+        "coverage": 5,
+        "sampleCount": 299,
+        "index": 104.3,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Mage::Arcane",
+        "coverage": 5,
+        "sampleCount": 383,
+        "index": 104.2,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Druid::Balance",
+        "coverage": 4,
+        "sampleCount": 220,
+        "index": 103.5,
+        "tier": "B",
+        "coverageStatus": "partial",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Warlock::Demonology",
+        "coverage": 5,
+        "sampleCount": 220,
+        "index": 100.4,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Warlock::Affliction",
+        "coverage": 5,
+        "sampleCount": 618,
+        "index": 99.9,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Rogue::Combat",
+        "coverage": 5,
+        "sampleCount": 715,
+        "index": 99.7,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Warrior::Fury",
+        "coverage": 4,
+        "sampleCount": 363,
+        "index": 92.8,
+        "tier": "B",
+        "coverageStatus": "partial",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Hunter::Survival",
+        "coverage": 5,
+        "sampleCount": 132,
+        "index": 90.9,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Shaman::Enhancement",
+        "coverage": 5,
+        "sampleCount": 560,
+        "index": 87.9,
+        "tier": "C",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Paladin::Retribution",
+        "coverage": 5,
+        "sampleCount": 588,
+        "index": 86.7,
+        "tier": "C",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Mage::Frost",
+        "coverage": 5,
+        "sampleCount": 476,
+        "index": 82.3,
+        "tier": "C",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Mage::Fire",
+        "coverage": 3,
+        "sampleCount": 45,
+        "index": 78.8,
+        "tier": "C",
+        "coverageStatus": "partial",
+        "confidence": "low",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Druid::Feral Combat",
+        "coverage": 5,
+        "sampleCount": 229,
+        "index": 74.1,
+        "tier": "C",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Rogue::Subtlety",
+        "coverage": 2,
+        "sampleCount": 56,
+        "index": null,
+        "tier": "Pending",
+        "coverageStatus": "insufficient",
+        "confidence": "insufficient",
+        "evaluationType": "pending"
+      },
+      {
+        "spec": "Warrior::Arms",
+        "coverage": 2,
+        "sampleCount": 28,
+        "index": null,
+        "tier": "Pending",
+        "coverageStatus": "insufficient",
+        "confidence": "insufficient",
+        "evaluationType": "pending"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "scopeLabel": "Level 55-60 Core Dungeons · Descriptive DTPS",
+    "source": "Forever Logs",
+    "sourceUrl": "https://foreverlogs.gg/",
+    "levelCap": 60,
+    "mode": "dungeon",
+    "role": "tank",
+    "metric": "avg_dtps",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "checkedAt": "2026-12-12T07:24:26.281Z",
+    "capturedAt": "2026-12-12T07:24:34.130Z",
+    "officialSourceUrl": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-10-2026",
+    "scopeReason": "Three standard Tank specs across five core Level 55-60 dungeons. DTPS is a descriptive intake metric only and must be read alongside survival, threat, cooldowns and control.",
+    "locationKind": "dungeon",
+    "locations": [
+      "Lower Blackrock Spire",
+      "Scholomance",
+      "Stratholme - Living",
+      "Stratholme - Undead",
+      "Upper Blackrock Spire"
+    ],
+    "minCoverageRequired": 3,
+    "excludedSpecs": [],
+    "timeWindow": "phase-aggregate",
+    "rows": [
+      {
+        "spec": "Druid::Guardian",
+        "coverage": 5,
+        "sampleCount": 421,
+        "index": 118.8,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      },
+      {
+        "spec": "Paladin::Protection",
+        "coverage": 5,
+        "sampleCount": 730,
+        "index": 92,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      },
+      {
+        "spec": "Warrior::Protection",
+        "coverage": 5,
+        "sampleCount": 692,
+        "index": 98.7,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "scopeLabel": "Level 55-60 Core Dungeons · Descriptive HPS",
+    "source": "Forever Logs",
+    "sourceUrl": "https://foreverlogs.gg/",
+    "levelCap": 60,
+    "mode": "dungeon",
+    "role": "healer",
+    "metric": "avg_hps",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "checkedAt": "2026-12-12T07:24:26.281Z",
+    "capturedAt": "2026-12-12T07:24:39.683Z",
+    "officialSourceUrl": "https://worldofwarcraft.blizzard.com/en-us/news/24301455",
+    "scopeReason": "Five standard Healer specs across five core Level 55-60 dungeons (non-healer specs excluded from avg_hps). HPS is descriptive only and excludes shields, dispels and mana utility.",
+    "locationKind": "dungeon",
+    "locations": [
+      "Lower Blackrock Spire",
+      "Scholomance",
+      "Stratholme - Living",
+      "Stratholme - Undead",
+      "Upper Blackrock Spire"
+    ],
+    "minCoverageRequired": 3,
+    "excludedSpecs": [
+      "Druid::Balance",
+      "Druid::Feral Combat",
+      "Druid::Guardian",
+      "Hunter::Beast Mastery",
+      "Hunter::Marksmanship",
+      "Hunter::Survival",
+      "Mage::Arcane",
+      "Mage::Fire",
+      "Mage::Frost",
+      "Paladin::Justicar",
+      "Paladin::Protection",
+      "Paladin::Retribution",
+      "Priest::Shadow",
+      "Rogue::Assassination",
+      "Rogue::Combat",
+      "Rogue::Subtlety",
+      "Shaman::Elemental",
+      "Shaman::Enhancement",
+      "Warlock::Affliction",
+      "Warlock::Demonology",
+      "Warlock::Destruction",
+      "Warrior::Arms",
+      "Warrior::Fury",
+      "Warrior::Gladiator",
+      "Warrior::Protection"
+    ],
+    "timeWindow": "phase-aggregate",
+    "rows": [
+      {
+        "spec": "Druid::Restoration",
+        "coverage": 5,
+        "sampleCount": 492,
+        "index": 100.8,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      },
+      {
+        "spec": "Paladin::Holy",
+        "coverage": 5,
+        "sampleCount": 181,
+        "index": 86.3,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      },
+      {
+        "spec": "Priest::Discipline",
+        "coverage": 5,
+        "sampleCount": 166,
+        "index": 101.4,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      },
+      {
+        "spec": "Priest::Holy",
+        "coverage": 5,
+        "sampleCount": 871,
+        "index": 109.8,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      },
+      {
+        "spec": "Shaman::Restoration",
+        "coverage": 5,
+        "sampleCount": 405,
+        "index": 86.8,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "scopeLabel": "Level 60 Raids (10/20/40-Player) · Standard",
+    "source": "Forever Logs",
+    "sourceUrl": "https://foreverlogs.gg/",
+    "levelCap": 60,
+    "mode": "raid",
+    "role": "dps",
+    "metric": "avg_dps",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "checkedAt": "2026-12-12T07:24:26.281Z",
+    "capturedAt": "2026-12-12T07:25:03.469Z",
+    "officialSourceUrl": "https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live",
+    "scopeReason": "All three Level 60 raids opened December 9 (The Barrow Deeps 10p, Hyjal Summit 20p, Onyxia's Lair 40p; single provider difficulty/bracket). Standard damage includes adds and bosses.",
+    "locationKind": "raid-instance",
+    "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
+    "minCoverageRequired": 2,
+    "excludedSpecs": ["Paladin::Justicar", "Warrior::Gladiator"],
+    "timeWindow": "phase-aggregate",
+    "rows": [
+      {
+        "spec": "Rogue::Assassination",
+        "coverage": 3,
+        "sampleCount": 91,
+        "index": 126.1,
+        "tier": "S",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Rogue::Subtlety",
+        "coverage": 3,
+        "sampleCount": 85,
+        "index": 120.8,
+        "tier": "S",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Warlock::Affliction",
+        "coverage": 3,
+        "sampleCount": 209,
+        "index": 113.9,
+        "tier": "A",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Shaman::Enhancement",
+        "coverage": 3,
+        "sampleCount": 193,
+        "index": 107.7,
+        "tier": "A",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Rogue::Combat",
+        "coverage": 3,
+        "sampleCount": 64,
+        "index": 105,
+        "tier": "A",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Hunter::Survival",
+        "coverage": 2,
+        "sampleCount": 36,
+        "index": 104.8,
+        "tier": "B",
+        "coverageStatus": "partial",
+        "confidence": "low",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Priest::Shadow",
+        "coverage": 3,
+        "sampleCount": 110,
+        "index": 102.7,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Hunter::Beast Mastery",
+        "coverage": 3,
+        "sampleCount": 72,
+        "index": 98.7,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Hunter::Marksmanship",
+        "coverage": 3,
+        "sampleCount": 163,
+        "index": 97.9,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Warrior::Fury",
+        "coverage": 3,
+        "sampleCount": 163,
+        "index": 97.3,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Druid::Balance",
+        "coverage": 3,
+        "sampleCount": 55,
+        "index": 93.2,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Paladin::Retribution",
+        "coverage": 3,
+        "sampleCount": 166,
+        "index": 92.9,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Mage::Arcane",
+        "coverage": 3,
+        "sampleCount": 150,
+        "index": 92.8,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Shaman::Elemental",
+        "coverage": 3,
+        "sampleCount": 30,
+        "index": 90.1,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "low",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Druid::Feral Combat",
+        "coverage": 3,
+        "sampleCount": 91,
+        "index": 86.1,
+        "tier": "C",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Mage::Frost",
+        "coverage": 3,
+        "sampleCount": 57,
+        "index": 80.3,
+        "tier": "C",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Mage::Fire",
+        "coverage": 2,
+        "sampleCount": 42,
+        "index": 76.7,
+        "tier": "C",
+        "coverageStatus": "partial",
+        "confidence": "low",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Warlock::Demonology",
+        "coverage": 1,
+        "sampleCount": 26,
+        "index": null,
+        "tier": "Pending",
+        "coverageStatus": "insufficient",
+        "confidence": "insufficient",
+        "evaluationType": "pending"
+      },
+      {
+        "spec": "Warlock::Destruction",
+        "coverage": 1,
+        "sampleCount": 7,
+        "index": null,
+        "tier": "Pending",
+        "coverageStatus": "insufficient",
+        "confidence": "insufficient",
+        "evaluationType": "pending"
+      },
+      {
+        "spec": "Warrior::Arms",
+        "coverage": 1,
+        "sampleCount": 11,
+        "index": null,
+        "tier": "Pending",
+        "coverageStatus": "insufficient",
+        "confidence": "insufficient",
+        "evaluationType": "pending"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "scopeLabel": "Level 60 Raids (10/20/40-Player) · Boss-Only",
+    "source": "Forever Logs",
+    "sourceUrl": "https://foreverlogs.gg/",
+    "levelCap": 60,
+    "mode": "raid",
+    "role": "dps",
+    "metric": "avg_dps",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "boss-only"
+    },
+    "weekNumber": null,
+    "checkedAt": "2026-12-12T07:24:26.281Z",
+    "capturedAt": "2026-12-12T07:25:05.735Z",
+    "officialSourceUrl": "https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live",
+    "scopeReason": "Boss-only damage across all three Level 60 raids (The Barrow Deeps 10p, Hyjal Summit 20p, Onyxia's Lair 40p) to isolate single-target and priority boss output from add cleave.",
+    "locationKind": "raid-instance",
+    "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
+    "minCoverageRequired": 2,
+    "excludedSpecs": ["Paladin::Justicar", "Warrior::Gladiator"],
+    "timeWindow": "phase-aggregate",
+    "rows": [
+      {
+        "spec": "Rogue::Assassination",
+        "coverage": 3,
+        "sampleCount": 91,
+        "index": 130.7,
+        "tier": "S",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Rogue::Subtlety",
+        "coverage": 3,
+        "sampleCount": 84,
+        "index": 127.7,
+        "tier": "S",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Warlock::Affliction",
+        "coverage": 3,
+        "sampleCount": 209,
+        "index": 124.3,
+        "tier": "S",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Priest::Shadow",
+        "coverage": 3,
+        "sampleCount": 110,
+        "index": 118.2,
+        "tier": "A",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Hunter::Beast Mastery",
+        "coverage": 3,
+        "sampleCount": 72,
+        "index": 106,
+        "tier": "A",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Hunter::Marksmanship",
+        "coverage": 3,
+        "sampleCount": 163,
+        "index": 105.7,
+        "tier": "A",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Shaman::Enhancement",
+        "coverage": 3,
+        "sampleCount": 192,
+        "index": 100.9,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Hunter::Survival",
+        "coverage": 2,
+        "sampleCount": 36,
+        "index": 100.1,
+        "tier": "B",
+        "coverageStatus": "partial",
+        "confidence": "low",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Druid::Balance",
+        "coverage": 3,
+        "sampleCount": 55,
+        "index": 99.7,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Mage::Arcane",
+        "coverage": 3,
+        "sampleCount": 150,
+        "index": 98.3,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Rogue::Combat",
+        "coverage": 3,
+        "sampleCount": 64,
+        "index": 92.1,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Shaman::Elemental",
+        "coverage": 3,
+        "sampleCount": 30,
+        "index": 90.9,
+        "tier": "B",
+        "coverageStatus": "full",
+        "confidence": "low",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Paladin::Retribution",
+        "coverage": 3,
+        "sampleCount": 166,
+        "index": 88.9,
+        "tier": "C",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Mage::Fire",
+        "coverage": 2,
+        "sampleCount": 42,
+        "index": 85.9,
+        "tier": "C",
+        "coverageStatus": "partial",
+        "confidence": "low",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Druid::Feral Combat",
+        "coverage": 3,
+        "sampleCount": 90,
+        "index": 83.3,
+        "tier": "C",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Warrior::Fury",
+        "coverage": 3,
+        "sampleCount": 163,
+        "index": 81.1,
+        "tier": "C",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Mage::Frost",
+        "coverage": 3,
+        "sampleCount": 57,
+        "index": 70.1,
+        "tier": "C",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "preliminary-log"
+      },
+      {
+        "spec": "Warlock::Demonology",
+        "coverage": 1,
+        "sampleCount": 26,
+        "index": null,
+        "tier": "Pending",
+        "coverageStatus": "insufficient",
+        "confidence": "insufficient",
+        "evaluationType": "pending"
+      },
+      {
+        "spec": "Warlock::Destruction",
+        "coverage": 1,
+        "sampleCount": 7,
+        "index": null,
+        "tier": "Pending",
+        "coverageStatus": "insufficient",
+        "confidence": "insufficient",
+        "evaluationType": "pending"
+      },
+      {
+        "spec": "Warrior::Arms",
+        "coverage": 1,
+        "sampleCount": 11,
+        "index": null,
+        "tier": "Pending",
+        "coverageStatus": "insufficient",
+        "confidence": "insufficient",
+        "evaluationType": "pending"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "scopeLabel": "Level 60 Raids (10/20/40-Player) · Descriptive DTPS",
+    "source": "Forever Logs",
+    "sourceUrl": "https://foreverlogs.gg/",
+    "levelCap": 60,
+    "mode": "raid",
+    "role": "tank",
+    "metric": "avg_dtps",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "checkedAt": "2026-12-12T07:24:26.281Z",
+    "capturedAt": "2026-12-12T07:25:08.406Z",
+    "officialSourceUrl": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-10-2026",
+    "scopeReason": "Three standard Tank specs across The Barrow Deeps (10p), Hyjal Summit (20p) and Onyxia's Lair (40p). Main-tank vs off-tank assignments heavily skew DTPS, so DTPS is strictly descriptive.",
+    "locationKind": "raid-instance",
+    "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
+    "minCoverageRequired": 2,
+    "excludedSpecs": [],
+    "timeWindow": "phase-aggregate",
+    "rows": [
+      {
+        "spec": "Druid::Guardian",
+        "coverage": 3,
+        "sampleCount": 84,
+        "index": 103.9,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "descriptive-metric"
+      },
+      {
+        "spec": "Paladin::Protection",
+        "coverage": 3,
+        "sampleCount": 108,
+        "index": 82,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      },
+      {
+        "spec": "Warrior::Protection",
+        "coverage": 3,
+        "sampleCount": 128,
+        "index": 164.7,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "scopeLabel": "Level 60 Raids (10/20/40-Player) · Descriptive HPS",
+    "source": "Forever Logs",
+    "sourceUrl": "https://foreverlogs.gg/",
+    "levelCap": 60,
+    "mode": "raid",
+    "role": "healer",
+    "metric": "avg_hps",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "checkedAt": "2026-12-12T07:24:26.281Z",
+    "capturedAt": "2026-12-12T07:25:11.381Z",
+    "officialSourceUrl": "https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live",
+    "scopeReason": "Five standard Healer specs across The Barrow Deeps (10p), Hyjal Summit (20p) and Onyxia's Lair (40p). Raw HPS is descriptive only; Discipline Priest remains Pending due to low raid parse count.",
+    "locationKind": "raid-instance",
+    "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
+    "minCoverageRequired": 2,
+    "excludedSpecs": [
+      "Druid::Balance",
+      "Druid::Feral Combat",
+      "Druid::Guardian",
+      "Hunter::Beast Mastery",
+      "Hunter::Marksmanship",
+      "Hunter::Survival",
+      "Mage::Arcane",
+      "Mage::Fire",
+      "Mage::Frost",
+      "Paladin::Justicar",
+      "Paladin::Protection",
+      "Paladin::Retribution",
+      "Priest::Shadow",
+      "Rogue::Assassination",
+      "Rogue::Combat",
+      "Rogue::Subtlety",
+      "Shaman::Elemental",
+      "Shaman::Enhancement",
+      "Warlock::Affliction",
+      "Warlock::Demonology",
+      "Warlock::Destruction",
+      "Warrior::Arms",
+      "Warrior::Fury",
+      "Warrior::Gladiator",
+      "Warrior::Protection"
+    ],
+    "timeWindow": "phase-aggregate",
+    "rows": [
+      {
+        "spec": "Druid::Restoration",
+        "coverage": 3,
+        "sampleCount": 177,
+        "index": 128.6,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      },
+      {
+        "spec": "Paladin::Holy",
+        "coverage": 3,
+        "sampleCount": 88,
+        "index": 81.7,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "medium",
+        "evaluationType": "descriptive-metric"
+      },
+      {
+        "spec": "Priest::Discipline",
+        "coverage": 1,
+        "sampleCount": 5,
+        "index": null,
+        "tier": "Pending",
+        "coverageStatus": "insufficient",
+        "confidence": "insufficient",
+        "evaluationType": "pending"
+      },
+      {
+        "spec": "Priest::Holy",
+        "coverage": 3,
+        "sampleCount": 221,
+        "index": 108.4,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      },
+      {
+        "spec": "Shaman::Restoration",
+        "coverage": 3,
+        "sampleCount": 128,
+        "index": 90.8,
+        "tier": "Unrated",
+        "coverageStatus": "full",
+        "confidence": "high",
+        "evaluationType": "descriptive-metric"
+      }
+    ]
+  }
+]

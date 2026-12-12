@@ -7,7 +7,9 @@ import { routeRegistry } from "@/config/routes.config";
 import { getGameMetaBoardData, getRecentRatingChanges } from "@/modules/meta-board";
 import {
   buildWowSpecs,
+  getWowLiveBoards,
   summarizeWowStatus,
+  WOW_LIVE_REVIEWED_AT,
   WowWorkspace,
   WowLiveDecisionGuide,
   WowRoleLinks,
@@ -102,6 +104,12 @@ export default async function WowForeverTierListPage({ searchParams }: PageProps
     .flatMap((spec) => (spec.retrievedAt ? [spec.retrievedAt] : []))
     .sort()
     .at(-1);
+  let liveBoardCount = 0;
+  try {
+    liveBoardCount = getWowLiveBoards().length;
+  } catch {
+    liveBoardCount = 0;
+  }
   const canonicalUrl = `${routeRegistry.site.canonicalOrigin}/wow-forever/tier-list`;
   return (
     <div className={styles.pageBackground}>
@@ -127,42 +135,47 @@ export default async function WowForeverTierListPage({ searchParams }: PageProps
             <div>
               <h1>{route.h1}</h1>
               <p className={styles.heroSubtitle}>
-                Archived Level 30 Beta Snapshot · Dungeon DPS / Tank / Healer
+                Live Phase 2 (Level 60) Rankings &amp; Decision Guide · Level 30 Beta Archive Below
               </p>
               <p>
-                This WoW Tier List preserves the reviewed Level 30 Beta dungeon snapshot for DPS,
-                Tank and Healer specializations in World of Warcraft: Forever. It is an archived WoW
-                Forever Tier List, not a current live ranking. For readers comparing a WoW DPS Tier
-                List, the scores below describe Beta-era dungeon observations only.
+                This WoW Tier List covers live Phase 2 Level 60 dungeons, raids, leveling, races and
+                PvP in World of Warcraft: Forever using Forever Logs data and mechanic reviews.
+                Compare our WoW DPS Tier List alongside Tank, Healer and WoW Forever Tier List
+                guidance, while the Level 30 Beta snapshot stays archived below.
               </p>
             </div>
             <dl className={styles.heroFacts}>
               <div>
-                <dt>Archived Beta Phase / Version</dt>
-                <dd>{data.version?.version ?? "Beta snapshot · verification pending"}</dd>
+                <dt>Live Phase / Level Cap</dt>
+                <dd>Phase 2 · Level 60</dd>
               </div>
               <div>
-                <dt>Level Cap Context</dt>
-                <dd>30</dd>
+                <dt>Live Forever Logs Scopes</dt>
+                <dd>
+                  {liveBoardCount > 0 ? `${liveBoardCount} Reviewed Scopes` : "Pending review"}
+                </dd>
               </div>
               <div>
-                <dt>Data Captured · UTC</dt>
-                <dd>{retrieved ? retrieved.slice(0, 10) : "No recorded data"}</dd>
+                <dt>Live Reviewed · UTC</dt>
+                <dd>{WOW_LIVE_REVIEWED_AT}</dd>
               </div>
               <div>
-                <dt>Snapshot Evidence Status</dt>
-                <dd data-status={status}>{status}</dd>
+                <dt>Beta Archive Below (Lv 30)</dt>
+                <dd data-status={status}>
+                  {status}
+                  {retrieved ? ` · ${retrieved.slice(0, 10)}` : ""}
+                </dd>
               </div>
             </dl>
           </div>
         </header>
         <WowLiveDecisionGuide />
         <section className={styles.context} aria-labelledby="wow-context-heading">
-          <h2 id="wow-context-heading">Ranking Context</h2>
+          <h2 id="wow-context-heading">Archived Beta Ranking Context</h2>
           <p>
-            This WoW Tier List is fixed to the archived Dungeon, Level 30 Beta snapshot captured
-            before launch. The rankings and evidence below describe the Beta environment and must
-            not be interpreted as current WoW Forever rankings.
+            The archived WoW Tier List board below is fixed to the Dungeon, Level 30 Beta snapshot
+            captured before launch ({data.version?.version ?? "Beta snapshot"}). Its scores describe
+            the Beta environment only and remain separate from the live Level 60 boards above.
           </p>
           <dl>
             <div>

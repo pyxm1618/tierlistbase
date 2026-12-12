@@ -43,19 +43,46 @@ test("SSR contains default dungeon ranking and modules in order without foreign 
   await expect(page.getByRole("button", { name: /Frost Mage, DPS, Pending tier/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /Agree|Disagree|Vote/ })).toHaveCount(0);
 });
-test("live leveling grades, race restrictions and pending endgame are distinct from archive", async ({
+test("live Level 60 boards, leveling tiers, race availability and PvP work cleanly separate from archive", async ({
   page,
 }) => {
   await page.goto("/wow-forever/tier-list");
-  const guide = page.getByRole("region", { name: "Live Game: Class & Leveling Decisions" });
+  const guide = page.locator("[data-wow-live-guide]");
+  await expect(guide).toBeVisible();
+  await expect(guide).toContainText("Level 55-60 Core Dungeons · Standard");
+  await expect(guide).toContainText("Elemental Shaman");
+
+  // Switch live board to Raid DPS and verify Standard vs Boss-Only scope toggle
+  await guide.getByRole("button", { name: "Level 60 Raids", exact: true }).click();
+  await expect(guide).toContainText("Level 60 Raids (10/20/40-Player) · Standard");
+  await expect(guide).toContainText("Assassination Rogue");
+  await guide.getByRole("button", { name: "Boss-Only Damage", exact: true }).click();
+  await expect(guide).toContainText("Level 60 Raids (10/20/40-Player) · Boss-Only");
+
+  // Switch live board to Tank and verify descriptive DTPS + Mechanic Editorial separation
+  await guide.getByRole("button", { name: "Tank", exact: true }).click();
+  await expect(guide).toContainText("Raid Tank Mechanic Editorial Evaluation");
+  await expect(guide).toContainText("Lower DTPS does not equal a stronger tank");
+
+  // Switch live board to Healer and verify descriptive HPS + Pending Discipline Priest
+  await guide.getByRole("button", { name: "Healer", exact: true }).click();
+  await expect(guide).toContainText("Raid Healer Mechanic Editorial Evaluation");
+  await expect(guide).toContainText("Pending · Insufficient Sample");
+
+  // Switch to Class, Leveling & Races view
+  await guide.getByRole("button", { name: "Class, Leveling & Races", exact: true }).click();
   await expect(guide).toContainText("not measured speed");
   await expect(guide.getByText("Hunter · Beast Mastery", { exact: true })).toBeVisible();
   await guide.getByText("Hunter · Beast Mastery", { exact: true }).click();
   await expect(guide).toContainText("After obtaining a pet");
   await expect(guide).toContainText("Skyborne requires a Heroic Pack");
-  await expect(guide.getByText("PvP objectives · Unrated", { exact: true })).toBeVisible();
-  await expect(guide.getByText("Dungeon DPS · Pending", { exact: true })).toBeVisible();
-  await expect(guide.getByText("Raid HEALER · Pending", { exact: true })).toBeVisible();
+
+  // Switch to PvP Objectives view
+  await guide.getByRole("button", { name: "PvP Objectives (Unrated)", exact: true }).click();
+  await expect(guide).toContainText("PvP Objectives · Unrated");
+  await expect(guide).toContainText("Flag carrying and escape");
+
+  // Archived Beta section remains strictly Level 30 Beta
   await expect(page.locator("#wow-context-heading").locator("..")).toContainText("30 Beta");
 });
 test("role links navigate real contexts and isolate spec performance, evidence and history", async ({

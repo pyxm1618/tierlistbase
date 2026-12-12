@@ -1,117 +1,78 @@
-# WoW Forever — live product remediation (in progress)
+# WoW Forever — Live Decision & Data Maintenance Runbook
 
-Baseline: `dd0b799739b92e8eae1499b864723f287d15c040`. Reviewed 2026-12-12.
-Inherit the approved URL, primary/secondary keywords, Beta archive, role controls and
-NIKKE V1.0 demand/product/data/implementation/independent-audit/production sequence.
+Baseline: `dd0b799739b92e8eae1499b864723f287d15c040`. Live Phase 2 reviewed and populated: `2026-12-12`.
+Inherits the approved `/wow-forever/tier-list` URL, primary/secondary keywords (`wow tier list`, `wow dps tier list`, `wow forever tier list`), frozen Level 30 Beta archive, role controls and V1.0 quality gates.
 
-## Scope and evidence
+## Current live product scope & evaluation taxonomy
 
-- Class choice and solo/group leveling: original S/A/B editorial tiers for forgiving solo
-  questing with ordinary equipment, plus conditional starting builds and race compatibility.
-  Not a measured speed, dungeon or PvP tier list. Player evidence:
-  https://www.reddit.com/r/wowforever/comments/1xvif6b/what_specs_have_you_found_strong_levelling/
-  and https://www.reddit.com/r/wowforever/comments/1yif46f/some_notes_on_early_leveling_with_different/.
-- Endgame DPS/tank/healer: retain role distinctions; separate dungeon and raid contexts.
-  Level 60 scope and three raid sizes are official. See source references in live-decision-data.
-- Healing demand: https://www.reddit.com/r/wowforever/comments/1yhp0mk/months_of_feedback_that_healing_balance_sucks/
-  and https://www.reddit.com/r/wowforever/comments/1ye1n8y/will_all_healer_classes_be_wanted_in_raid_groups/.
-- PvP remains unrated pending mode-specific evidence; do not use a universal grade.
-- No new keyword selection, paid API, copied competitor grades, or new unrelated page.
-  Historical search volumes have not been recovered from the earlier conversation
-  or project records; no fabricated volume or new Semrush API requests.
-- December 10 official hotfix changes raid difficulty and Hunter traps. December 11
-  client-file comparison (MaxDPS) reports low-rank spell changes, not a certified
-  official note or max-rank change. Existing Beta data is not current.
-- Race eligibility is based on Blizzard's published Forever matrix (ten faction/race rows).
-  Class guidance is conditional editorial advice, not logged rankings.
+The page separates **Live Phase 2 (Level 1–60)** decisions from the **frozen Level 30 Beta archive** below:
 
-## Live source gate
+- **Log-Backed · Preliminary (DPS Output Tiers)**:
+  - **Level 55–60 Core Dungeons · Standard** (`Lower Blackrock Spire`, `Scholomance`, `Stratholme - Living`, `Stratholme - Undead`, `Upper Blackrock Spire`): 18 rated standard DPS specs + 2 Pending (`Rogue::Subtlety`, `Warrior::Arms`), 6,626 included parses. Official new dungeons `Blackmaw Hold` (55–60) and `Shaper's Terrace` (58–60) are not yet listed in Forever Logs Phase 2 locations.
+  - **Level 60 Raids (10/20/40-Player) · Standard & Boss-Only** (`The Barrow Deeps` 10p, `Hyjal Summit` 20p, `Onyxia's Lair` 40p, opened Dec 9): 17 rated standard DPS specs + 3 Pending (`Warlock::Demonology`, `Warlock::Destruction`, `Warrior::Arms`) across both Standard (1,821 parses) and Boss-Only (1,818 parses) views.
+  - Non-standard shield/hybrid DPS tags (`Paladin::Justicar`, `Warrior::Gladiator`) are explicitly listed in `excludedSpecs` so standard DPS benchmark medians remain clean.
+  - Raw output bands (`S ≥ 120`, `A ≥ 105`, `B ≥ 90`, `C < 90`) measure relative damage output only and are paired with expandable group utility and patch caveats.
+- **Descriptive Metric · Unrated + Mechanic Editorial (Tank & Healer)**:
+  - **Dungeon Tank & Raid Tank** (`Druid::Guardian`, `Paladin::Protection`, `Warrior::Protection`): `avg_dtps` is displayed strictly as a descriptive intake metric (`Unrated`)—never equated to tank strength (for example, main-tank boss uptime on Onyxia raises Protection Warrior DTPS). Paired with mode-specific mechanic evaluations covering survival, threat (including Dec 9–10 tuning), cooldowns, control and group utility.
+  - **Dungeon Healer & Raid Healer** (`Druid::Restoration`, `Paladin::Holy`, `Priest::Discipline`, `Priest::Holy`, `Shaman::Restoration`): `avg_hps` is displayed strictly as a descriptive throughput metric (`Unrated`; Raid `Priest::Discipline` stays `Pending` due to 1/3 raid coverage / 5 parses). Paired with mode-specific mechanic evaluations covering effective healing, absorbs/mitigation, mana/dispels and group utility.
+- **Mechanic Editorial (Leveling, Races, 28-Spec Guide & PvP)**:
+  - Original S/A/B solo-questing editorial tiers across all 9 classes (not timed speed or endgame ranks), plus Blizzard's 10-row Forever race/faction matrix (including Alliance Dwarf Shaman, Horde Undead Paladin, and Skyborne Heroic Pack eligibility).
+  - 28 standard endgame spec mechanic comparisons (20 DPS, 3 Tank, 5 Healer) with group value and patch caveats.
+  - 4 objective-oriented PvP decisions (`Unrated`, incorporating Dec 10 survivability changes; no cross-mode universal PvP tier).
+- **Frozen Level 30 Beta Archive**:
+  - Kept strictly isolated on its original database/cache path (`levelCap: 30`, `mode: dungeon`, `role: dps|tank|healer`) with no query-parameter bleed from live Level 60 controls.
 
-Forever Logs documents a free authenticated API and attribution requirement:
-https://foreverlogs.gg/docs/api. No bulk redistribution. Forever Logs explicitly permits aggregate data for tier lists with attribution:
-https://foreverlogs.gg/faq. Warcraft Logs requires prior approval for commercial
-applications (including ads):
-https://www.archon.gg/wow-forever/articles/help/rpg-logs-api-terms-of-service.
-Do not make Warcraft Logs an implementation or launch dependency; external reader
-link only, no scraping or reuse of its data without the required approval. The current chat
-does not have the previously configured server-side Forever Logs credential.
+## Verified Forever Logs API contract & terms
 
-Read-only diagnostic, using the existing securely configured environment:
+Verified against live OpenAPI 3.1.0 (`https://foreverlogs.gg/api/public/v1/openapi.json`), `/phases`, `/bosses`, `/statistics` and `https://foreverlogs.gg/faq`:
+
+- Free self-serve keys include `stats:read` (30 req/min, 5,000 req/day). Visible attribution linking back to `https://foreverlogs.gg/` is required; bulk dataset redistribution is prohibited.
+- Active phase: `Phase 2` (`WoW Forever`, `start_date: 2026-11-04T00:00:00.000Z`, `end_date: null`, `is_active: true`).
+- In Phase 2, Forever Logs normalizes `difficulty` and `bracket` to `"all"` because each raid has a fixed size and single difficulty. Supported `damageMode` values: `standard`, `boss-only`, `trash`. Optional `weekNumber` and `bossId` filters are supported.
+- Warcraft Logs commercial terms require prior approval: external reader link only; no API dependency or scraping.
+
+## Repeatable update workflow (patches, hotfixes, phases, new dungeons/raids)
+
+Trigger a refresh whenever Blizzard publishes a new Phase, class balance hotfix, raid/dungeon unlock, or when snapshots exceed the 7-day staleness guardrail (`isWowLiveBoardStale`).
+
+1. **Discover active phase, locations and spec taxonomy** (read-only; never print or commit `FOREVER_LOGS_API_KEY`):
 
 ```bash
 bun scripts/probe-wow-forever-live-data.ts
 bun scripts/probe-wow-forever-live-data.ts --location "<exact active location>"
 ```
 
-The first discovers the provider phase and location names; the second checks three
-existing statistics contract variants and returns aggregate medians and sample counts
-for one exact location. Keep diagnostic results private until usage and scope are reviewed. No ranks, raw log
-redistribution, database writes, secret output or publication switch. Validate
-actual API responses and role taxonomy before extending this to a production source.
-Provider phase alone does not establish level cap, patch window or eligible roles.
+2. **Review scope definitions** in `src/modules/meta-board/wow/live-review-scopes.json`:
+   - Update `phase`, `locations` (for example, when `Blackmaw Hold`, `Shaper's Terrace` or new raids appear in `/phases`), `eligibleSpecs`, `excludedSpecs`, `officialSourceUrl`, `scopeReason`, and optional `weekNumber` (set `weekNumber` when isolating a single post-hotfix week once sufficient samples exist; otherwise keep `null` with explicit `phase-aggregate` disclosure).
+   - Never guess provider values or reuse old grades without re-capturing.
 
-## Remaining implementation and acceptance
-
-- Collect verified live level-60 data, spec/role taxonomy, coverage, source terms and
-  hotfix time segmentation; add independently derived dungeon/raid score methods.
-  DTPS and HPS are descriptive metrics rather than complete tank/healer ratings.
-- Add reviewed spec-level rankings and decision detail when supported; keep
-  preliminary and pending states distinct. Leveling grades are editorial only;
-  spec-level comparative speed and PvP remain without adequate evidence.
-- Mechanism-based role guidance covers 20 standard damage builds, three standard tank
-  builds and five healer builds; these are not a certified provider taxonomy or ranks.
-  PvP adds four objective-based decisions without cross-mode grades.
-- Establish repeatable snapshot generation with official changes as review triggers;
-  never route live data into the frozen Beta archive.
-- Complete exact-head CI, independent product/data/code Audit 2 and owner merge,
-  then Main/production verification. This in-progress change is not MERGE SAFE.
-
-## Reviewed snapshot production
-
-A local, offline builder now accepts a reviewed scope plus one real diagnostic
-receipt per selected location. It rejects mismatched phase, query, time, mode,
-unreviewed role taxonomy, repeated observations and incomplete receipt sets.
-Review each eligible and explicitly excluded spec; never infer the taxonomy
-from the metric alone. A raid location must be a verified encounter, not a
-whole raid aggregate. The current provider contract may not expose these
-encounters, exact raid bracket/difficulty, or the required cap-specific scope. In that case leave that board
-empty rather than guessing.
+3. **Capture private receipts** (redirect to a private temporary directory outside the repo; built-in caching and HTTP 429 backoff):
 
 ```bash
-bun scripts/probe-wow-forever-live-data.ts --review /private/review.json > /private/review-and-probes.json
-bun scripts/build-wow-live-board.ts /private/review-and-probes.json > /tmp/wow-board.json
+bun scripts/probe-wow-forever-live-data.ts \
+  --manifest src/modules/meta-board/wow/live-review-scopes.json \
+  > /private/tmp/wow-live-bundle.json
 ```
 
-Input: an object with `review` and `probes`. Review fields:
-`mode` dungeon/raid; `role` dps/tank/healer; exact `phase` number/name;
-`levelCap` 60; `checkedAt` UTC ISO; `officialSourceUrl`; `scopeReason`;
-`filters` with exact provider-supported `difficulty`, `bracket`, `damageMode`;
-`locationKind` dungeon/raid-encounter; exact `locations` (at least two);
-`eligibleSpecs` and `excludedSpecs` in Class::Spec form;
-`sourceTermsReviewed` and `scopeVerified` true only after actual review.
-Use the review-only JSON with the `--review` command to collect the reviewed
-locations sequentially. It emits a private review-and-probes receipt, which can
-be reused offline. The diagnostic default remains all/all/standard for discovery;
-raid publication requires a specific reviewed bracket and difficulty, and the
-actual response must echo the requested filters. Do not guess provider values.
-Keep complete diagnostic outputs private. No raw log or per-location median table is committed.
+4. **Dry-run build & review diff** against the existing checked-in snapshot registry:
 
-Compare the same full-coverage cohort with an equal weight per location.
-Minimum five parses per location and twenty total; these are conservative
-product thresholds, not a claim of statistical significance. DPS bands are
-relative output, not overall PvE strength. HPS and DTPS are descriptive only.
-The builder labels phase-wide aggregates explicitly; it does not claim that
-retrieval time is a post-hotfix combat window. If phase-wide data mixes patches,
-review whether it is useful or withhold the board. No invented time filters.
+```bash
+bun scripts/build-wow-live-board.ts \
+  --batch /private/tmp/wow-live-bundle.json \
+  --compare src/modules/meta-board/wow/live-performance-snapshots.json
+```
 
-After content review, place each accepted derived board in the JSON array at
-`src/modules/meta-board/wow/live-performance-snapshots.json`, one per mode/role/filter scope,
-then run targeted tests and exact-head CI. The checked-in array is deliberately
-empty until genuine data is accepted. The page already renders each available
-board and explicit Pending states, with snapshots older than seven days labeled
-historical (a product guardrail, not a guarantee of freshness). All changed patch or scope contexts require
-a new review and regenerated snapshot, not copying previous grades.
+Inspect every board's coverage (`minCoverageRequired`), sample counts (`>= 5/location`, `>= 20 total`), `Pending` entries, tier/index deltas (`diffs`), and editorial caveats (especially Tank/Healer mechanics and DPS utility notes in `live-decision-data.ts`).
 
-WoWSims Forever (https://github.com/wowsims/forever) is MIT-licensed, with a
-requested visible link for reuse. It is an optional future simulation method,
-not an implemented dependency or a source of measured combat observations.
+5. **Write validated derived snapshots** (derived public summaries only; no raw logs or per-location median tables committed; production DB untouched):
+
+```bash
+bun scripts/build-wow-live-board.ts \
+  --batch /private/tmp/wow-live-bundle.json \
+  --compare src/modules/meta-board/wow/live-performance-snapshots.json \
+  --write src/modules/meta-board/wow/live-performance-snapshots.json
+```
+
+6. **Update review dates & run verification gates**:
+   - Update `WOW_LIVE_REVIEWED_AT` in `src/modules/meta-board/wow/live-decision-data.ts` and `lastModified` + `reviewFingerprint` in `src/config/routes.config.ts` when content changes.
+   - Run `bun run format:check`, `bun run lint`, `bun run typecheck`, `bun run test:unit`, `bun run verify:seo`, `bun run build`, and Playwright browser/SEO/performance checks before submitting for independent review.

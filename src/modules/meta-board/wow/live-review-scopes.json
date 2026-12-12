@@ -1,0 +1,322 @@
+[
+  {
+    "scopeLabel": "Level 55-60 Core Dungeons · Standard",
+    "mode": "dungeon",
+    "role": "dps",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "levelCap": 60,
+    "checkedAt": "2026-12-12T06:00:00.000Z",
+    "officialSourceUrl": "https://worldofwarcraft.blizzard.com/en-us/news/24301455",
+    "scopeReason": "Core Level 55-60 endgame dungeons in Forever Logs Phase 2 (Blackmaw Hold and Shaper's Terrace are not yet listed in Phase 2 locations); excludes low-level instances and non-standard shield-DPS tags (Justicar, Gladiator).",
+    "locationKind": "dungeon",
+    "locations": [
+      "Lower Blackrock Spire",
+      "Scholomance",
+      "Stratholme - Living",
+      "Stratholme - Undead",
+      "Upper Blackrock Spire"
+    ],
+    "eligibleSpecs": [
+      "Druid::Balance",
+      "Druid::Feral Combat",
+      "Hunter::Beast Mastery",
+      "Hunter::Marksmanship",
+      "Hunter::Survival",
+      "Mage::Arcane",
+      "Mage::Fire",
+      "Mage::Frost",
+      "Paladin::Retribution",
+      "Priest::Shadow",
+      "Rogue::Assassination",
+      "Rogue::Combat",
+      "Rogue::Subtlety",
+      "Shaman::Elemental",
+      "Shaman::Enhancement",
+      "Warlock::Affliction",
+      "Warlock::Demonology",
+      "Warlock::Destruction",
+      "Warrior::Arms",
+      "Warrior::Fury"
+    ],
+    "excludedSpecs": ["Paladin::Justicar", "Warrior::Gladiator"],
+    "sourceTermsReviewed": true,
+    "scopeVerified": true
+  },
+  {
+    "scopeLabel": "Level 55-60 Core Dungeons · Descriptive DTPS",
+    "mode": "dungeon",
+    "role": "tank",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "levelCap": 60,
+    "checkedAt": "2026-12-12T06:00:00.000Z",
+    "officialSourceUrl": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-10-2026",
+    "scopeReason": "Three standard Tank specs across five core Level 55-60 dungeons. DTPS is a descriptive intake metric only and must be read alongside survival, threat, cooldowns and control.",
+    "locationKind": "dungeon",
+    "locations": [
+      "Lower Blackrock Spire",
+      "Scholomance",
+      "Stratholme - Living",
+      "Stratholme - Undead",
+      "Upper Blackrock Spire"
+    ],
+    "eligibleSpecs": ["Druid::Guardian", "Paladin::Protection", "Warrior::Protection"],
+    "excludedSpecs": [],
+    "sourceTermsReviewed": true,
+    "scopeVerified": true
+  },
+  {
+    "scopeLabel": "Level 55-60 Core Dungeons · Descriptive HPS",
+    "mode": "dungeon",
+    "role": "healer",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "levelCap": 60,
+    "checkedAt": "2026-12-12T06:00:00.000Z",
+    "officialSourceUrl": "https://worldofwarcraft.blizzard.com/en-us/news/24301455",
+    "scopeReason": "Five standard Healer specs across five core Level 55-60 dungeons (non-healer specs excluded from avg_hps). HPS is descriptive only and excludes shields, dispels and mana utility.",
+    "locationKind": "dungeon",
+    "locations": [
+      "Lower Blackrock Spire",
+      "Scholomance",
+      "Stratholme - Living",
+      "Stratholme - Undead",
+      "Upper Blackrock Spire"
+    ],
+    "eligibleSpecs": [
+      "Druid::Restoration",
+      "Paladin::Holy",
+      "Priest::Discipline",
+      "Priest::Holy",
+      "Shaman::Restoration"
+    ],
+    "excludedSpecs": [
+      "Druid::Balance",
+      "Druid::Feral Combat",
+      "Druid::Guardian",
+      "Hunter::Beast Mastery",
+      "Hunter::Marksmanship",
+      "Hunter::Survival",
+      "Mage::Arcane",
+      "Mage::Fire",
+      "Mage::Frost",
+      "Paladin::Justicar",
+      "Paladin::Protection",
+      "Paladin::Retribution",
+      "Priest::Shadow",
+      "Rogue::Assassination",
+      "Rogue::Combat",
+      "Rogue::Subtlety",
+      "Shaman::Elemental",
+      "Shaman::Enhancement",
+      "Warlock::Affliction",
+      "Warlock::Demonology",
+      "Warlock::Destruction",
+      "Warrior::Arms",
+      "Warrior::Fury",
+      "Warrior::Gladiator",
+      "Warrior::Protection"
+    ],
+    "sourceTermsReviewed": true,
+    "scopeVerified": true
+  },
+  {
+    "scopeLabel": "Level 60 Raids (10/20/40-Player) · Standard",
+    "mode": "raid",
+    "role": "dps",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "levelCap": 60,
+    "checkedAt": "2026-12-12T06:00:00.000Z",
+    "officialSourceUrl": "https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live",
+    "scopeReason": "All three Level 60 raids opened December 9 (The Barrow Deeps 10p, Hyjal Summit 20p, Onyxia's Lair 40p; single provider difficulty/bracket). Standard damage includes adds and bosses.",
+    "locationKind": "raid-instance",
+    "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
+    "eligibleSpecs": [
+      "Druid::Balance",
+      "Druid::Feral Combat",
+      "Hunter::Beast Mastery",
+      "Hunter::Marksmanship",
+      "Hunter::Survival",
+      "Mage::Arcane",
+      "Mage::Fire",
+      "Mage::Frost",
+      "Paladin::Retribution",
+      "Priest::Shadow",
+      "Rogue::Assassination",
+      "Rogue::Combat",
+      "Rogue::Subtlety",
+      "Shaman::Elemental",
+      "Shaman::Enhancement",
+      "Warlock::Affliction",
+      "Warlock::Demonology",
+      "Warlock::Destruction",
+      "Warrior::Arms",
+      "Warrior::Fury"
+    ],
+    "excludedSpecs": ["Paladin::Justicar", "Warrior::Gladiator"],
+    "sourceTermsReviewed": true,
+    "scopeVerified": true
+  },
+  {
+    "scopeLabel": "Level 60 Raids (10/20/40-Player) · Boss-Only",
+    "mode": "raid",
+    "role": "dps",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "boss-only"
+    },
+    "weekNumber": null,
+    "levelCap": 60,
+    "checkedAt": "2026-12-12T06:00:00.000Z",
+    "officialSourceUrl": "https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live",
+    "scopeReason": "Boss-only damage across all three Level 60 raids (The Barrow Deeps 10p, Hyjal Summit 20p, Onyxia's Lair 40p) to isolate single-target and priority boss output from add cleave.",
+    "locationKind": "raid-instance",
+    "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
+    "eligibleSpecs": [
+      "Druid::Balance",
+      "Druid::Feral Combat",
+      "Hunter::Beast Mastery",
+      "Hunter::Marksmanship",
+      "Hunter::Survival",
+      "Mage::Arcane",
+      "Mage::Fire",
+      "Mage::Frost",
+      "Paladin::Retribution",
+      "Priest::Shadow",
+      "Rogue::Assassination",
+      "Rogue::Combat",
+      "Rogue::Subtlety",
+      "Shaman::Elemental",
+      "Shaman::Enhancement",
+      "Warlock::Affliction",
+      "Warlock::Demonology",
+      "Warlock::Destruction",
+      "Warrior::Arms",
+      "Warrior::Fury"
+    ],
+    "excludedSpecs": ["Paladin::Justicar", "Warrior::Gladiator"],
+    "sourceTermsReviewed": true,
+    "scopeVerified": true
+  },
+  {
+    "scopeLabel": "Level 60 Raids (10/20/40-Player) · Descriptive DTPS",
+    "mode": "raid",
+    "role": "tank",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "levelCap": 60,
+    "checkedAt": "2026-12-12T06:00:00.000Z",
+    "officialSourceUrl": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-10-2026",
+    "scopeReason": "Three standard Tank specs across The Barrow Deeps (10p), Hyjal Summit (20p) and Onyxia's Lair (40p). Main-tank vs off-tank assignments heavily skew DTPS, so DTPS is strictly descriptive.",
+    "locationKind": "raid-instance",
+    "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
+    "eligibleSpecs": ["Druid::Guardian", "Paladin::Protection", "Warrior::Protection"],
+    "excludedSpecs": [],
+    "sourceTermsReviewed": true,
+    "scopeVerified": true
+  },
+  {
+    "scopeLabel": "Level 60 Raids (10/20/40-Player) · Descriptive HPS",
+    "mode": "raid",
+    "role": "healer",
+    "phase": {
+      "number": 2,
+      "name": "WoW Forever"
+    },
+    "filters": {
+      "difficulty": "all",
+      "bracket": "all",
+      "damageMode": "standard"
+    },
+    "weekNumber": null,
+    "levelCap": 60,
+    "checkedAt": "2026-12-12T06:00:00.000Z",
+    "officialSourceUrl": "https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live",
+    "scopeReason": "Five standard Healer specs across The Barrow Deeps (10p), Hyjal Summit (20p) and Onyxia's Lair (40p). Raw HPS is descriptive only; Discipline Priest remains Pending due to low raid parse count.",
+    "locationKind": "raid-instance",
+    "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
+    "eligibleSpecs": [
+      "Druid::Restoration",
+      "Paladin::Holy",
+      "Priest::Discipline",
+      "Priest::Holy",
+      "Shaman::Restoration"
+    ],
+    "excludedSpecs": [
+      "Druid::Balance",
+      "Druid::Feral Combat",
+      "Druid::Guardian",
+      "Hunter::Beast Mastery",
+      "Hunter::Marksmanship",
+      "Hunter::Survival",
+      "Mage::Arcane",
+      "Mage::Fire",
+      "Mage::Frost",
+      "Paladin::Justicar",
+      "Paladin::Protection",
+      "Paladin::Retribution",
+      "Priest::Shadow",
+      "Rogue::Assassination",
+      "Rogue::Combat",
+      "Rogue::Subtlety",
+      "Shaman::Elemental",
+      "Shaman::Enhancement",
+      "Warlock::Affliction",
+      "Warlock::Demonology",
+      "Warlock::Destruction",
+      "Warrior::Arms",
+      "Warrior::Fury",
+      "Warrior::Gladiator",
+      "Warrior::Protection"
+    ],
+    "sourceTermsReviewed": true,
+    "scopeVerified": true
+  }
+]

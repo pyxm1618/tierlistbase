@@ -10,7 +10,9 @@ vi.mock("@/modules/meta-board", () => ({
   getGameMetaBoardData: reads.board,
   getRecentRatingChanges: reads.changes,
   buildWowSpecs: () => [],
+  getWowLiveBoards: () => [],
   summarizeWowStatus: () => "Current",
+  WOW_LIVE_REVIEWED_AT: "2026-12-12",
   WowWorkspace: () => null,
   WowLiveDecisionGuide: () => null,
   WowRoleLinks: () => null,
@@ -38,13 +40,13 @@ beforeEach(() => {
   setDataCacheHandler(new MemoryCacheHandler());
 });
 
-it("queries changes, preserves the archived Beta framing, and caches a successful board", async () => {
+it("queries changes, presents live Phase 2 and archived Beta framing, and caches a successful board", async () => {
   reads.board.mockResolvedValue(available);
   const rendered = JSON.stringify(await renderPage());
   expect(rendered).not.toContain("currently unavailable");
-  expect(rendered).toContain("Archived Level 30 Beta Snapshot");
-  expect(rendered).toContain("not a current live ranking");
-  expect(rendered).toContain("Data Captured · UTC");
+  expect(rendered).toContain("Live Phase 2 (Level 60)");
+  expect(rendered).toContain("Archived Beta Ranking Context");
+  expect(rendered).toContain("Level 30 Beta");
   expect(rendered).toContain("Archived WoW Forever Beta snapshot");
   expect(rendered).not.toContain("current Level 30 Beta context");
   expect(rendered).not.toContain("Current WoW Forever Beta context");

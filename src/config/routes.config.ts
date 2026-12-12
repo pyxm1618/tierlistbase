@@ -73,18 +73,18 @@ export const routeDefinitions = [
     route: "/wow-forever/tier-list",
     class: "public_indexable",
     searchIntent:
-      "review an archived WoW Forever Level 30 Beta dungeon snapshot for DPS, Tank and Healer specialization rankings without treating the Beta data as current live rankings",
+      "compare dated WoW Forever Phase 2 Level 60 dungeon and raid spec performance, leveling tiers, race availability and PvP decisions alongside the archived Level 30 Beta snapshot",
     primaryKeyword: "wow tier list",
     secondaryKeywords: ["wow dps tier list", "wow forever tier list"],
-    title: "WoW Tier List – WoW Forever Dungeon Spec Rankings",
+    title: "WoW Tier List – WoW Forever Level 60 & Spec Rankings",
     description:
-      "Explore the WoW Forever Tier List as an archived Level 30 Beta dungeon snapshot for DPS, tank and healer specs, with performance scores, samples and linked evidence.",
+      "Review the WoW Forever Tier List: December 12, 2026 Phase 2 Level 60 dungeon, raid, leveling, race and PvP guidance plus the archived Level 30 Beta snapshot.",
     h1: "WoW Tier List",
     pageType: "WebApplication",
     relatedRoutes: ["/", "/privacy", "/terms"],
-    lastModified: "2026-11-07",
+    lastModified: "2026-12-12",
     reviewStatus: "reviewed",
-    reviewFingerprint: "6a222d81ae244d114d7c76a81580c965cf422d1203bda826b1661be3f98900b3",
+    reviewFingerprint: "c822f6cd8b80588a401f6dd19c0f01d4912a0acdcc116cd528710c1c7fa2df06",
   },
   {
     route: "/genshin-impact/tier-list",
