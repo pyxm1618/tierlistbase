@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 
 import bossRaidArt from "./assets/boss-raid.avif";
 import campaignTowerArt from "./assets/campaign-tower.avif";
@@ -10,21 +10,54 @@ import pvpArenaArt from "./assets/pvp-arena.avif";
 import { getCharacterAvatar } from "./character-avatars";
 import {
   characters,
-  currentBanner,
-  quickPicks,
+  historicalBanner,
   recommendedTeams,
-  rerollTargets,
   snapshot,
   snapshotDate,
   snapshotPhase,
   snapshotVersion,
   sourceSummary,
-  wishlistData,
   type Character,
   type ModeKey,
 } from "./data";
 import { matchesBurstType, sortCharacters } from "./list-controls";
+import {
+  buildPhases,
+  editorialDate,
+  editorialUpdate,
+  editorialProfiles,
+  editorialRatings,
+  getEditorialProfile,
+  type BuildPhase,
+  type EditorialProfile,
+} from "./editorial-data";
+import {
+  campaignTeams,
+  raidTeams,
+  arenaTeams,
+  recruitmentPlans,
+  rerollCandidates,
+  recruitEligibility,
+  replacementRules,
+  type EditorialTeam,
+} from "./decision-data";
 import styles from "./nikke-tier-list.module.css";
+import {
+  bannerStatus,
+  catalogAdditions,
+  catalogContentUpdate,
+  catalogObservedOn,
+  decisionEvidence,
+  effectiveBurstNote,
+  favoriteItemRequirements,
+  favoriteItemGuideSource,
+  lineupGuidance,
+  observedSquads,
+  progressionGuideSource,
+  recruitGuideSource,
+  verifiedInvestmentNotes,
+  winterBanners,
+} from "./stage4b-data";
 
 function formatSnapshotDate(value: string) {
   return new Intl.DateTimeFormat("en-US", {
@@ -87,7 +120,7 @@ function CharacterAvatar({
   variant?: "portrait" | "compact" | "feature";
   priority?: boolean;
 }) {
-  const avatar = getCharacterAvatar(name);
+  const catalogOnly = catalogAdditions.some((entry) => entry.name === name);
   const containerClass =
     variant === "compact"
       ? styles.detailAvatar
@@ -95,10 +128,22 @@ function CharacterAvatar({
         ? styles.featureAvatar
         : styles.characterPortrait;
 
+  if (catalogOnly) {
+    return (
+      <div
+        className={containerClass}
+        role="img"
+        aria-label={`${name}: verified portrait unavailable`}
+      >
+        <span aria-hidden="true">{name.slice(0, 2).toUpperCase()}</span>
+      </div>
+    );
+  }
+
   return (
-    <div className={containerClass} aria-label={`${name} avatar`}>
+    <div className={containerClass} role="group" aria-label={`${name} avatar`}>
       <Image
-        src={avatar}
+        src={getCharacterAvatar(name)}
         alt={name}
         fill
         sizes={
@@ -145,13 +190,15 @@ function FilterButtons({
   );
 }
 
+type ReviewedCharacter = Character & { profile: EditorialProfile | undefined; view: BuildPhase };
+
 function CharacterCard({
   character,
   mode,
   selected,
   onSelect,
 }: {
-  character: Character;
+  character: ReviewedCharacter;
   mode: ModeKey;
   selected: boolean;
   onSelect: () => void;
@@ -172,11 +219,26 @@ function CharacterCard({
         <span>{character.ratings.pvp}</span>
       </div>
       <span className={styles.activeRating}>{character.ratings[mode]}</span>
+      <small className={styles.reviewLabel}>
+        {character.view === "Archive"
+          ? "Archive"
+          : character.profile
+            ? `${character.profile.phase} · ${character.profile.grades.find((grade) => grade.mode === mode)?.kind ?? "Unreviewed"}`
+            : "Unreviewed"}
+      </small>
+      {effectiveBurstNote(character.name, character.profile?.phase) ? (
+        <small className={styles.reviewLabel}>
+          {effectiveBurstNote(character.name, character.profile?.phase)}
+        </small>
+      ) : null}
     </button>
   );
 }
 
-function DetailPanel({ character }: { character: Character }) {
+function DetailPanel({ character, mode }: { character: ReviewedCharacter; mode: ModeKey }) {
+  const evidence =
+    character.view === "Archive" ? decisionEvidence[character.name]?.[mode] : undefined;
+  const review = character.profile?.grades.find((grade) => grade.mode === mode);
   return (
     <aside className={styles.detailPanel} aria-label="Character Detail">
       <div className={styles.detailHeader}>
@@ -198,7 +260,13 @@ function DetailPanel({ character }: { character: Character }) {
       </div>
 
       <div className={styles.detailSubnav}>
-        <strong>Tier Ratings</strong>
+        <strong>
+          {character.view === "Archive"
+            ? "Historical Tier Ratings"
+            : character.profile
+              ? "Editorial Tier Ratings"
+              : "Not rated"}
+        </strong>
         <span>Overview</span>
       </div>
 
@@ -217,20 +285,78 @@ function DetailPanel({ character }: { character: Character }) {
         </div>
       </div>
 
+      <section className={styles.detailBlock}>
+        <h4>Evidence status</h4>
+        <p>
+          {character.view === "Archive"
+            ? "October archive only; not re-certified for the winter update."
+            : review
+              ? `${character.profile?.phase} · ${review.kind} · reviewed ${editorialDate}. Grade is an editorial judgment, not a measured win rate or damage ranking.`
+              : "No reviewed grade for this build. NR is not a low tier."}
+        </p>
+        {review && character.profile ? (
+          <>
+            <p>{review.reason}</p>
+            <p>{character.profile.build.condition}</p>
+            <p>
+              <a href={character.profile.source}>Character skill evidence</a>
+            </p>
+            {review.battle ? (
+              <p>
+                <a href={review.battle}>Observed battle or controlled test</a> —
+                composition-specific, not an isolated character comparison.
+              </p>
+            ) : null}
+            <div className={styles.tagRow}>
+              {character.profile.roles.map((role) => (
+                <span key={role}>{role}</span>
+              ))}
+            </div>
+          </>
+        ) : null}
+        {evidence ? (
+          <>
+            <p>{evidence.note}</p>
+            <p>
+              <a href={evidence.source}>Observed battle evidence</a> · {evidence.observedOn}
+            </p>
+          </>
+        ) : null}
+        {character.favoriteItem ? (
+          <p>
+            Favorite Item states are separate. Switch the build selector to compare Base, Phase 1,
+            Phase 2 and Phase 3; an unreviewed phase is not inferred from another phase.
+          </p>
+        ) : null}
+        {character.acquisition ? <p>{character.acquisition}</p> : null}
+        {character.burstNote ? <p>{character.burstNote}</p> : null}
+        {character.sources.map((source, index) => (
+          <p key={source}>
+            <a href={source}>Mechanic / catalog source {index + 1}</a>
+          </p>
+        ))}
+      </section>
+
       <div className={styles.valueGrid}>
         <div>
-          <span>New Player Value</span>
+          <span>New Player Value {character.view === "Archive" ? "(archive)" : ""}</span>
           <strong>{character.newPlayer}</strong>
         </div>
         <div>
-          <span>Investment</span>
+          <span>Investment Cost {character.view === "Archive" ? "(archive)" : ""}</span>
           <strong>{character.investment}</strong>
         </div>
       </div>
 
       <section className={styles.detailBlock}>
-        <h4>Quick Info</h4>
-        <p>{character.summary}</p>
+        <h4>{character.view === "Archive" ? "Historical notes" : "Build conditions"}</h4>
+        <p>
+          {character.view === "Archive"
+            ? character.summary
+            : (character.profile?.build.condition ??
+              character.burstNote ??
+              "No build recommendation has been reviewed.")}
+        </p>
       </section>
 
       {character.whyThisTier ? (
@@ -240,7 +366,7 @@ function DetailPanel({ character }: { character: Character }) {
         </section>
       ) : null}
 
-      {character.dependencies.length > 0 ? (
+      {character.view === "Archive" && character.dependencies.length > 0 ? (
         <section className={styles.detailBlock}>
           <h4>Dependencies</h4>
           <div className={styles.tagRow}>
@@ -254,8 +380,42 @@ function DetailPanel({ character }: { character: Character }) {
   );
 }
 
+function EditorialTeamList({ mode }: { mode: ModeKey }) {
+  const teams: readonly EditorialTeam[] =
+    mode === "campaign" ? campaignTeams : mode === "boss" ? raidTeams : arenaTeams;
+  return (
+    <section className={styles.editorialTeams} aria-label="Reviewed team plans">
+      <h4>
+        {mode === "boss"
+          ? "Five non-overlapping raid roster examples"
+          : mode === "pvp"
+            ? "Three non-overlapping arena roster examples"
+            : "Campaign team plans"}
+      </h4>
+      <p>
+        {mode === "campaign"
+          ? "Observed clear and practical substitutes; not manufacturer-tower teams."
+          : "Allocation examples, not a tested multi-team score or guaranteed wins. Re-plan for the actual boss or opponent."}
+      </p>
+      {teams.map((team) => (
+        <article key={team.title}>
+          <strong>
+            {team.title} · {team.kind}
+          </strong>
+          <p>{team.members.join(" · ")}</p>
+          <p>{team.chain}</p>
+          <p>{team.condition}</p>
+          <p>{team.substitute}</p>
+          <a href={team.source}>Evidence / mechanic reference</a>
+        </article>
+      ))}
+    </section>
+  );
+}
+
 function TeamPanel({ mode }: { mode: ModeKey }) {
   const teams = recommendedTeams[mode];
+  const observed = mode === "campaign" ? null : observedSquads[mode];
   const [selectedTeamIndex, setSelectedTeamIndex] = useState(0);
   const selectedTeam = teams[selectedTeamIndex] ?? teams[0]!;
   const title =
@@ -286,13 +446,79 @@ function TeamPanel({ mode }: { mode: ModeKey }) {
         ))}
       </div>
       <p>Selected snapshot lineup: {selectedTeam.teamName}.</p>
+      <p>{lineupGuidance[selectedTeam.teamName]}</p>
       <p role="note" aria-label="Team snapshot context">
         Historical lineups from the{" "}
         <time dateTime={snapshotDate}>{formatSnapshotDate(snapshotDate)}</time>{" "}
         {snapshotPhase.toLowerCase()} snapshot ({snapshotVersion}). Awaiting re-review; these are
         not current optimal teams.
       </p>
+      <EditorialTeamList mode={mode} />
+      {observed ? (
+        <section>
+          <h4>{observed.title}</h4>
+          <p>{observed.members.join(" · ")}</p>
+          <p>{observed.conditions}</p>
+          <p>
+            <a href={observed.source}>Original battle or test record</a>
+          </p>
+        </section>
+      ) : null}
     </div>
+  );
+}
+
+function subscribeBannerClock(callback: () => void) {
+  const timer = window.setInterval(callback, 1000);
+  return () => window.clearInterval(timer);
+}
+
+function BannerPanel() {
+  const now = useSyncExternalStore(
+    subscribeBannerClock,
+    () => Math.floor(Date.now() / 60000),
+    () => -1,
+  );
+  return (
+    <section id="banner-advice" className={styles.panel}>
+      <h2>▣ Banner Advice · Announced schedule</h2>
+      <p>Observed {catalogObservedOn}. The server announcement is not a live in-game feed.</p>
+      {winterBanners.map((banner) => (
+        <div key={banner.character} className={styles.bannerBody}>
+          <CharacterAvatar name={banner.character} />
+          <div>
+            <div className={styles.bannerBadges}>
+              <span>{now < 0 ? "Checking schedule" : bannerStatus(banner, now * 60000)}</span>
+              <span>{banner.rerun ? "Limited rerun" : "Limited / evaluation pending"}</span>
+            </div>
+            <strong>{banner.character}</strong>
+            <p>
+              Until{" "}
+              <time dateTime={banner.closes}>{banner.closes.slice(0, 16).replace("T", " ")}</time>{" "}
+              UTC+9 (exclusive). Check in-game availability before spending.
+            </p>
+            <p>{getEditorialProfile(banner.character, "Base", false)?.build.condition}</p>
+            <p>
+              <a href={banner.source}>Recruitment announcement</a>
+              {" · "}
+              <a href={getEditorialProfile(banner.character, "Base", false)?.source}>
+                Skill evidence
+              </a>
+            </p>
+          </div>
+        </div>
+      ))}
+      <p>
+        For new limited units, the announcement gives a 2% featured rate and 200 Gold Mileage
+        Tickets for a copy. Ordinary tickets cannot be used. Unspent gold mileage carries over.
+        Trial Bready and Quiry in the shooting range before spending: their wind-target potential is
+        provisional. Save resources if your primary team is incomplete or you are near the level-160
+        wall. Rerun units require a matching lineup; do not pull only because they are limited.
+      </p>
+      <p>
+        Historical only: {historicalBanner.character}, ended {historicalBanner.endDate}.
+      </p>
+    </section>
   );
 }
 
@@ -301,7 +527,13 @@ export function NikkeTierListPage() {
   const [selectedName, setSelectedName] = useState("Red Hood");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("Default");
+  const [buildPhase, setBuildPhase] = useState<BuildPhase>("Reviewed build");
+  const [evidenceFilter, setEvidenceFilter] = useState("All");
+  const [roleFilter, setRoleFilter] = useState("All");
   const [burst, setBurst] = useState("All");
+  const [cooldown, setCooldown] = useState("All");
+  const [newPlayer, setNewPlayer] = useState("All");
+  const [investment, setInvestment] = useState("All");
   const [element, setElement] = useState("All");
   const [weapon, setWeapon] = useState("All");
   const [classType, setClassType] = useState("All");
@@ -314,18 +546,85 @@ export function NikkeTierListPage() {
   const [methodology, setMethodology] = useState<ModeKey>("campaign");
   const [activeNav, setActiveNav] = useState("tier-list");
 
-  const selected =
-    characters.find((character) => character.name === selectedName) ?? characters[0]!;
+  const roster: ReviewedCharacter[] = useMemo(
+    () =>
+      characters.map((character) => {
+        const profile = getEditorialProfile(character.name, buildPhase, character.favoriteItem);
+        return {
+          ...character,
+          profile,
+          view: buildPhase,
+          ratings:
+            buildPhase === "Archive"
+              ? character.ratings
+              : editorialRatings(character.name, buildPhase, character.favoriteItem),
+          newPlayer:
+            buildPhase === "Archive" ? character.newPlayer : (profile?.newPlayer ?? "Unreviewed"),
+          investment:
+            buildPhase === "Archive" ? character.investment : (profile?.investment ?? "Unreviewed"),
+        };
+      }),
+    [buildPhase],
+  );
+  const selected = roster.find((character) => character.name === selectedName) ?? roster[0]!;
   const skillLevels = selected.skillInvestment?.recommended.split("/") ?? [];
-  const wishlistKey =
-    wishlist === "New Player"
-      ? "newPlayer"
-      : wishlist === "General PvE"
-        ? "generalPvE"
-        : wishlist === "Raid"
-          ? "raid"
-          : "pvp";
-  const wishlistEntries = wishlistData[wishlistKey];
+  const investmentNote = verifiedInvestmentNotes[selected.name];
+  const wishlistEntries = recruitmentPlans[wishlist] ?? recruitmentPlans["New Player"]!;
+  const reviewedPicksRoster = useMemo(
+    () =>
+      characters.map((character) => ({
+        ...character,
+        profile: getEditorialProfile(character.name, "Reviewed build", character.favoriteItem),
+        ratings: editorialRatings(character.name, "Reviewed build", character.favoriteItem),
+      })),
+    [],
+  );
+  const eligibleRerollCandidates = rerollCandidates.filter((candidate) =>
+    characters.some((row) => row.name === candidate.name && recruitEligibility(row).tutorial),
+  );
+  const quickPicks = modes.map((item, index) => {
+    const available = reviewedPicksRoster.filter((character) =>
+      character.profile?.grades.some(
+        (grade) => grade.mode === item.key && grade.kind !== "Provisional",
+      ),
+    );
+    return {
+      title: ["Campaign picks", "Boss picks", "Arena picks"][index]!,
+      mode: item.key,
+      tone: ["red", "purple", "blue"][index]!,
+      names: sortCharacters(available, item.key)
+        .slice(0, 6)
+        .map((character) => character.name),
+    };
+  });
+  const eligibleStarters = reviewedPicksRoster.filter(
+    (character) =>
+      character.profile?.newPlayer === "High" && character.profile.priority !== "Provisional",
+  );
+  const picks = [
+    ...quickPicks,
+    {
+      title: "Starter value",
+      mode: "campaign" as const,
+      tone: "green",
+      names: sortCharacters(eligibleStarters, "campaign")
+        .slice(0, 6)
+        .map((character) => character.name),
+    },
+    {
+      title: "Tutorial candidates",
+      mode: "campaign" as const,
+      tone: "orange",
+      names: eligibleRerollCandidates.map((candidate) => candidate.name),
+    },
+  ];
+  const roles = [...new Set(editorialProfiles.flatMap((profile) => profile.roles))].sort();
+  const coverage = roster.filter((character) =>
+    character.profile?.grades.some((grade) => grade.mode === mode && grade.kind !== "Provisional"),
+  ).length;
+  const provisional = roster.filter((character) =>
+    character.profile?.grades.some((grade) => grade.mode === mode && grade.kind === "Provisional"),
+  ).length;
 
   const methodologyItems: Record<ModeKey, string[]> = {
     campaign: [
@@ -350,10 +649,19 @@ export function NikkeTierListPage() {
 
   const filteredCharacters = useMemo(() => {
     const normalized = search.trim().toLowerCase();
-    const next = characters.filter((character) => {
+    const next = roster.filter((character) => {
       return (
         (!normalized || character.name.toLowerCase().includes(normalized)) &&
+        (evidenceFilter === "All" ||
+          (character.view === "Archive"
+            ? "Archive"
+            : (character.profile?.grades.find((grade) => grade.mode === mode)?.kind ??
+              "Unreviewed")) === evidenceFilter) &&
+        (roleFilter === "All" || Boolean(character.profile?.roles.includes(roleFilter))) &&
         matchesBurstType(character.burst, burst) &&
+        (cooldown === "All" || character.cooldown === cooldown) &&
+        (newPlayer === "All" || character.newPlayer === newPlayer) &&
+        (investment === "All" || character.investment === investment) &&
         (element === "All" || character.element === element) &&
         (weapon === "All" || character.weapon === weapon) &&
         (classType === "All" || character.classType === classType) &&
@@ -370,11 +678,17 @@ export function NikkeTierListPage() {
     availability,
     burst,
     classType,
+    cooldown,
     element,
+    evidenceFilter,
     favoriteItem,
+    investment,
     manufacturer,
     mode,
+    newPlayer,
     rarity,
+    roleFilter,
+    roster,
     search,
     sort,
     weapon,
@@ -383,6 +697,9 @@ export function NikkeTierListPage() {
   function resetFilters() {
     setSearch("");
     setBurst("All");
+    setCooldown("All");
+    setNewPlayer("All");
+    setInvestment("All");
     setElement("All");
     setWeapon("All");
     setClassType("All");
@@ -390,6 +707,8 @@ export function NikkeTierListPage() {
     setRarity("All");
     setAvailability("All");
     setFavoriteItem("All");
+    setEvidenceFilter("All");
+    setRoleFilter("All");
   }
 
   return (
@@ -435,14 +754,14 @@ export function NikkeTierListPage() {
             ))}
           </div>
           <div className={styles.versionInfo}>
-            <span>Version</span>
+            <span>Archive version</span>
             <strong>{snapshotVersion}</strong>
-            <span>Data Snapshot</span>
+            <span>Archive date</span>
             <strong>
               <time dateTime={snapshotDate}>{snapshotDate}</time>
             </strong>
             <span>Roster</span>
-            <strong>{snapshot.collected_characters} Characters</strong>
+            <strong>{characters.length} Catalog Characters</strong>
           </div>
         </div>
       </nav>
@@ -451,10 +770,13 @@ export function NikkeTierListPage() {
         <section id="quick-picks" className={styles.section}>
           <div className={styles.sectionTitle}>
             <h2>♛ Quick Picks</h2>
-            <p>A quick answer for common questions. Click to view details.</p>
+            <p>
+              NIKKE tier list picks use the reviewed build and separate tutorial eligibility.
+              Provisional grades and historical tiers are not recruitment recommendations.
+            </p>
           </div>
           <div className={styles.quickGrid}>
-            {quickPicks.map((pick) => (
+            {picks.map((pick) => (
               <article key={pick.title} className={styles.quickCard} data-tone={pick.tone}>
                 <h3>{pick.title}</h3>
                 <div>
@@ -463,7 +785,10 @@ export function NikkeTierListPage() {
                       key={name}
                       type="button"
                       onClick={() => {
+                        resetFilters();
+                        setMode(pick.mode);
                         setSelectedName(name);
+                        setBuildPhase("Reviewed build");
                         setActiveNav("tier-list");
                         requestAnimationFrame(() => {
                           document.getElementById("tier-list")?.scrollIntoView({
@@ -505,6 +830,21 @@ export function NikkeTierListPage() {
                 />
               </label>
               <label>
+                <span>Build / ranking view</span>
+                <select
+                  value={buildPhase}
+                  onChange={(event) => {
+                    setBuildPhase(event.target.value as BuildPhase);
+                    setEvidenceFilter("All");
+                    setRoleFilter("All");
+                  }}
+                >
+                  {buildPhases.map((phase) => (
+                    <option key={phase}>{phase}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
                 <span>Sort by</span>
                 <select value={sort} onChange={(event) => setSort(event.target.value)}>
                   <option>Default</option>
@@ -517,14 +857,21 @@ export function NikkeTierListPage() {
 
           <div className={styles.rankingContext} role="note" aria-label="Ranking snapshot context">
             <div className={styles.rankingContextMeta}>
-              <strong>Version {snapshotVersion}</strong>
+              <strong>Archive Version {snapshotVersion}</strong>
               <time dateTime={snapshotDate}>Snapshot · {formatSnapshotDate(snapshotDate)}</time>
               <span>{snapshotContextLabel}</span>
             </div>
             <p>
-              These tiers record the {snapshotPhase.toLowerCase()} ranking state for{" "}
-              {snapshotVersion}. They are not live rankings for the anniversary update or later
-              versions, so re-check newly released characters before committing resources.
+              October archive ({snapshotVersion}) is preserved separately; it is not live rankings.
+              Editorial review {editorialDate} · {editorialUpdate}. Grades are judgments, not
+              measured win rates. NR means not rated, not a low grade.
+            </p>
+            <p>
+              Catalog: {characters.length} entries · {catalogContentUpdate} · observed{" "}
+              {catalogObservedOn}.{" "}
+              {buildPhase === "Archive"
+                ? "Archive includes original E/F labels."
+                : `${coverage}/${roster.length} reviewed for this mode · ${provisional} provisional · ${roster.length - coverage - provisional} unreviewed. Reviewed build shows the last reviewed phase, not a mandatory upgrade; non-Favorite Item characters remain Base.`}
             </p>
           </div>
 
@@ -576,11 +923,51 @@ export function NikkeTierListPage() {
                 />
               </label>
               <FilterButtons
-                label="Burst Type"
+                label="Burst Type (nominal)"
                 values={["All", "Burst I", "Burst II", "Burst III", "Burst I/II/III"]}
                 value={burst}
                 onChange={setBurst}
               />
+              <FilterButtons
+                label="Burst Cooldown (nominal)"
+                values={["All", "20s", "40s", "60s"]}
+                value={cooldown}
+                onChange={setCooldown}
+              />
+              <p>Nominal filters do not guarantee an advancing Burst or effective cooldown.</p>
+              <FilterButtons
+                label="New Player Value"
+                values={["All", "High", "Medium", "Low", "Unreviewed"]}
+                value={newPlayer}
+                onChange={setNewPlayer}
+              />
+              <FilterButtons
+                label="Investment Cost"
+                values={["All", "High", "Medium", "Low", "Unreviewed"]}
+                value={investment}
+                onChange={setInvestment}
+              />
+              <FilterButtons
+                label="Evidence"
+                values={[
+                  "All",
+                  "Battle-supported",
+                  "Editorial",
+                  "Provisional",
+                  "Unreviewed",
+                  "Archive",
+                ]}
+                value={evidenceFilter}
+                onChange={setEvidenceFilter}
+              />
+              <label className={styles.roleFilter}>
+                Reviewed role
+                <select value={roleFilter} onChange={(event) => setRoleFilter(event.target.value)}>
+                  {["All", ...roles].map((role) => (
+                    <option key={role}>{role}</option>
+                  ))}
+                </select>
+              </label>
               <FilterButtons
                 label="Element"
                 values={["All", "Fire", "Water", "Wind", "Iron", "Electric"]}
@@ -661,11 +1048,11 @@ export function NikkeTierListPage() {
                       <dd>{selected.rarity}</dd>
                     </div>
                     <div>
-                      <dt>Burst Type</dt>
+                      <dt>Burst Type (nominal)</dt>
                       <dd>{selected.burst}</dd>
                     </div>
                     <div>
-                      <dt>Burst Cooldown</dt>
+                      <dt>Burst Cooldown (nominal)</dt>
                       <dd>{selected.cooldown}</dd>
                     </div>
                     <div>
@@ -695,7 +1082,8 @@ export function NikkeTierListPage() {
                   </dl>
                 </div>
 
-                {selected.strengths.length > 0 || selected.weaknesses.length > 0 ? (
+                {buildPhase === "Archive" &&
+                (selected.strengths.length > 0 || selected.weaknesses.length > 0) ? (
                   <div className={styles.strengths}>
                     <h4>Strengths &amp; Weaknesses</h4>
                     {selected.strengths.length > 0 ? (
@@ -722,9 +1110,16 @@ export function NikkeTierListPage() {
                 ) : null}
               </div>
 
-              {selected.corePartners.length > 0 ||
-              selected.alternatives.length > 0 ||
-              selected.bestUse ? (
+              {buildPhase !== "Archive" && replacementRules[selected.name] ? (
+                <section className={styles.editorialTeams}>
+                  <h4>Core partners / alternatives</h4>
+                  <p>{replacementRules[selected.name]}</p>
+                </section>
+              ) : null}
+              {buildPhase === "Archive" &&
+              (selected.corePartners.length > 0 ||
+                selected.alternatives.length > 0 ||
+                selected.bestUse) ? (
                 <div className={styles.relationshipGrid}>
                   {selected.corePartners.length > 0 ? (
                     <section>
@@ -758,7 +1153,7 @@ export function NikkeTierListPage() {
               ) : null}
             </section>
 
-            <DetailPanel character={selected} />
+            <DetailPanel character={selected} mode={mode} />
           </div>
         </section>
 
@@ -798,55 +1193,123 @@ export function NikkeTierListPage() {
 
           <section className={styles.panel}>
             <h2>◉ Investment Details</h2>
-            <div className={styles.metricRow}>
-              <span>Overall Investment</span>
-              <strong>{selected.investment}</strong>
-            </div>
-            {selected.skillInvestment ? (
+            <p>
+              Establish an advancing 20s B1/B2 chain first. Spend on the main carry, then on buffs
+              and cooldown skills that enable it. For a second or third team, prioritize unmet roles
+              over duplicate investment. Skill targets below are suggested budgets, not proven
+              breakpoints.
+            </p>
+            {buildPhase !== "Archive" ? (
+              selected.profile ? (
+                <section className={styles.editorialTeams}>
+                  <h3>
+                    {selected.name} · {selected.profile.phase}
+                  </h3>
+                  <p>
+                    Priority: {selected.profile.priority} · Cost: {selected.profile.investment}
+                  </p>
+                  <p>
+                    Budget S1/S2/Burst: {selected.profile.build.budget} · Target:{" "}
+                    {selected.profile.build.target}
+                  </p>
+                  <p>Skill order: {selected.profile.build.order}</p>
+                  <p>Equipment: {selected.profile.build.gear}</p>
+                  <p>Cube: {selected.profile.build.cube}</p>
+                  <p>{selected.profile.build.condition}</p>
+                  {selected.favoriteItem ? (
+                    <>
+                      <p>{favoriteItemRequirements}</p>
+                      <a href={favoriteItemGuideSource}>Favorite Item requirements and costs</a>
+                    </>
+                  ) : null}
+                  <a href={selected.profile.source}>Skill evidence</a>
+                </section>
+              ) : (
+                <p>
+                  No reviewed spending guidance for this build. Preserve resources until its role
+                  and conditions are checked.
+                </p>
+              )
+            ) : null}
+            {buildPhase === "Archive" ? (
               <>
-                <h3>Recommended Skill Investment</h3>
-                <div className={styles.skillGrid}>
-                  <span>
-                    Skill 1<br />
-                    <strong>{skillLevels[0] ?? "—"}</strong>
-                  </span>
-                  <span>
-                    Skill 2<br />
-                    <strong>{skillLevels[1] ?? "—"}</strong>
-                  </span>
-                  <span>
-                    Burst
-                    <br />
-                    <strong>{skillLevels[2] ?? "—"}</strong>
-                  </span>
-                </div>
                 <div className={styles.metricRow}>
-                  <span>Priority</span>
-                  <strong>{selected.skillInvestment.priorityOrder}</strong>
+                  <span>Recorded Investment Cost</span>
+                  <strong>{selected.investment}</strong>
+                </div>
+                {selected.skillInvestment ? (
+                  <>
+                    <h3>Archived Skill Investment</h3>
+                    <div className={styles.skillGrid}>
+                      <span>
+                        Skill 1<br />
+                        <strong>{skillLevels[0] ?? "—"}</strong>
+                      </span>
+                      <span>
+                        Skill 2<br />
+                        <strong>{skillLevels[1] ?? "—"}</strong>
+                      </span>
+                      <span>
+                        Burst
+                        <br />
+                        <strong>{skillLevels[2] ?? "—"}</strong>
+                      </span>
+                    </div>
+                    <div className={styles.metricRow}>
+                      <span>Recorded skill order</span>
+                      <strong>{selected.skillInvestment.priorityOrder}</strong>
+                    </div>
+                    <div className={styles.metricRow}>
+                      <span>Recorded budget (S1 / S2 / Burst)</span>
+                      <strong>{selected.skillInvestment.budget}</strong>
+                    </div>
+                  </>
+                ) : null}
+                {selected.overloadGearPriority.length > 0 ? (
+                  <div className={styles.metricRow}>
+                    <span>Recorded Overload priorities</span>
+                    <strong>{selected.overloadGearPriority.join(" / ")}</strong>
+                  </div>
+                ) : null}
+                {selected.cubeRecommendation.length > 0 ? (
+                  <div className={styles.metricRow}>
+                    <span>Cube</span>
+                    <strong>{selected.cubeRecommendation.join(" / ")}</strong>
+                  </div>
+                ) : null}
+                <div className={styles.metricRow}>
+                  <span>Favorite Item / Treasure</span>
+                  <strong>{selected.favoriteItem ? "Available" : "None"}</strong>
                 </div>
               </>
             ) : null}
-            {selected.cubeRecommendation.length > 0 ? (
-              <div className={styles.metricRow}>
-                <span>Cube</span>
-                <strong>{selected.cubeRecommendation.join(" / ")}</strong>
-              </div>
+            {investmentNote ? (
+              <section>
+                <h3>Conditional investment guidance</h3>
+                <p>{investmentNote.note}</p>
+                <p>
+                  <a href={investmentNote.source}>Mechanic or test evidence</a>
+                </p>
+              </section>
             ) : null}
-            <div className={styles.metricRow}>
-              <span>Favorite Item / Treasure</span>
-              <strong>{selected.favoriteItem ? "Available" : "None"}</strong>
-            </div>
           </section>
 
           <section id="reroll" className={styles.panel}>
             <h2>🎁 Reroll Guide</h2>
-            <h3>Best Reroll Targets</h3>
+            <p>
+              The tutorial excludes Pilgrims, Overspec, limited and collaboration units. The live
+              probability list is authoritative.
+            </p>
+            <p>
+              <a href={recruitGuideSource}>Recruitment rules reference</a>
+            </p>
+            <h3>Tutorial pool candidates (verify displayed probability list)</h3>
             <div className={styles.rerollRow}>
-              {rerollTargets.map((entry) => (
-                <div key={entry.character}>
-                  <CharacterAvatar name={entry.character} />
-                  <strong>{entry.character}</strong>
-                  <span>{entry.priority}</span>
+              {eligibleRerollCandidates.map((entry) => (
+                <div key={entry.name}>
+                  <CharacterAvatar name={entry.name} />
+                  <strong>{entry.name}</strong>
+                  <span>{entry.reason}</span>
                 </div>
               ))}
             </div>
@@ -854,6 +1317,30 @@ export function NikkeTierListPage() {
 
           <section id="wishlist" className={styles.panel}>
             <h2>◎ Wishlist Priority</h2>
+            <p>
+              First copy: prioritize missing roles. For the level-160 wall, focus on five SSRs close
+              to three limit breaks.
+            </p>
+            <p>Favorite Items need two limit breaks, bond 30, SR doll 15 and a quest.</p>
+            <p>
+              <a href={progressionGuideSource}>Progression rules reference</a>
+            </p>
+            <p>
+              Fill all 20 slots after 40 ordinary recruits: five each for Elysion, Missilis, Tetra,
+              and Pilgrim/Overspec. These are role-based candidate plans; replace unavailable units
+              with eligible units you own or need.{" "}
+              <a href="https://nikke.gg/december-26-patch-notes/">Pool rules</a>.
+            </p>
+            <p>Overspec uses Pilgrim/Overspec slots, not manufacturer slots.</p>
+            <p>New Player and General PvE intentionally share a role-first baseline.</p>
+            <p>
+              Pool evidence reviewed December 12, 2026.{" "}
+              <a href="https://nikkers.cc/updates/2026-12-03">December 3 notice</a>
+              {" · "}
+              <a href="https://nikkers.cc/updates/2026-06-11">June 11 notice</a>
+              {" · "}
+              <a href="https://nikkers.cc/updates/2026-05-14">May 14 notice</a>
+            </p>
             <div className={styles.panelTabs}>
               {["New Player", "General PvE", "Raid", "PvP"].map((tab) => (
                 <button
@@ -867,15 +1354,12 @@ export function NikkeTierListPage() {
                 </button>
               ))}
             </div>
-            <div className={styles.wishlistRow}>
-              {wishlistEntries.map((entry) => (
-                <div key={entry.character}>
-                  <CharacterAvatar name={entry.character} />
-                  <strong>{entry.character}</strong>
-                  <span>
-                    {wishlist} · {entry.priority}
-                  </span>
-                </div>
+            <div className={styles.editorialTeams}>
+              {Object.entries(wishlistEntries).map(([manufacturer, names]) => (
+                <article key={manufacturer}>
+                  <strong>{manufacturer} · 5 slots</strong>
+                  <p>{names.join(" · ")}</p>
+                </article>
               ))}
             </div>
           </section>
@@ -884,8 +1368,12 @@ export function NikkeTierListPage() {
             <h2>♜ Ranking Methodology</h2>
             <p>
               The Goddess of Victory NIKKE tier list evaluates character performance by game mode,
-              team flexibility, investment requirements, and new-player value, using the recorded{" "}
-              {snapshotPhase.toLowerCase()} snapshot.
+              team flexibility, investment requirements, and new-player value. SSS is a
+              mode-defining option, SS a highly useful core, S a strong option, A a useful
+              conditional option, B a niche option, C/D limited general value. E/F remain available
+              in the archive. Each reviewed phase has separate evidence. Battle-supported still
+              means an editorial grade; provisional grades are not established performance
+              recommendations.
             </p>
             <div className={styles.panelTabs}>
               <button
@@ -922,8 +1410,18 @@ export function NikkeTierListPage() {
 
           <section id="changelog" className={styles.panel}>
             <h2>◴ Changelog / Tier History</h2>
-            <p>Track material NIKKE tier list changes and important ranking updates.</p>
+            <p>
+              Track NIKKE tier list changes, NIKKE character tier list reviews and ranking updates.
+            </p>
             <div className={styles.changeList}>
+              <div>
+                <span>{catalogObservedOn}</span>
+                <strong>Catalog and winter recruitment schedule</strong>
+                <em>
+                  Six additions; original E/F archive semantics restored; separate winter editorial
+                  reviews, build conditions and evidence.
+                </em>
+              </div>
               <div>
                 <span>{snapshotDate}</span>
                 <strong>
@@ -936,39 +1434,20 @@ export function NikkeTierListPage() {
             </div>
           </section>
 
-          <section id="banner-advice" className={styles.panel}>
-            <h2>▣ Banner Advice · Snapshot</h2>
-            <div className={styles.bannerBody}>
-              <CharacterAvatar name={currentBanner.character} />
-              <div>
-                <div className={styles.bannerBadges}>
-                  <span>{currentBanner.pullRecommendation}</span>
-                  <span>{currentBanner.limitedStatus}</span>
-                </div>
-                <strong>{currentBanner.character}</strong>
-                <ul>
-                  <li>{currentBanner.bannerName}</li>
-                  <li>
-                    {currentBanner.startDate} – {currentBanner.endDate}
-                  </li>
-                  <li>
-                    Banner status recorded {currentBanner.asOf}; confirm the live schedule in-game
-                    before pulling.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </section>
+          <BannerPanel />
 
           <section className={styles.panel}>
             <h2>▤ Data Sources</h2>
             <p>
-              Rankings use the {snapshotDate} {snapshotPhase.toLowerCase()} snapshot (
-              {snapshotVersion}) and its audited source log.
+              Archive source log: {snapshotDate} · {snapshotVersion}. Winter editorial profiles link
+              directly to individual skills and observed battle records. Unreviewed entries receive
+              no winter grade.
             </p>
             <div className={styles.evidenceGrid}>
               {sourceSummary.map((source) => (
-                <span key={source.url}>{source.name}</span>
+                <a key={source.url} href={source.url}>
+                  {source.name}
+                </a>
               ))}
             </div>
           </section>

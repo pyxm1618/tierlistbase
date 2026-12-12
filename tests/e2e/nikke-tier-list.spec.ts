@@ -2,11 +2,15 @@ import { expect, test } from "@playwright/test";
 
 import nikkeData from "../../nikke-real-data.json" with { type: "json" };
 import { routeRegistry } from "@/config/routes.config";
+import type { ModeKey } from "@/modules/nikke-tier-list/data";
+import { matchesBurstType } from "@/modules/nikke-tier-list/list-controls";
+import { editorialRatings } from "@/modules/nikke-tier-list/editorial-data";
 import {
   snapshotDate,
   snapshotPhase,
   snapshotVersion,
 } from "@/modules/nikke-tier-list/snapshot-metadata";
+import { catalogAdditions } from "@/modules/nikke-tier-list/stage4b-data";
 
 const route = "/nikke/tier-list";
 const hasProjectRouteInventory = routeRegistry.routes.some((entry) => entry.route === route);
@@ -15,21 +19,36 @@ const CURRENT_RANKING_CLAIM =
   /\bcurrent (?:character |meta )?\w*rankings?\b|\blatest (?:character )?rankings?\b/i;
 
 const rankingModes = [
-  { label: "CAMPAIGN / TOWER TIER LIST", tier: "campaignTier" },
-  { label: "BOSS / RAID TIER LIST", tier: "bossTier" },
-  { label: "PVP / ARENA TIER LIST", tier: "pvpTier" },
+  { label: "CAMPAIGN / TOWER TIER LIST", tier: "campaign" },
+  { label: "BOSS / RAID TIER LIST", tier: "boss" },
+  { label: "PVP / ARENA TIER LIST", tier: "pvp" },
 ] as const;
 const teamModes = [
   { label: "Campaign Team", key: "campaign" },
   { label: "Boss / Raid Team", key: "boss" },
   { label: "PvP Team", key: "pvp" },
 ] as const;
-const tiers = ["SSS", "SS", "S", "A", "B", "C", "D"];
+const tiers = ["SSS", "SS", "S", "A", "B", "C", "D", "E", "F", "NR"];
 
-function tierOrderedRoster(tier: (typeof rankingModes)[number]["tier"]) {
+const characters = [
+  ...nikkeData.characters.map((row) => ({
+    name: row.name,
+    burst: row.name === "Rapi: Red Hood" ? "Burst I/III" : row.burstType,
+    weapon: row.weapon,
+    ratings: editorialRatings(row.name, "Reviewed build", row.hasFavoriteItem),
+  })),
+  ...catalogAdditions.map((row) => ({
+    name: row.name,
+    burst: row.burst,
+    weapon: row.weapon,
+    ratings: editorialRatings(row.name, "Reviewed build", false),
+  })),
+];
+
+function tierOrderedRoster(tier: ModeKey) {
   return tiers.flatMap((rating) =>
-    nikkeData.characters
-      .filter((character) => character[tier] === rating)
+    characters
+      .filter((character) => character.ratings[tier] === rating)
       .sort((a, b) => a.name.localeCompare(b.name)),
   );
 }
@@ -113,7 +132,7 @@ test("NIKKE defaults to the active mode's tiers and names within each tier", asy
       expected.map((character) => character.name),
     );
     await expect(list.locator("button > span")).toHaveText(
-      expected.map((character) => character[mode.tier]),
+      expected.map((character) => character.ratings[mode.tier]),
     );
   }
 });
@@ -124,7 +143,7 @@ test("NIKKE preserves user-selected sorting when changing modes", async ({ page 
   const names = page
     .getByRole("region", { name: "Character List", exact: true })
     .locator("button > strong");
-  const alphabetical = nikkeData.characters
+  const alphabetical = characters
     .map((character) => character.name)
     .sort((a, b) => a.localeCompare(b));
   await sort.selectOption("Name");
@@ -135,7 +154,7 @@ test("NIKKE preserves user-selected sorting when changing modes", async ({ page 
   }
   for (const option of ["Tier", "Default"]) {
     await sort.selectOption(option);
-    await expect(names).toHaveText(tierOrderedRoster("pvpTier").map((character) => character.name));
+    await expect(names).toHaveText(tierOrderedRoster("pvp").map((character) => character.name));
   }
 });
 
@@ -143,7 +162,7 @@ test("NIKKE Burst filters include recorded stages without inferring special role
   page,
 }) => {
   await page.goto(route);
-  const burst = page.getByRole("group", { name: "Burst Type", exact: true });
+  const burst = page.getByRole("group", { name: "Burst Type (nominal)", exact: true });
   const names = page
     .getByRole("region", { name: "Character List", exact: true })
     .locator("button > strong");
@@ -152,15 +171,13 @@ test("NIKKE Burst filters include recorded stages without inferring special role
     const button = burst.getByRole("button", { name: label, exact: true });
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
-    const expected = tierOrderedRoster("campaignTier")
-      .filter(
-        (character) => character.burstType === label || character.burstType === "Burst I/II/III",
-      )
+    const expected = tierOrderedRoster("campaign")
+      .filter((character) => matchesBurstType(character.burst, label))
       .map((character) => character.name);
     await expect(names).toHaveText(expected);
     expect(expected).toContain("Red Hood");
-    if (label === "Burst I" || label === "Burst II")
-      expect(expected).not.toContain("Rapi: Red Hood");
+    if (label === "Burst I" || label === "Burst III") expect(expected).toContain("Rapi: Red Hood");
+    else expect(expected).not.toContain("Rapi: Red Hood");
   }
 });
 
@@ -173,18 +190,16 @@ test("NIKKE supports MG with combined filters, search and Reset All", async ({ p
   const mg = weapon.getByRole("button", { name: "MG", exact: true });
   await mg.click();
   await expect(mg).toHaveAttribute("aria-pressed", "true");
-  const mgRoster = tierOrderedRoster("campaignTier").filter(
-    (character) => character.weapon === "MG",
-  );
+  const mgRoster = tierOrderedRoster("campaign").filter((character) => character.weapon === "MG");
   await expect(names).toHaveText(mgRoster.map((character) => character.name));
 
   await page
-    .getByRole("group", { name: "Burst Type", exact: true })
+    .getByRole("group", { name: "Burst Type (nominal)", exact: true })
     .getByRole("button", { name: "Burst III", exact: true })
     .click();
   await expect(names).toHaveText(
     mgRoster
-      .filter((character) => character.burstType === "Burst III")
+      .filter((character) => matchesBurstType(character.burst, "Burst III"))
       .map((character) => character.name),
   );
   await page
@@ -198,14 +213,12 @@ test("NIKKE supports MG with combined filters, search and Reset All", async ({ p
   );
 
   await page.getByRole("button", { name: "Reset All", exact: true }).click();
-  await expect(names).toHaveText(
-    tierOrderedRoster("campaignTier").map((character) => character.name),
-  );
+  await expect(names).toHaveText(tierOrderedRoster("campaign").map((character) => character.name));
   await expect(mg).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByRole("searchbox", { name: "Search characters", exact: true })).toHaveValue(
     "",
   );
-  for (const label of ["Burst Type", "Weapon", "Element"]) {
+  for (const label of ["Burst Type (nominal)", "Weapon", "Element"]) {
     await expect(
       page
         .getByRole("group", { name: label, exact: true })
@@ -273,4 +286,114 @@ test("NIKKE mode changes reset the lineup selection without a stale team index",
       teams.getByRole("group", { name: "Selected team members", exact: true }).locator("strong"),
     ).toHaveText(first.members);
   }
+});
+
+test("NIKKE exposes catalog additions and nominal cooldown without inventing grades", async ({
+  page,
+}) => {
+  await page.goto(route);
+  const search = page.getByRole("searchbox", { name: "Search characters", exact: true });
+  await search.fill("Quiry: Blind Rudolph");
+  const list = page.getByRole("region", { name: "Character List", exact: true });
+  await expect(list.locator("button > strong")).toHaveText(["Quiry: Blind Rudolph"]);
+  await expect(list.locator("button > span")).toHaveText(["A"]);
+  await page
+    .getByRole("group", { name: "Burst Cooldown (nominal)" })
+    .getByRole("button", { name: "20s", exact: true })
+    .click();
+  await expect(list.locator("button > strong")).toHaveCount(0);
+  await page
+    .getByRole("group", { name: "Burst Cooldown (nominal)" })
+    .getByRole("button", { name: "40s", exact: true })
+    .click();
+  await list.getByRole("button", { name: /Quiry: Blind Rudolph/ }).click();
+  await expect(page.getByRole("complementary", { name: "Character Detail" })).toContainText(
+    "Provisional",
+  );
+  await expect(page.locator("#banner-advice")).toContainText("Bready: Santa Stollen");
+  await expect(page.locator("#banner-advice")).toContainText("Quiry: Blind Rudolph");
+});
+
+for (const viewport of [
+  { width: 1440, height: 1000 },
+  { width: 390, height: 844 },
+]) {
+  test(`NIKKE editorial build and phase evidence at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(route);
+    const list = page.getByRole("region", { name: "Character List", exact: true });
+    const detail = page.getByRole("complementary", { name: "Character Detail" });
+    const build = page.getByRole("combobox", { name: "Build / ranking view" });
+    await page.getByRole("searchbox", { name: "Search characters", exact: true }).fill("Viper");
+    await list.getByRole("button", { name: /Viper/ }).click();
+    await build.selectOption("Base");
+    await expect(detail).toContainText("Base · Editorial");
+    await build.selectOption("Phase 3");
+    await expect(detail).toContainText("Phase 3 · Editorial");
+    await expect(detail).toContainText("re-enters B2");
+    await build.selectOption("Phase 1");
+    await expect(list.locator("button > span")).toHaveText(["A"]);
+    await expect(detail).toContainText("Phase 1 · Editorial");
+    await expect(detail).toContainText("still advances B2");
+    await build.selectOption("Archive");
+    await expect(detail).toContainText("October archive only");
+    await build.selectOption("Reviewed build");
+    await page.getByRole("searchbox", { name: "Search characters", exact: true }).fill("Crown");
+    await list.getByRole("button", { name: /Crown/ }).click();
+    await expect(detail).toContainText("Battle-supported");
+    await expect(
+      detail.getByRole("link", { name: "Observed battle or controlled test" }),
+    ).toHaveCount(1);
+    await page.getByRole("button", { name: "Boss / Raid Team", exact: true }).click();
+    await expect(
+      page.getByRole("region", { name: "Reviewed team plans" }).locator("article"),
+    ).toHaveCount(5);
+  });
+}
+
+test("NIKKE Quick Picks opens its own mode and clears conflicting filters", async ({ page }) => {
+  await page.goto(route);
+  const build = page.getByRole("combobox", { name: "Build / ranking view" });
+  await build.selectOption("Archive");
+  for (const title of ["Campaign picks", "Boss picks", "Arena picks", "Starter value"]) {
+    await expect(
+      page.locator("#quick-picks article").filter({ hasText: title }).getByRole("button"),
+    ).not.toHaveCount(0);
+  }
+  await page.getByRole("searchbox", { name: "Search characters", exact: true }).fill("unmatched");
+  const pick = page
+    .locator("#quick-picks article")
+    .filter({ hasText: "Boss picks" })
+    .getByRole("button")
+    .first();
+  const name = (await pick.locator("span").last().innerText()).trim();
+  await pick.click();
+  await expect(build).toHaveValue("Reviewed build");
+  await expect(page.getByRole("button", { name: /BOSS \/ RAID TIER LIST/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.getByRole("searchbox", { name: "Search characters", exact: true })).toHaveValue(
+    "",
+  );
+  await expect(
+    page
+      .getByRole("complementary", { name: "Character Detail" })
+      .getByRole("heading", { name, exact: true }),
+  ).toBeVisible();
+});
+
+test("NIKKE shows effective cycle warnings with nominal filters", async ({ page }) => {
+  await page.goto(route);
+  const build = page.getByRole("combobox", { name: "Build / ranking view" });
+  const search = page.getByRole("searchbox", { name: "Search characters", exact: true });
+  const list = page.getByRole("region", { name: "Character List", exact: true });
+  await search.fill("Milk");
+  await build.selectOption("Phase 1");
+  const milk = list.getByRole("button").filter({ has: page.getByText("Milk", { exact: true }) });
+  await expect(milk).toHaveCount(1);
+  await expect(milk).toContainText("effective 20s");
+  await search.fill("Viper");
+  await build.selectOption("Phase 3");
+  await expect(list.getByRole("button", { name: /Viper/ })).toContainText("another advancing B2");
 });

@@ -8,13 +8,16 @@ const ratingScore: Record<Rating, number> = {
   B: 3,
   C: 2,
   D: 1,
+  E: 0,
+  F: -1,
+  NR: -2,
 };
 
-export function sortCharacters(
-  roster: readonly Character[],
+export function sortCharacters<T extends Character>(
+  roster: readonly T[],
   mode: ModeKey,
   sort = "Default",
-): Character[] {
+): T[] {
   return [...roster].sort((a, b) => {
     if (sort === "Name") return a.name.localeCompare(b.name);
     return (

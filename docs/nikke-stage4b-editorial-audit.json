@@ -1,0 +1,46 @@
+{
+  "editorialDate": "2026-12-12",
+  "editorialUpdate": "December winter update (December 3 / December 10 releases)",
+  "catalogCount": 209,
+  "favoriteItemCount": 21,
+  "stateCount": 272,
+  "stateModeGradeCount": 816,
+  "evidence": {
+    "editorial": 790,
+    "battleSupported": 20,
+    "provisional": 6
+  },
+  "byMode": [
+    {
+      "mode": "campaign",
+      "editorial": 201,
+      "battleSupported": 6,
+      "provisional": [
+        "Bready: Santa Stollen",
+        "Quiry: Blind Rudolph"
+      ],
+      "unreviewed": []
+    },
+    {
+      "mode": "boss",
+      "editorial": 197,
+      "battleSupported": 10,
+      "provisional": [
+        "Bready: Santa Stollen",
+        "Quiry: Blind Rudolph"
+      ],
+      "unreviewed": []
+    },
+    {
+      "mode": "pvp",
+      "editorial": 203,
+      "battleSupported": 4,
+      "provisional": [
+        "Bready: Santa Stollen",
+        "Quiry: Blind Rudolph"
+      ],
+      "unreviewed": []
+    }
+  ],
+  "limitations": "Editorial grades are judgments. Observed records support conditional usage, not controlled roster-wide comparisons."
+}

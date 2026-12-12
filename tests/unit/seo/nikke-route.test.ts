@@ -12,7 +12,7 @@ const hasProjectRoutes = routeRegistry.routes.some(
 
 const TITLE = "NIKKE Tier List – Best Characters in Goddess of Victory";
 const DESCRIPTION =
-  "Review the Goddess of Victory NIKKE tier list as a v122.8 pre-anniversary character ranking snapshot from October 25, 2026, with Campaign, Boss and PvP tiers.";
+  "Review the Goddess of Victory NIKKE tier list: December 12, 2026 editorial Campaign, Boss and PvP grades, builds and the v122.8 pre-anniversary archive.";
 
 describe("NIKKE production SEO release", () => {
   it("registers the frozen keyword group and snapshot-framed metadata", () => {
@@ -36,7 +36,7 @@ describe("NIKKE production SEO release", () => {
 
     expect(definition.reviewStatus).toBe("reviewed");
     expect(definition.reviewFingerprint).toBe(seoReviewFingerprint(definition));
-    expect(definition.lastModified).toBe("2026-11-07");
+    expect(definition.lastModified).toBe("2026-12-12");
     expect(routeRegistry.sitemapEntries().filter((entry) => entry.route === route)).toHaveLength(1);
   });
 

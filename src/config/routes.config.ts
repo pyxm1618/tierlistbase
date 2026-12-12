@@ -155,18 +155,18 @@ export const routeDefinitions = [
     route: "/nikke/tier-list",
     class: "public_indexable",
     searchIntent:
-      "review a recorded NIKKE character tier ranking snapshot from the v122.8 pre-anniversary roster without treating it as live anniversary rankings",
+      "compare dated NIKKE character tier reviews by mode and build with team and investment guidance and a separate ranking archive",
     primaryKeyword: "nikke tier list",
     secondaryKeywords: ["goddess of victory nikke tier list", "nikke character tier list"],
     title: "NIKKE Tier List – Best Characters in Goddess of Victory",
     description:
-      "Review the Goddess of Victory NIKKE tier list as a v122.8 pre-anniversary character ranking snapshot from October 25, 2026, with Campaign, Boss and PvP tiers.",
+      "Review the Goddess of Victory NIKKE tier list: December 12, 2026 editorial Campaign, Boss and PvP grades, builds and the v122.8 pre-anniversary archive.",
     h1: "NIKKE Tier List",
     pageType: "WebApplication",
     relatedRoutes: ["/", "/privacy", "/terms"],
-    lastModified: "2026-11-07",
+    lastModified: "2026-12-12",
     reviewStatus: "reviewed",
-    reviewFingerprint: "a1bf6747cab2b6dac276ba397795156b0a3242941e3dfcfc2258a3692aa18d8c",
+    reviewFingerprint: "60f8d220b65a4e54261430bf98b12cf363f1a54fd19aa10960b3f2e25a5fdce0",
   },
   {
     route: "/limbus-company/tier-list",
