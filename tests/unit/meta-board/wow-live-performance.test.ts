@@ -11,10 +11,10 @@ const phase = { number: 2, name: "Synthetic phase" };
 const locations = ["Synthetic A", "Synthetic B"];
 const eligibleSpecs = ["Mage::Fire", "Hunter::Beast Mastery", "Warrior::Arms"];
 
-function fixture(
-  role: "dps" | "tank" | "healer" = "dps",
-  mode: "dungeon" | "raid" = "dungeon",
-) {
+type Role = "dps" | "tank" | "healer";
+type Mode = "dungeon" | "raid";
+
+function fixture(role: Role = "dps", mode: Mode = "dungeon") {
   const filters = {
     difficulty: mode === "raid" ? "synthetic-normal" : "all",
     bracket: mode === "raid" ? "synthetic-ten" : "all",

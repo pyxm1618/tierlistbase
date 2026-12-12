@@ -7,7 +7,7 @@ const specKey = z.string().regex(/^[^:]+::[^:]+$/);
 const date = z.iso.datetime();
 const phase = z.object({ number: z.number().int().positive(), name: z.string().min(1) });
 const url = z.url();
-const selector = z.string().min(1).refine((value) => value.trim() === value);
+const selector = z.string().regex(/^\S(?:.*\S)?$/);
 const filtersSchema = z.strictObject({
   difficulty: selector,
   bracket: selector,
@@ -30,7 +30,9 @@ function filterKey(filters: WowLiveFilters) {
 }
 
 function requireComparableScope(mode: string, filters: WowLiveFilters) {
-  if (mode === "raid" && (filters.bracket === "all" || filters.difficulty === "all")) {
+  const selectors = [filters.bracket, filters.difficulty];
+  const aggregate = selectors.some((value) => value.toLowerCase() === "all");
+  if (mode === "raid" && aggregate) {
     throw new Error("Raid requires a specific reviewed bracket and difficulty");
   }
 }
@@ -313,10 +315,7 @@ export function wowLiveBoardKey(board: WowLiveBoard) {
 
 export function parseWowLiveBoards(value: unknown): WowLiveBoard[] {
   const boards = z.array(boardSchema).parse(value);
-  assertUnique(
-    boards.map(wowLiveBoardKey),
-    "public mode/role/scope",
-  );
+  assertUnique(boards.map(wowLiveBoardKey), "public mode/role/scope");
   for (const board of boards) {
     requireComparableScope(board.mode, board.filters);
     assertUnique(board.locations, "public location");
