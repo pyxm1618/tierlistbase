@@ -351,13 +351,26 @@ for (const viewport of [
   });
 }
 
- test("NIKKE Quick Picks opens its own mode and clears conflicting filters", async ({ page }) => {
+test("NIKKE Quick Picks opens its own mode and clears conflicting filters", async ({ page }) => {
   await page.goto(route);
   await page.getByRole("searchbox", { name: "Search characters", exact: true }).fill("unmatched");
-  const pick = page.locator("#quick-picks article").filter({ hasText: "Boss picks" }).getByRole("button").first();
+  const pick = page
+    .locator("#quick-picks article")
+    .filter({ hasText: "Boss picks" })
+    .getByRole("button")
+    .first();
   const name = (await pick.locator("span").last().innerText()).trim();
   await pick.click();
-  await expect(page.getByRole("button", { name: /BOSS \/ RAID TIER LIST/ })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("searchbox", { name: "Search characters", exact: true })).toHaveValue("");
-  await expect(page.getByRole("complementary", { name: "Character Detail" }).getByRole("heading", { name, exact: true })).toBeVisible();
- });
+  await expect(page.getByRole("button", { name: /BOSS \/ RAID TIER LIST/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.getByRole("searchbox", { name: "Search characters", exact: true })).toHaveValue(
+    "",
+  );
+  await expect(
+    page
+      .getByRole("complementary", { name: "Character Detail" })
+      .getByRole("heading", { name, exact: true }),
+  ).toBeVisible();
+});

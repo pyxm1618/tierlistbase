@@ -50,7 +50,7 @@ describe("NIKKE winter editorial evidence", () => {
     expect(editorialRatings("Crown", "Phase 3", false)).toEqual(
       editorialRatings("Crown", "Base", false),
     );
-    expect(editorialRatings("Product 08", "Base", false)).toEqual({
+    expect(editorialRatings("Unknown character", "Base", false)).toEqual({
       campaign: "NR",
       boss: "NR",
       pvp: "NR",
@@ -59,7 +59,23 @@ describe("NIKKE winter editorial evidence", () => {
 
   it("records direct cooldown correction without changing historical inputs", () => {
     expect(characters.find((row) => row.name === "Rem")?.cooldown).toBe("20s");
-    expect(characters.find((row) => row.name === "Rem")?.sources).toContain("https://enikk.app/characters/rem");
+    expect(characters.find((row) => row.name === "Rem")?.sources).toContain(
+      "https://enikk.app/characters/rem",
+    );
+  });
+
+  it("covers every catalog character and recorded Favorite Item state", () => {
+    expect(characters).toHaveLength(209);
+    expect(editorialProfiles).toHaveLength(272);
+    expect(characters.filter((row) => row.favoriteItem)).toHaveLength(21);
+    for (const character of characters) {
+      const phases = character.favoriteItem ? (["Base", "Phase 1", "Phase 2", "Phase 3"] as const) : (["Base"] as const);
+      for (const phase of phases) {
+        expect(getEditorialProfile(character.name, phase, character.favoriteItem)?.phase).toBe(phase);
+        expect(Object.values(editorialRatings(character.name, phase, character.favoriteItem))).not.toContain("NR");
+      }
+    }
+    expect(editorialProfiles.flatMap((profile) => profile.grades).filter((grade) => grade.kind === "Provisional")).toHaveLength(6);
   });
 
   it("keeps team members distinct and avoids reusing characters across a multi-team allocation", () => {

@@ -2,6 +2,7 @@ import type { ModeKey, Rating } from "./data";
 import { expandedEditorialProfiles } from "./editorial-expansion";
 import { specialistProfiles } from "./editorial-specialists";
 import { supplementalProfiles } from "./editorial-supplemental";
+import { legacyProfiles } from "./editorial-legacy";
 
 export const editorialDate = "2026-12-12";
 export const editorialUpdate = "December winter update (December 3 / December 10 releases)";
@@ -47,6 +48,7 @@ export const editorialProfiles: EditorialProfile[] = [
   ...expandedEditorialProfiles,
   ...specialistProfiles,
   ...supplementalProfiles,
+  ...legacyProfiles,
   {
     name: "Crown",
     phase: "Base",

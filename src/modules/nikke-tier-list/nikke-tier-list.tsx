@@ -126,7 +126,11 @@ function CharacterAvatar({
 
   if (catalogOnly) {
     return (
-      <div className={containerClass} role="img" aria-label={`${name}: verified portrait unavailable`}>
+      <div
+        className={containerClass}
+        role="img"
+        aria-label={`${name}: verified portrait unavailable`}
+      >
         <span aria-hidden="true">{name.slice(0, 2).toUpperCase()}</span>
       </div>
     );
@@ -1366,7 +1370,9 @@ export function NikkeTierListPage() {
 
           <section id="changelog" className={styles.panel}>
             <h2>◴ Changelog / Tier History</h2>
-            <p>Track NIKKE tier list changes, NIKKE character tier list reviews and ranking updates.</p>
+            <p>
+              Track NIKKE tier list changes, NIKKE character tier list reviews and ranking updates.
+            </p>
             <div className={styles.changeList}>
               <div>
                 <span>{catalogObservedOn}</span>

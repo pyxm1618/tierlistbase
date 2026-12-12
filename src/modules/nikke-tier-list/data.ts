@@ -51,7 +51,10 @@ const historicalCharacters: Character[] = rawData.characters.map(
     name: character.name,
     rarity: character.rarity as Character["rarity"],
     burst: character.name === "Rapi: Red Hood" ? "Burst I/III" : character.burstType,
-    cooldown: character.name === "Rem" ? catalogFieldCorrections.Rem.cooldown : (character.burstCooldown as Character["cooldown"]),
+    cooldown:
+      character.name === "Rem"
+        ? catalogFieldCorrections.Rem.cooldown
+        : (character.burstCooldown as Character["cooldown"]),
     element: character.element as Character["element"],
     weapon: character.weapon as Character["weapon"],
     classType: character.class as Character["classType"],
