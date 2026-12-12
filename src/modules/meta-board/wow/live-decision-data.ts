@@ -24,6 +24,10 @@ export const WOW_LIVE_SOURCES = {
     "https://news.blizzard.com/en-us/article/24315643/return-to-azeroth-in-world-of-warcraft-forever",
   classTuning:
     "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026",
+  paladinDeepDive:
+    "https://news.blizzard.com/en-us/article/24302099/world-of-warcraft-forever-class-deep-dives-paladin",
+  betaFinalNotes:
+    "https://us.forums.blizzard.com/en/wow/t/wow-forever-beta-development-notes-%E2%80%93-updated-november-2/2360696/9",
   leveling: "https://overgear.com/guides/wow-forever/best-leveling-class/",
   playerExperience:
     "https://www.reddit.com/r/wowforever/comments/1yif46f/some_notes_on_early_leveling_with_different/",
@@ -209,13 +213,13 @@ export const WOW_LIVE_PERFORMANCE_STATUS = [
     mode: "Level 60 dungeons",
     status: "Log-Backed (Preliminary)",
     reason:
-      "Phase 2 Forever Logs across 5 core Level 55-60 dungeons; DPS output tiers plus descriptive Tank/Healer stats and mechanic evaluations. Blackmaw Hold and Shaper's Terrace are not yet in Forever Logs Phase 2.",
+      "Phase 2 Forever Logs across 5 core Level 55-60 dungeons; only full 5/5 location-coverage specs enter main rankings, while partial-coverage specs stay separate. Blackmaw Hold and Shaper's Terrace are not yet in Forever Logs Phase 2.",
   },
   {
     mode: "Level 60 raids",
     status: "Log-Backed (Preliminary)",
     reason:
-      "Phase 2 Forever Logs across The Barrow Deeps (10p), Hyjal Summit (20p) and Onyxia's Lair (40p), with Standard and Boss-Only DPS views plus descriptive Tank/Healer stats and mechanic evaluations.",
+      "Phase 2 Forever Logs across The Barrow Deeps (10p), Hyjal Summit (20p) and Onyxia's Lair (40p), with Standard and Boss-Only boss-target DPS views plus descriptive Tank/Healer stats and mechanic evaluations.",
   },
   {
     mode: "PvP",
@@ -352,7 +356,7 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     dungeon: "A pet can maintain pressure while the player manages range and traps.",
     raid: "Check pet uptime and survival as well as player damage in boss mechanics.",
     groupValue:
-      "Consistent ranged damage on movement-heavy fights, Misdirection/traps and pull control.",
+      "Consistent ranged damage on movement-heavy fights, Freezing Trap control, Hunter's Mark and Tranquilizing Shot.",
     limit: "December pet hit, damage and health fixes make pre-fix comparisons unreliable.",
     sources: ["clientGuides", "talentChanges", "classTuning"],
   },
@@ -374,7 +378,7 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     dungeon: "Traps and close-range tools suit a group that can maintain controlled packs.",
     raid: "Compare melee and ranged configurations separately on bosses.",
     groupValue:
-      "Trap control and flexible hybrid range profile when encounters allow close positioning.",
+      "Trap control, Tranquilizing Shot and flexible hybrid range profile when encounters allow close positioning.",
     limit:
       "Recent trap fixes and damage tuning affect the evidence; avoid treating all Survival builds alike.",
     sources: ["clientGuides", "talentChanges", "classTuning"],
@@ -406,8 +410,7 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     providerKey: "Mage::Frost",
     dungeon: "Range and slows can reduce pressure on the party during controlled pulls.",
     raid: "Assess boss susceptibility to control separately from raw spell damage.",
-    groupValue:
-      "Best-in-class kiting, AoE slows, Polymorph, decurse and safe dungeon pack control.",
+    groupValue: "Strong kiting, AoE slows, Polymorph, decurse and safe dungeon pack control.",
     limit: "Defensive and control value does not imply the highest raid DPS.",
     sources: ["clientGuides", "talentChanges", "classTuning"],
   },
@@ -417,9 +420,10 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     providerKey: "Paladin::Retribution",
     dungeon: "Melee damage comes with blessings and situational defensive support.",
     raid: "Consider available blessings, melee uptime and the needs of the raid.",
-    groupValue: "Baseline Blessing of Kings/Wisdom, auras, Cleanse and emergency defensive saves.",
+    groupValue:
+      "Paladin baseline Blessing of Kings/Wisdom, auras, Cleanse and situational defensive saves.",
     limit: "December tuning changed damage and threat-related effects; avoid old Beta grades.",
-    sources: ["clientGuides", "talentChanges", "classTuning"],
+    sources: ["clientGuides", "talentChanges", "classTuning", "paladinDeepDive"],
   },
   {
     role: "DPS",
@@ -429,7 +433,7 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
       "Sustained Shadow pressure is useful where targets live long enough for periodic damage.",
     raid: "Shadow effects and support value depend on the encounter and the group's composition.",
     groupValue:
-      "Vampiric party sustain, Fortitude/Spirit buffs, dispels and strong boss-only damage.",
+      "Vampiric party sustain, Fortitude/Spirit buffs, dispels and steady boss-target pressure.",
     limit: "December Shadow tuning changes the comparison; mana remains a consideration.",
     sources: ["clientGuides", "talentChanges", "classTuning"],
   },
@@ -439,7 +443,7 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     providerKey: "Rogue::Assassination",
     dungeon: "Poisons and focused attacks suit durable priority targets.",
     raid: "Compare poison uptime and target switches on each boss.",
-    groupValue: "Top-end single-target boss pressure, reliable Kick interrupts and Sap control.",
+    groupValue: "Strong boss-target pressure, reliable Kick interrupts and Sap control.",
     limit: "December Rogue damage tuning invalidates simple launch-week carryover.",
     sources: ["clientGuides", "talentChanges", "classTuning"],
   },
@@ -459,7 +463,8 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     providerKey: "Rogue::Subtlety",
     dungeon: "Stealth-based opening tools help select and control priority targets.",
     raid: "Compare sustained boss uptime rather than only opening burst.",
-    groupValue: "Strong raid boss output in current logs, Kick interrupts and utility openers.",
+    groupValue:
+      "Strong raid boss-target output in current logs, Kick interrupts and utility openers.",
     limit: "Different opener opportunities and December tuning require separate evidence.",
     sources: ["clientGuides", "talentChanges", "classTuning"],
   },
@@ -471,7 +476,7 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
       "Ranged spell attacks and totems support parties that can remain within effective range.",
     raid: "Consider spell uptime, mana and the group's elemental support needs.",
     groupValue:
-      "Top dungeon Chain Lightning burst, caster totems, interrupts and purge/poison utility.",
+      "High dungeon burst potential, raid-wide totems (such as Flametongue/Grace of Air), interrupts and purge/cleanse utility.",
     limit: "December Elemental mana and cooldown changes affect sustained performance.",
     sources: ["clientGuides", "talentChanges", "classTuning"],
   },
@@ -481,7 +486,8 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     providerKey: "Shaman::Enhancement",
     dungeon: "Melee weapon damage and totems fit parties with reliable melee access.",
     raid: "Assess weapon-dependent output, movement and party utility together.",
-    groupValue: "High-value melee totems (Windfury/Strength), interrupts and purge/dispel support.",
+    groupValue:
+      "Raid-wide melee totems (Windfury, Strength of Earth, Grace of Air), interrupts and purge/cleanse support.",
     limit:
       "December spell changes require fresh data; do not infer strength from old weapon builds.",
     sources: ["clientGuides", "talentChanges", "classTuning"],
@@ -492,7 +498,7 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     providerKey: "Warlock::Affliction",
     dungeon: "Periodic damage suits longer pulls with multiple durable targets.",
     raid: "Compare damage-over-time uptime on bosses and target transitions.",
-    groupValue: "Curses, Healthstones, Soulstone, Summoning and top-tier sustained raid boss DPS.",
+    groupValue: "Curses, Healthstones, Soulstone, Summoning and sustained boss-target pressure.",
     limit: "Short-lived targets and movement change the value of long-duration effects.",
     sources: ["clientGuides", "talentChanges", "classTuning"],
   },
@@ -513,8 +519,9 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     providerKey: "Warlock::Destruction",
     dungeon: "Direct spell damage supports focused priority targets.",
     raid: "Consider spell uptime and mana across the encounter length.",
-    groupValue: "Strong dungeon direct burst plus Curses, Healthstones and Soulstone support.",
-    limit: "Raid sample coverage is currently thin (Pending in raid logs); check boss mana needs.",
+    groupValue: "Direct spell burst plus Curses, Healthstones and Soulstone support.",
+    limit:
+      "Incomplete location coverage currently keeps Destruction out of full-coverage main rankings; check boss mana needs.",
     sources: ["clientGuides", "talentChanges", "classTuning"],
   },
   {
@@ -526,7 +533,7 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     groupValue:
       "Battle Shout, Sunder Armor, interrupts and sweeping cleave when gear supports rage.",
     limit:
-      "Log coverage is currently Pending in both dungeons and raids; weapon quality drives output.",
+      "Log coverage is currently partial/pending in both dungeons and raids; weapon quality drives output.",
     sources: ["clientGuides", "talentChanges", "classTuning"],
   },
   {
@@ -557,10 +564,10 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     dungeon: "Consecration and other Holy attacks help establish threat across a pack.",
     raid: "Assess Holy threat, defensive cooldowns and the encounter damage profile.",
     groupValue:
-      "Baseline Consecration AoE threat, taunting Judgement, Blessings, Cleanse and block sustain.",
+      "Baseline Consecration AoE threat, taunting Judgement, Paladin baseline Blessings, Cleanse and block sustain.",
     limit:
       "December Righteous Fury threat increased while several damage effects decreased; no kick interrupt.",
-    sources: ["classTuning", "clientGuides", "tankMechanics"],
+    sources: ["classTuning", "clientGuides", "tankMechanics", "paladinDeepDive"],
   },
   {
     role: "Tank",
@@ -578,11 +585,18 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     spec: "Holy Paladin",
     providerKey: "Paladin::Holy",
     dungeon: "Direct healing supports focused damage on the tank and emergency saves.",
-    raid: "Consider assigned tank healing instead of comparing raw group HPS alone.",
+    raid: "Consider assigned tank healing and roster blessing coverage rather than raw group HPS alone.",
     groupValue:
-      "Premier tank-healing efficiency, Blessings, auras, Cleanse and Blessing of Protection/Freedom.",
-    limit: "Check movement, raid-wide healing demand and mana on long encounters.",
-    sources: ["classTuning", "clientGuides", "healerMechanics"],
+      "Holy-focused single-target tank healing and mana efficiency; shares Paladin baseline Blessings (Kings/Wisdom), auras, Cleanse and Blessing of Protection/Freedom when no other Paladin covers them.",
+    limit:
+      "Blessing of Salvation was removed before launch; value depends on tank-healing needs and existing Paladin coverage in the roster.",
+    sources: [
+      "classTuning",
+      "clientGuides",
+      "healerMechanics",
+      "paladinDeepDive",
+      "betaFinalNotes",
+    ],
   },
   {
     role: "Healer",
@@ -592,7 +606,8 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     raid: "Plan mitigation and shielding around predictable incoming damage.",
     groupValue:
       "Proactive shields/damage prevention, Fortitude/Spirit buffs and Magic/Disease dispels.",
-    limit: "Separate prevented damage and actual healing; raid log coverage is currently Pending.",
+    limit:
+      "Separate prevented damage and actual healing; raid log coverage is currently partial/pending.",
     sources: ["classes", "clientGuides", "healerMechanics"],
   },
   {
@@ -611,10 +626,10 @@ export const WOW_ENDGAME_ROLE_DECISIONS: readonly EndgameRoleDecision[] = [
     spec: "Restoration Shaman",
     providerKey: "Shaman::Restoration",
     dungeon: "Chain Heal and totems support groups that remain within effective range.",
-    raid: "Choose assignments where chained healing and party utility can reach allies.",
+    raid: "Choose assignments where chained healing, raid-wide totems and group-scoped Mana Tide can contribute.",
     groupValue:
-      "High-value stacked group Chain Heal, Mana Tide/party totems, Tremor and Disease/Poison cleanse.",
-    limit: "Spread players or long movement windows can reduce the value of these tools.",
+      "Stacked-target Chain Heal, raid-wide totems (such as Strength of Earth, Grace of Air, Windfury, Flametongue), group-scoped Mana Tide Totem, Tremor and Disease/Poison cleanse.",
+    limit: "Spread players or long movement windows can reduce the value of chained healing.",
     sources: ["classes", "clientGuides", "healerMechanics"],
   },
   {
@@ -662,22 +677,25 @@ export type TankEditorialEvaluation = {
   readonly sources: readonly DecisionSource[];
 };
 
-// Mechanic-based editorial guidance for Tanks. DTPS is never treated as a strength tier.
+// Mechanic-based editorial guidance for Tanks. DTPS is never treated as a strength tier,
+// and aggregate /statistics logs cannot establish block uptime or tank-assignment causality.
 export const WOW_TANK_ROLE_EVALUATIONS: readonly TankEditorialEvaluation[] = [
   {
     providerKey: "Paladin::Protection",
     spec: "Protection Paladin",
     mode: "dungeon",
-    roleFocus: "Strongest multi-target pack control · Mechanic Editorial",
+    roleFocus: "Multi-target pack control specialist · Mechanic Editorial",
     survival:
       "Plate armor, active block mitigation and self-recovery handle frequent dungeon packs.",
     threat:
       "Baseline Consecration plus December Righteous Fury threat buffs secure AoE pulls cleanly.",
     cooldownsAndControl:
       "Taunting Judgement and defensive saves cover emergencies, but lacks a dedicated kick interrupt.",
-    groupUtility: "Baseline Blessings, auras and Cleanse add major five-player value.",
-    dtpsNote: "Lower dungeon DTPS index reflects strong block uptime on multi-mob packs.",
-    sources: ["classTuning", "clientGuides", "tankMechanics"],
+    groupUtility:
+      "Paladin baseline Blessings (Kings/Wisdom), auras and Cleanse add strong five-player value when no other Paladin is present.",
+    dtpsNote:
+      "Observed dungeon DTPS index sits below the 100 cohort median; shield/block mechanics, pull pacing or party composition may influence damage taken, but aggregate logs cannot prove the cause.",
+    sources: ["classTuning", "clientGuides", "tankMechanics", "paladinDeepDive"],
   },
   {
     providerKey: "Warrior::Protection",
@@ -689,7 +707,8 @@ export const WOW_TANK_ROLE_EVALUATIONS: readonly TankEditorialEvaluation[] = [
     cooldownsAndControl:
       "Interrupts, stuns, Shield Wall and Last Stand excel against dangerous caster pulls.",
     groupUtility: "Sunder Armor and Battle Shout amplify physical dungeon comps.",
-    dtpsNote: "Median DTPS stays close to baseline across all five Level 55-60 dungeons.",
+    dtpsNote:
+      "Observed dungeon DTPS index sits near the 100 cohort median; aggregate logs do not expose pull size, interrupt rate or mitigation uptime, so read DTPS as descriptive only.",
     sources: ["classes", "clientGuides", "tankMechanics"],
   },
   {
@@ -704,22 +723,23 @@ export const WOW_TANK_ROLE_EVALUATIONS: readonly TankEditorialEvaluation[] = [
       "Bash interrupt and mobility help control pulls; fewer hard panic buttons than Warrior.",
     groupUtility:
       "Leader of the Pack crit support, Rebirth and Innervate bring strong party utility.",
-    dtpsNote: "Higher dungeon DTPS index reflects no shield block, not automatic tank weakness.",
+    dtpsNote:
+      "Observed dungeon DTPS index sits above the 100 cohort median; lack of shield block, pull style or encounter mix may contribute, and aggregate DTPS cannot establish overall tank weakness.",
     sources: ["classTuning", "clientGuides", "tankMechanics"],
   },
   {
     providerKey: "Warrior::Protection",
     spec: "Protection Warrior",
     mode: "raid",
-    roleFocus: "Primary boss main-tank anchor · Mechanic Editorial",
+    roleFocus: "Single-target boss tank anchor · Mechanic Editorial",
     survival: "Shield Block and uncrittable gearing smooth heavy boss melee swings.",
     threat: "Strong single-target boss threat and reliable taunt swaps under raid buffs.",
     cooldownsAndControl:
-      "Shield Wall and Last Stand remain the benchmark emergency buttons for lethal boss spikes.",
+      "Shield Wall and Last Stand remain benchmark emergency buttons for lethal boss spikes.",
     groupUtility:
       "Sunder Armor, Demoralizing Shout and Battle Shout support raid-wide durability and melee DPS.",
     dtpsNote:
-      "Higher raid DTPS index (especially in Onyxia's Lair) reflects frequent main-tank boss uptime rather than lower durability.",
+      "Observed raid DTPS index is higher than the cohort median; main-tank vs off-tank boss assignment or encounter differences can raise raw DTPS, though aggregate logs cannot prove specific tank assignments.",
     sources: ["classes", "clientGuides", "tankMechanics"],
   },
   {
@@ -728,14 +748,16 @@ export const WOW_TANK_ROLE_EVALUATIONS: readonly TankEditorialEvaluation[] = [
     mode: "raid",
     roleFocus: "Add-tank specialist & main/off-tank hybrid · Mechanic Editorial",
     survival:
-      "Strong block mitigation and mana-on-block sustain during steady multi-target or boss contact.",
-    threat: "Unmatched add pickup via Consecration plus December Righteous Fury threat buffs.",
+      "Block mitigation and mana-on-block sustain fit steady multi-target or boss contact when geared for raid hits.",
+    threat:
+      "Strong multi-target add pickup via baseline Consecration and December Righteous Fury threat buffs.",
     cooldownsAndControl:
       "Taunting Judgement and defensive bubbles cover swaps; coordinate raid interrupts with melee DPS.",
-    groupUtility: "Blessings, auras and Cleanse reduce raid slot pressure.",
+    groupUtility:
+      "Paladin baseline Blessings (Kings/Wisdom), auras and Cleanse reduce raid slot pressure when other Paladins are scarce.",
     dtpsNote:
-      "Lower raid DTPS index partly reflects off-tank/add assignments alongside block mitigation—never read low DTPS alone as an overall tier.",
-    sources: ["classTuning", "clientGuides", "tankMechanics"],
+      "Observed raid DTPS index sits below the 100 cohort median; off-tank/add duties or block profile could influence damage taken, but aggregate logs do not record tank assignments and cannot turn low DTPS into a tier.",
+    sources: ["classTuning", "clientGuides", "tankMechanics", "paladinDeepDive"],
   },
   {
     providerKey: "Druid::Guardian",
@@ -749,9 +771,9 @@ export const WOW_TANK_ROLE_EVALUATIONS: readonly TankEditorialEvaluation[] = [
     cooldownsAndControl:
       "Can shift to Cat DPS when only one tank is needed, adding raid damage on single-tank bosses.",
     groupUtility:
-      "Melee crit aura, Battle Resurrection and Innervate are always valuable in 10/20/40-player rosters.",
+      "Melee crit aura, Battle Resurrection and Innervate add strong utility when the roster lacks another Druid.",
     dtpsNote:
-      "Mid-range raid DTPS index varies sharply with main-tank vs off-tank boss assignment.",
+      "Observed raid DTPS index sits near the 100 cohort median; aggregate logs do not separate main-tank from off-tank or cat-flex windows, so treat DTPS strictly as descriptive context.",
     sources: ["classTuning", "clientGuides", "tankMechanics"],
   },
 ];
@@ -769,7 +791,8 @@ export type HealerEditorialEvaluation = {
   readonly sources: readonly DecisionSource[];
 };
 
-// Mechanic-based editorial guidance for Healers. Raw HPS is never treated as a strength tier.
+// Mechanic-based editorial guidance for Healers. Raw HPS is never treated as a strength tier,
+// and aggregate /statistics logs cannot establish assignment, overheal or full mitigation causality.
 export const WOW_HEALER_ROLE_EVALUATIONS: readonly HealerEditorialEvaluation[] = [
   {
     providerKey: "Priest::Holy",
@@ -783,7 +806,8 @@ export const WOW_HEALER_ROLE_EVALUATIONS: readonly HealerEditorialEvaluation[] =
     manaAndDispels:
       "Magic and Disease dispels solve key Level 55-60 dungeon debuffs; pace flash heals.",
     groupUtility: "Power Word: Fortitude and Divine Spirit strengthen every five-player party.",
-    hpsNote: "Leads descriptive dungeon HPS index due to broad direct and AoE throughput.",
+    hpsNote:
+      "Observed dungeon HPS index sits above the 100 cohort median; broad direct and group healing tools may contribute, though aggregate logs cannot separate encounter pace or overhealing.",
     sources: ["classes", "clientGuides", "healerMechanics"],
   },
   {
@@ -793,11 +817,12 @@ export const WOW_HEALER_ROLE_EVALUATIONS: readonly HealerEditorialEvaluation[] =
     roleFocus: "Proactive damage prevention · Mechanic Editorial",
     effectiveHealing: "Solid direct follow-up once shields absorb initial tank or party spikes.",
     absorbsAndMitigation:
-      "Preventive shields stop deaths before health bars drop—value that raw HPS undercounts.",
+      "Preventive shields help stop deaths before health bars drop—preventive value that raw aggregate HPS cannot fully capture.",
     manaAndDispels:
       "Strong mana control with Magic and Disease dispels for Stratholme/Scholomance.",
     groupUtility: "Fortitude, Spirit and defensive cooldowns keep fragile pulls stable.",
-    hpsNote: "Descriptive HPS stays near baseline even before counting prevented damage.",
+    hpsNote:
+      "Observed dungeon HPS index sits near the 100 cohort median; aggregate avg_hps does not document full preventive mitigation value or encounter assignments.",
     sources: ["classes", "clientGuides", "healerMechanics"],
   },
   {
@@ -811,7 +836,8 @@ export const WOW_HEALER_ROLE_EVALUATIONS: readonly HealerEditorialEvaluation[] =
       "Relies on pre-HoTs rather than absorbs; anticipate sharp tank spikes early.",
     manaAndDispels: "Curse and Poison removal plus Innervate provide steady dungeon uptime.",
     groupUtility: "Mark of the Wild and Battle Resurrection rescue accidental dungeon deaths.",
-    hpsNote: "High sustained throughput keeps dungeon HPS index at or above median.",
+    hpsNote:
+      "Observed dungeon HPS index sits near the 100 cohort median; HoT uptime and pull speed may influence throughput, but aggregate logs do not measure overhealing or emergency saves.",
     sources: ["classes", "clientGuides", "healerMechanics"],
   },
   {
@@ -824,11 +850,11 @@ export const WOW_HEALER_ROLE_EVALUATIONS: readonly HealerEditorialEvaluation[] =
     absorbsAndMitigation:
       "Lacks strong absorption shields; relies on proactive casts and totem protection.",
     manaAndDispels:
-      "Poison/Disease cleansing totems and Mana Spring/Tide help long dungeon clears.",
+      "Poison/Disease cleansing totems and group-scoped Mana Tide help long dungeon clears.",
     groupUtility:
-      "Offensive and defensive totems (Windfury, Tremor, Grounding) speed clears significantly.",
+      "Raid-wide offensive/defensive totems (such as Windfury, Strength of Earth, Grace of Air), Tremor and Grounding speed clears.",
     hpsNote:
-      "Lower descriptive HPS index in spread five-player pulls does not diminish totem value.",
+      "Observed dungeon HPS index sits below the 100 cohort median; party spread, group composition or totem globals may affect logged HPS, and aggregate logs cannot prove the cause.",
     sources: ["classes", "clientGuides", "healerMechanics"],
   },
   {
@@ -837,15 +863,16 @@ export const WOW_HEALER_ROLE_EVALUATIONS: readonly HealerEditorialEvaluation[] =
     mode: "dungeon",
     roleFocus: "Tank-anchor triage & Cleanse utility · Mechanic Editorial",
     effectiveHealing:
-      "Reliable, mana-efficient single-target heals plus new AoE healing keep tanks upright.",
+      "Reliable, mana-efficient single-target heals plus AoE healing keep tanks upright.",
     absorbsAndMitigation:
       "Plate durability, Divine Shield and Blessing of Protection prevent healer/ally deaths.",
     manaAndDispels:
-      "Cleanse removes Magic, Poison and Disease in one cast—huge in Scholomance/Stratholme.",
-    groupUtility: "Baseline Blessings and auras are unmatched when no other Paladin is present.",
+      "Paladin baseline Cleanse removes Magic, Poison and Disease in one cast—valuable in Scholomance/Stratholme if no other Paladin covers it.",
+    groupUtility:
+      "Paladin baseline Blessings (Kings/Wisdom) and auras add high value when no other Paladin is in the party.",
     hpsNote:
-      "Lower descriptive HPS reflects focused tank healing and low overheal, not weak healing.",
-    sources: ["classTuning", "clientGuides", "healerMechanics"],
+      "Observed dungeon HPS index sits below the 100 cohort median; single-target tank focus or encounter damage profiles may influence raw HPS, though aggregate logs do not report overhealing or healing assignments.",
+    sources: ["classTuning", "clientGuides", "healerMechanics", "paladinDeepDive"],
   },
   {
     providerKey: "Druid::Restoration",
@@ -857,8 +884,10 @@ export const WOW_HEALER_ROLE_EVALUATIONS: readonly HealerEditorialEvaluation[] =
     absorbsAndMitigation:
       "Pre-HoT coverage buffers steady ticks; pair with direct tank healers for sudden boss spikes.",
     manaAndDispels: "Innervate supports long boss fights alongside Curse and Poison removal.",
-    groupUtility: "Battle Resurrection and Mark of the Wild are mandatory roster utility.",
-    hpsNote: "Highest descriptive raid HPS index, driven by continuous raid-wide HoT ticks.",
+    groupUtility:
+      "Battle Resurrection and Mark of the Wild are high-value roster utility when the raid needs Druid coverage.",
+    hpsNote:
+      "Observed raid HPS index sits highest in the full-coverage cohort; continuous raid-wide HoT profiles may contribute, though aggregate logs cannot prove assignment or overheal breakdown.",
     sources: ["classes", "clientGuides", "healerMechanics"],
   },
   {
@@ -872,57 +901,65 @@ export const WOW_HEALER_ROLE_EVALUATIONS: readonly HealerEditorialEvaluation[] =
       "Critical Magic/Disease dispel coverage; coordinate mana regen on extended Hyjal bosses.",
     groupUtility:
       "Fortitude and Spirit buffs plus adaptable healing assignments across all raid sizes.",
-    hpsNote: "Strong descriptive raid HPS index with the largest raid healer parse sample.",
+    hpsNote:
+      "Observed raid HPS index sits above the 100 cohort median with the largest raid healer parse sample; read alongside assignment flexibility rather than raw throughput alone.",
     sources: ["classes", "clientGuides", "healerMechanics"],
   },
   {
     providerKey: "Shaman::Restoration",
     spec: "Restoration Shaman",
     mode: "raid",
-    roleFocus: "Melee/stacked Chain Heal & totem multiplier · Mechanic Editorial",
+    roleFocus: "Melee/stacked Chain Heal & totem support · Mechanic Editorial",
     effectiveHealing:
       "Chain Heal excels whenever melee or stacked ranged groups take repeated splash damage.",
     absorbsAndMitigation:
       "Totems mitigate fear, poison and incoming spell mechanics rather than direct shields.",
     manaAndDispels:
-      "Mana Tide Totem directly boosts healer groups alongside Poison/Disease cleansing.",
+      "Group-scoped Mana Tide Totem supports its own healer/caster party alongside Poison/Disease cleansing.",
     groupUtility:
-      "Party totems provide irreplaceable group DPS and survival value in 20/40-player rosters.",
-    hpsNote: "Descriptive raid HPS depends heavily on stacked vs spread boss positioning.",
+      "Raid-wide totems (Strength of Earth, Grace of Air, Windfury, Flametongue) plus group-scoped Mana Tide add strong roster value depending on encounter needs and other Shamans present.",
+    hpsNote:
+      "Observed raid HPS index sits below the 100 cohort median; spread vs stacked raid positioning or healing assignments may influence logged HPS, which aggregate stats cannot separate.",
     sources: ["classes", "clientGuides", "healerMechanics"],
   },
   {
     providerKey: "Paladin::Holy",
     spec: "Holy Paladin",
     mode: "raid",
-    roleFocus: "Dedicated tank healer & Blessing anchor · Mechanic Editorial",
+    roleFocus: "Conditional tank-healing specialist · Mechanic Editorial",
     effectiveHealing:
-      "Sustained, mana-efficient tank healing keeps main tanks alive through heavy melee windows.",
+      "Holy-spec strengths center on sustained, mana-efficient single-target tank healing during heavy boss melee windows.",
     absorbsAndMitigation:
-      "Blessing of Protection, Freedom and aura support prevent critical raid wipe moments.",
+      "Paladin baseline Blessing of Protection, Freedom and aura tools help prevent critical deaths when assigned.",
     manaAndDispels:
-      "Top single-target mana efficiency and triple-type Cleanse utility on long boss fights.",
+      "Strong single-target mana efficiency on long encounters, plus Paladin baseline triple-type Cleanse when the roster needs dispel coverage.",
     groupUtility:
-      "Blessing of Kings/Wisdom/Salvation coverage makes Holy Paladins essential in every raid.",
+      "Adds Paladin baseline Blessings (Kings/Wisdom; Salvation was removed before launch) if the raid lacks Retribution or Protection Paladins—valuable for tank healing and buff fill-in rather than mandatory in every roster.",
     hpsNote:
-      "Lowest raw raid HPS index is expected for single-target tank healers and never means lower raid priority.",
-    sources: ["classTuning", "clientGuides", "healerMechanics"],
+      "Observed raid HPS index sits below the 100 cohort median; tank-healing assignments and encounter damage shape may lower raw HPS compared to raid-wide HoT healers, though aggregate logs cannot prove assignment causality.",
+    sources: [
+      "classTuning",
+      "clientGuides",
+      "healerMechanics",
+      "paladinDeepDive",
+      "betaFinalNotes",
+    ],
   },
   {
     providerKey: "Priest::Discipline",
     spec: "Discipline Priest",
     mode: "raid",
-    roleFocus: "Predictable-spike mitigation (Raid Logs Pending) · Mechanic Editorial",
+    roleFocus: "Predictable-spike mitigation (Partial Raid Coverage) · Mechanic Editorial",
     effectiveHealing:
       "Complements throughput healers by stabilizing targets before lethal hits land.",
     absorbsAndMitigation:
-      "Core raid value sits in proactive absorption shields rather than reactive HPS.",
+      "Core raid value sits in proactive absorption shields and mitigation rather than reactive throughput alone.",
     manaAndDispels:
       "Brings Fortitude, Spirit and Magic/Disease dispels with strong mana efficiency.",
     groupUtility:
-      "Best paired with throughput healers (Holy Priest/Resto Druid) to prevent one-shots.",
+      "Pairs well with throughput healers (Holy Priest/Resto Druid) when predictable spikes threaten deaths.",
     hpsNote:
-      "Raid log sample is currently Pending (only 1/3 raids reached 5 parses); evaluate via shield mechanics until logs grow.",
+      "Excluded from the full-coverage raid HPS cohort due to partial raid coverage (insufficient parses in multiple raids); evaluate via shield mechanics until full raid coverage is available.",
     sources: ["classes", "clientGuides", "healerMechanics"],
   },
 ];

@@ -56,7 +56,7 @@ test("live Level 60 boards, leveling tiers, race availability and PvP work clean
   await guide.getByRole("button", { name: "Level 60 Raids", exact: true }).click();
   await expect(guide).toContainText("Level 60 Raids (10/20/40-Player) · Standard");
   await expect(guide).toContainText("Assassination Rogue");
-  await guide.getByRole("button", { name: "Boss-Only Damage", exact: true }).click();
+  await guide.getByRole("button", { name: "Boss-Target Damage (Excl. Adds)", exact: true }).click();
   await expect(guide).toContainText("Level 60 Raids (10/20/40-Player) · Boss-Only");
 
   // Switch live board to Tank and verify descriptive DTPS + Mechanic Editorial separation
@@ -64,10 +64,10 @@ test("live Level 60 boards, leveling tiers, race availability and PvP work clean
   await expect(guide).toContainText("Raid Tank Mechanic Editorial Evaluation");
   await expect(guide).toContainText("Lower DTPS does not equal a stronger tank");
 
-  // Switch live board to Healer and verify descriptive HPS + Pending Discipline Priest
+  // Switch live board to Healer and verify descriptive HPS + separate partial Discipline Priest
   await guide.getByRole("button", { name: "Healer", exact: true }).click();
   await expect(guide).toContainText("Raid Healer Mechanic Editorial Evaluation");
-  await expect(guide).toContainText("Pending · Insufficient Sample");
+  await expect(guide).toContainText("Partial Coverage · Excluded from Main Rank");
 
   // Switch to Class, Leveling & Races view
   await guide.getByRole("button", { name: "Class, Leveling & Races", exact: true }).click();

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import {
   buildWowLiveBoard,
@@ -14,6 +15,10 @@ function flagValue(flag: string): string | undefined {
   return index >= 0 ? args[index + 1] : undefined;
 }
 
+function sha256(content: string) {
+  return createHash("sha256").update(content, "utf8").digest("hex");
+}
+
 if (args.length === 1 && !args[0]!.startsWith("--")) {
   const input: unknown = JSON.parse(await readFile(args[0]!, "utf8"));
   const board = buildWowLiveBoard(input);
@@ -25,15 +30,18 @@ if (args.length === 1 && !args[0]!.startsWith("--")) {
   const comparePath = flagValue("--compare");
   const writePath = flagValue("--write");
 
-  const bundle = JSON.parse(await readFile(batchPath, "utf8")) as {
+  const bundleText = await readFile(batchPath, "utf8");
+  const bundle = JSON.parse(bundleText) as {
     capturedAt?: string;
     captures?: unknown[];
   };
   if (!Array.isArray(bundle.captures) || bundle.captures.length === 0) {
     throw new Error("Capture bundle must contain a non-empty captures array");
   }
-  const now = new Date();
-  const built: WowLiveBoard[] = bundle.captures.map((entry) => buildWowLiveBoard(entry, now));
+  const referenceNow = bundle.capturedAt ? new Date(bundle.capturedAt) : new Date();
+  const built: WowLiveBoard[] = bundle.captures.map((entry) =>
+    buildWowLiveBoard(entry, referenceNow),
+  );
   const validated = parseWowLiveBoards(built);
 
   let previous: WowLiveBoard[] = [];
@@ -42,26 +50,35 @@ if (args.length === 1 && !args[0]!.startsWith("--")) {
     previous = parseWowLiveBoards(existingRaw);
   }
   const diffs = diffWowLiveBoards(previous, validated);
+  const outputJson = JSON.stringify(validated, null, 2) + "\n";
+
+  if (writePath) {
+    await writeFile(writePath, outputJson, "utf8");
+  }
+
   const summary = {
+    bundleSha256: sha256(bundleText),
+    outputSha256: sha256(outputJson),
     boardCount: validated.length,
-    staleBoards: validated.filter((board) => isWowLiveBoardStale(board, now)).length,
+    staleBoards: validated.filter((board) => isWowLiveBoardStale(board, referenceNow)).length,
     boards: validated.map((board) => ({
       scopeLabel: board.scopeLabel,
       mode: board.mode,
       role: board.role,
       damageMode: board.filters.damageMode,
+      weekNumber: board.weekNumber,
+      timeWindow: board.timeWindow,
       locations: board.locations.length,
-      ratedSpecs: board.rows.filter((row) => row.index !== null).length,
-      pendingSpecs: board.rows.filter((row) => row.index === null).length,
+      minCoverageRequired: board.minCoverageRequired,
+      fullCoverageSpecs: board.rows.filter((row) => row.coverageStatus === "full").length,
+      partialSpecs: board.rows.filter((row) => row.coverageStatus === "partial").length,
+      insufficientSpecs: board.rows.filter((row) => row.coverageStatus === "insufficient").length,
       totalParses: board.rows.reduce((sum, row) => sum + row.sampleCount, 0),
     })),
     diffs,
     writtenTo: writePath ?? null,
   };
 
-  if (writePath) {
-    await writeFile(writePath, JSON.stringify(validated, null, 2) + "\n", "utf8");
-  }
   console.log(JSON.stringify(summary, null, 2));
 } else {
   throw new Error(

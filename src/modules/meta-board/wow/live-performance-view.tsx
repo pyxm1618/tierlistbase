@@ -44,10 +44,16 @@ function formatSpecDisplay(specKey: string) {
 function evaluationBadgeText(row: WowLiveRow) {
   if (row.evaluationType === "preliminary-log") return "Log-Backed · Preliminary";
   if (row.evaluationType === "descriptive-metric") return "Descriptive Metric · Unrated";
+  if (row.evaluationType === "partial-observation")
+    return "Partial Coverage · Excluded from Main Rank";
   return "Pending · Insufficient Sample";
 }
 
-function sortRows(rows: readonly WowLiveRow[], role: WowLiveBoard["role"], sortBy: SortKey) {
+function sortComparableRows(
+  rows: readonly WowLiveRow[],
+  role: WowLiveBoard["role"],
+  sortBy: SortKey,
+) {
   const copy = [...rows];
   if (sortBy === "samples") {
     return copy.sort((a, b) => b.sampleCount - a.sampleCount || a.spec.localeCompare(b.spec));
@@ -71,15 +77,30 @@ export function WowLivePerformanceView({ boards }: { boards: readonly WowLiveBoa
   const matchingBoards = boards.filter((entry) => entry.mode === mode && entry.role === role);
   const activeBoard = matchingBoards[scopeIndex] ?? matchingBoards[0] ?? null;
 
-  const filteredRows = activeBoard
-    ? sortRows(
-        activeBoard.rows.filter((row) => {
-          if (classFilter === "All") return true;
-          return row.spec.startsWith(`${classFilter}::`);
-        }),
+  const classMatches = (row: WowLiveRow) =>
+    classFilter === "All" || row.spec.startsWith(`${classFilter}::`);
+
+  // R1: Main comparable cohort strictly contains full-coverage specs sharing the exact same location set.
+  const fullCoverageRows = activeBoard
+    ? sortComparableRows(
+        activeBoard.rows.filter(
+          (row) => row.coverageStatus === "full" && row.index !== null && classMatches(row),
+        ),
         activeBoard.role,
         sortBy,
       )
+    : [];
+
+  // R1: Partial-coverage and insufficient-sample specs are displayed separately and never cross-ranked.
+  const separateObservationRows = activeBoard
+    ? [...activeBoard.rows]
+        .filter((row) => row.coverageStatus !== "full" && classMatches(row))
+        .sort(
+          (a, b) =>
+            b.coverage - a.coverage ||
+            b.sampleCount - a.sampleCount ||
+            a.spec.localeCompare(b.spec),
+        )
     : [];
 
   const tankEditorial =
@@ -97,16 +118,16 @@ export function WowLivePerformanceView({ boards }: { boards: readonly WowLiveBoa
         <div>
           <h3 id="wow-live-performance-heading">Level 60 Live Performance &amp; Role Boards</h3>
           <p>
-            Powered by reviewed Forever Logs Phase 2 data ({boards.length} active scopes). DPS uses
-            normalized relative output tiers alongside group utility notes; Tank DTPS and Healer HPS
-            are descriptive stats paired with mechanic editorial evaluations.
+            Powered by reviewed Forever Logs Phase 2 data ({boards.length} active scopes). Only
+            specs covering the exact same full location set enter main rankings; partial-coverage
+            specs stay separate with their true samples and location limits.
           </p>
         </div>
         <div className={styles.liveLegend} aria-label="Evaluation types">
           <span className={styles.badgeLog}>Log-Backed · Preliminary</span>
           <span className={styles.badgeEditorial}>Mechanic Editorial</span>
           <span className={styles.badgeUnrated}>Descriptive · Unrated</span>
-          <span className={styles.badgePending}>Pending (Sample Gap)</span>
+          <span className={styles.badgePending}>Partial / Pending (Unranked)</span>
         </div>
       </div>
 
@@ -156,7 +177,9 @@ export function WowLivePerformanceView({ boards }: { boards: readonly WowLiveBoa
                 aria-pressed={index === (matchingBoards[scopeIndex] ? scopeIndex : 0)}
                 onClick={() => setScopeIndex(index)}
               >
-                {board.filters.damageMode === "boss-only" ? "Boss-Only Damage" : "Standard (All)"}
+                {board.filters.damageMode === "boss-only"
+                  ? "Boss-Target Damage (Excl. Adds)"
+                  : "Standard (Bosses + Adds)"}
               </button>
             ))}
           </div>
@@ -191,11 +214,11 @@ export function WowLivePerformanceView({ boards }: { boards: readonly WowLiveBoa
                   ·{" "}
                   {activeBoard.timeWindow === "phase-aggregate"
                     ? "Phase-wide aggregate"
-                    : `Week ${activeBoard.weekNumber}`}
+                    : `Phase Week ${activeBoard.weekNumber}`}
                 </dd>
               </div>
               <div>
-                <dt>Included Locations ({activeBoard.locations.length})</dt>
+                <dt>Required Equal-Weight Locations ({activeBoard.locations.length})</dt>
                 <dd>{activeBoard.locations.join(", ")}</dd>
               </div>
               <div>
@@ -207,11 +230,15 @@ export function WowLivePerformanceView({ boards }: { boards: readonly WowLiveBoa
               </div>
             </dl>
             <p className={styles.liveCaveat}>
-              Phase-wide aggregate may include pre-hotfix logs from the current phase and is labeled
-              preliminary rather than a guaranteed post-hotfix ranking. 100 = median of the
-              full-coverage core cohort per location (equal location weights; minimum 5 parses per
-              location, {activeBoard.minCoverageRequired}/{activeBoard.locations.length} locations,
-              and 20 total parses).
+              {activeBoard.timeWindow === "phase-aggregate"
+                ? "Phase-wide aggregate may include pre-hotfix logs from the current phase and is labeled preliminary rather than a guaranteed post-hotfix ranking."
+                : "Phase-week slices reflect the full provider week window and do not automatically guarantee post-hotfix separation."}{" "}
+              100 = median of the full-coverage cohort ({activeBoard.locations.length}/
+              {activeBoard.locations.length} locations, ≥5 parses/location, ≥20 total parses) with
+              equal location weights. Parse counts reflect included provider parses, not unique
+              players.
+              {activeBoard.filters.damageMode === "boss-only" &&
+                " Boss-only counts live damage dealt directly to bosses (excluding adds), not a controlled single-target build or rotation benchmark."}
               {isWowLiveBoardStale(activeBoard) &&
                 " Historical observation (>7 days old): a fresh review is required."}
             </p>
@@ -234,7 +261,7 @@ export function WowLivePerformanceView({ boards }: { boards: readonly WowLiveBoa
               </select>
             </label>
             <label className={styles.liveSelectLabel}>
-              Sort by
+              Sort main cohort by
               <select
                 value={sortBy}
                 onChange={(event) => setSortBy(event.target.value as SortKey)}
@@ -249,58 +276,143 @@ export function WowLivePerformanceView({ boards }: { boards: readonly WowLiveBoa
             </label>
             <span className={styles.liveRuleSummary}>
               {activeBoard.role === "dps"
-                ? "Output bands: S ≥ 120 · A ≥ 105 · B ≥ 90 · C < 90 (raw output only; inspect group utility below)"
-                : "Descriptive metric only (Unrated). Read mechanic evaluation cards below for role strength."}
+                ? `Main cohort (${fullCoverageRows.length} specs with full ${activeBoard.locations.length}/${activeBoard.locations.length} coverage): S ≥ 120 · A ≥ 105 · B ≥ 90 · C < 90`
+                : `Full-coverage descriptive cohort (${fullCoverageRows.length} specs, Unrated). Read mechanic evaluations below for role strength.`}
             </span>
           </div>
 
-          <ul className={styles.liveMetricList} aria-label={`${activeBoard.scopeLabel} rows`}>
-            {filteredRows.map((row) => {
-              const display = formatSpecDisplay(row.spec);
-              const decision = findEndgameDecisionByProviderKey(row.spec);
-              return (
-                <li key={row.spec} className={styles.liveMetricCard} data-live-tier={row.tier}>
-                  <div className={styles.liveRowHeader}>
-                    <span className={styles.liveTierBadge} data-tier={row.tier}>
-                      {row.tier}
-                    </span>
-                    <div className={styles.liveSpecName}>
-                      <strong>{display.label}</strong>
-                      <small>{evaluationBadgeText(row)}</small>
-                    </div>
-                    <div className={styles.liveRowStats}>
-                      <span>
-                        <strong>
-                          {METRIC_LABELS[activeBoard.role]} Index:{" "}
-                          {row.index !== null ? row.index.toFixed(1) : "N/A"}
-                        </strong>
-                      </span>
-                      <span>
-                        {row.coverage}/{activeBoard.locations.length} locations (
-                        {row.coverageStatus}) · {row.sampleCount.toLocaleString("en-US")} parses ·{" "}
-                        {row.confidence} confidence
-                      </span>
-                    </div>
-                  </div>
-                  {decision && (
-                    <details className={styles.liveRowDetail}>
-                      <summary>Group utility, {mode} context &amp; patch caveats</summary>
-                      <p>
-                        <strong>Group value:</strong> {decision.groupValue}
+          <section
+            aria-label={`Main comparable cohort for ${activeBoard.scopeLabel}`}
+            data-wow-main-cohort
+          >
+            <h4 className={styles.liveCohortHeading}>
+              Main Comparable Cohort · Full {activeBoard.locations.length}/
+              {activeBoard.locations.length} Location Coverage
+            </h4>
+            {fullCoverageRows.length === 0 ? (
+              <p className={styles.empty}>
+                No full-coverage specs match the selected class filter.
+              </p>
+            ) : (
+              <ul className={styles.liveMetricList} aria-label={`${activeBoard.scopeLabel} rows`}>
+                {fullCoverageRows.map((row) => {
+                  const display = formatSpecDisplay(row.spec);
+                  const decision = findEndgameDecisionByProviderKey(row.spec);
+                  return (
+                    <li key={row.spec} className={styles.liveMetricCard} data-live-tier={row.tier}>
+                      <div className={styles.liveRowHeader}>
+                        <span className={styles.liveTierBadge} data-tier={row.tier}>
+                          {row.tier}
+                        </span>
+                        <div className={styles.liveSpecName}>
+                          <strong>{display.label}</strong>
+                          <small>{evaluationBadgeText(row)}</small>
+                        </div>
+                        <div className={styles.liveRowStats}>
+                          <span>
+                            <strong>
+                              {METRIC_LABELS[activeBoard.role]} Index:{" "}
+                              {row.index !== null ? row.index.toFixed(1) : "N/A"}
+                            </strong>
+                          </span>
+                          <span>
+                            {row.coverage}/{activeBoard.locations.length} locations (full) ·{" "}
+                            {row.sampleCount.toLocaleString("en-US")} parses · {row.confidence}{" "}
+                            threshold
+                          </span>
+                        </div>
+                      </div>
+                      {decision && (
+                        <details className={styles.liveRowDetail}>
+                          <summary>Group utility, {mode} context &amp; patch caveats</summary>
+                          <p>
+                            <strong>Group value:</strong> {decision.groupValue}
+                          </p>
+                          <p>
+                            <strong>{mode === "dungeon" ? "Dungeon role:" : "Raid role:"}</strong>{" "}
+                            {mode === "dungeon" ? decision.dungeon : decision.raid}
+                          </p>
+                          <p>
+                            <strong>Caveat:</strong> {decision.limit}
+                          </p>
+                        </details>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+
+          {separateObservationRows.length > 0 && (
+            <section
+              className={styles.livePartialSection}
+              aria-label={`Partial-coverage and pending observations for ${activeBoard.scopeLabel}`}
+              data-wow-partial-observations
+            >
+              <h4 className={styles.liveCohortHeading}>
+                Partial-Coverage &amp; Pending Observations (Excluded from Main Ranking)
+              </h4>
+              <p>
+                These specs do not meet the ≥5 parses threshold in every required location, so they
+                are excluded from main cohort tiers and cross-scope sorting to avoid location-mix
+                rank reversals.
+              </p>
+              <ul className={styles.liveMetricList}>
+                {separateObservationRows.map((row) => {
+                  const display = formatSpecDisplay(row.spec);
+                  const decision = findEndgameDecisionByProviderKey(row.spec);
+                  return (
+                    <li
+                      key={row.spec}
+                      className={styles.liveMetricCard}
+                      data-live-tier={row.tier}
+                      data-coverage-status={row.coverageStatus}
+                    >
+                      <div className={styles.liveRowHeader}>
+                        <span className={styles.liveTierBadge} data-tier="Pending">
+                          {row.coverageStatus === "partial" ? "Partial" : "Pending"}
+                        </span>
+                        <div className={styles.liveSpecName}>
+                          <strong>{display.label}</strong>
+                          <small>{evaluationBadgeText(row)}</small>
+                        </div>
+                        <div className={styles.liveRowStats}>
+                          <span>
+                            <strong>Main Rank: Unranked (N/A)</strong>
+                          </span>
+                          <span>
+                            {row.coverage}/{activeBoard.locations.length} locations ·{" "}
+                            {row.sampleCount.toLocaleString("en-US")} included parses
+                          </span>
+                        </div>
+                      </div>
+                      <p className={styles.liveCoverageBreakdown}>
+                        <strong>Covered (≥5 parses):</strong>{" "}
+                        {row.coveredLocations.length > 0 ? row.coveredLocations.join(", ") : "None"}{" "}
+                        · <strong>Missing (&lt;5 parses):</strong> {row.missingLocations.join(", ")}
                       </p>
-                      <p>
-                        <strong>{mode === "dungeon" ? "Dungeon role:" : "Raid role:"}</strong>{" "}
-                        {mode === "dungeon" ? decision.dungeon : decision.raid}
-                      </p>
-                      <p>
-                        <strong>Caveat:</strong> {decision.limit}
-                      </p>
-                    </details>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+                      {decision && (
+                        <details className={styles.liveRowDetail}>
+                          <summary>Group utility, {mode} context &amp; patch caveats</summary>
+                          <p>
+                            <strong>Group value:</strong> {decision.groupValue}
+                          </p>
+                          <p>
+                            <strong>{mode === "dungeon" ? "Dungeon role:" : "Raid role:"}</strong>{" "}
+                            {mode === "dungeon" ? decision.dungeon : decision.raid}
+                          </p>
+                          <p>
+                            <strong>Caveat:</strong> {decision.limit}
+                          </p>
+                        </details>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
 
           {activeBoard.role === "dps" && activeBoard.excludedSpecs.length > 0 && (
             <div className={styles.liveExcludedBox}>
@@ -317,9 +429,9 @@ export function WowLivePerformanceView({ boards }: { boards: readonly WowLiveBoa
                 {mode === "dungeon" ? "Dungeon Tank" : "Raid Tank"} Mechanic Editorial Evaluation
               </h4>
               <p>
-                Lower DTPS does not equal a stronger tank—main-tank vs off-tank assignments and
-                block profiles skew damage taken. Use survival, threat, cooldowns, control and group
-                utility together.
+                Lower DTPS does not equal a stronger tank—aggregate /statistics logs cannot separate
+                main-tank vs off-tank assignments, pull pacing or mitigation uptime. Evaluate
+                survival, threat, cooldowns, control and group utility together.
               </p>
               <div className={styles.liveClassGrid}>
                 {tankEditorial.map((entry) => (
@@ -357,8 +469,8 @@ export function WowLivePerformanceView({ boards }: { boards: readonly WowLiveBoa
                 Evaluation
               </h4>
               <p>
-                Higher raw HPS does not equal a stronger healer—proactive shields, tank-triage
-                efficiency, mana sustain, dispels and blessings matter equally.
+                Higher raw HPS does not equal a stronger healer—aggregate /statistics logs cannot
+                establish healing assignments, overhealing or full preventive mitigation value.
               </p>
               <div className={styles.liveClassGrid}>
                 {healerEditorial.map((entry) => (

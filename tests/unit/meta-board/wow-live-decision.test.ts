@@ -90,6 +90,26 @@ describe("WoW Forever live decision data", () => {
       expect(healer.absorbsAndMitigation.length).toBeGreaterThan(20);
       expect(healer.manaAndDispels.length).toBeGreaterThan(20);
     }
+
+    // R2 & S2 regressions: no removed Salvation/Misdirection recommendations, no unconditional
+    // mandatory raid claim for Holy Paladin, and explicit raid-wide vs group Mana Tide distinction.
+    const serialized = JSON.stringify({
+      endgame: WOW_ENDGAME_ROLE_DECISIONS,
+      tanks: WOW_TANK_ROLE_EVALUATIONS,
+      healers: WOW_HEALER_ROLE_EVALUATIONS,
+    });
+    expect(serialized).not.toMatch(/Blessing of Kings\/Wisdom\/Salvation/i);
+    expect(serialized).not.toMatch(/essential in every raid/i);
+    expect(serialized).not.toMatch(/\bMisdirection\b/i);
+    const raidHolyPaladin = WOW_HEALER_ROLE_EVALUATIONS.find(
+      (entry) => entry.mode === "raid" && entry.providerKey === "Paladin::Holy",
+    );
+    expect(raidHolyPaladin?.groupUtility).toMatch(/removed before launch/i);
+    const raidRestoShaman = WOW_HEALER_ROLE_EVALUATIONS.find(
+      (entry) => entry.mode === "raid" && entry.providerKey === "Shaman::Restoration",
+    );
+    expect(raidRestoShaman?.groupUtility).toMatch(/Raid-wide totems/i);
+    expect(raidRestoShaman?.manaAndDispels).toMatch(/Group-scoped Mana Tide/i);
   });
 
   it("preserves Forever-only faction combinations", () => {

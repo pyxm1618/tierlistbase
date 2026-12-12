@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.describe("WoW Forever Live Decision & Level 60 Boards", () => {
-  test("renders live Phase 2 Level 60 boards, switches modes/roles/scopes, filters and isolates Beta archive", async ({
+  test("renders live Phase 2 Level 60 boards, isolates partial observations, switches modes/roles/scopes and isolates Beta archive", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
@@ -17,25 +17,38 @@ test.describe("WoW Forever Live Decision & Level 60 Boards", () => {
     const guide = page.locator("[data-wow-live-guide]");
     await expect(guide).toBeVisible();
     await expect(guide).toContainText("Level 55-60 Core Dungeons · Standard");
-    await expect(guide).toContainText("Elemental Shaman");
+
+    // R1: Full-coverage main cohort and partial-coverage observations are strictly separated
+    const mainCohort = guide.locator("[data-wow-main-cohort]");
+    const partialSection = guide.locator("[data-wow-partial-observations]");
+    await expect(mainCohort).toContainText("Elemental Shaman");
+    await expect(mainCohort).not.toContainText("Fury Warrior");
+    await expect(partialSection).toContainText("Fury Warrior");
+    await expect(partialSection).toContainText("Balance Druid");
+    await expect(partialSection).toContainText("Excluded from Main Ranking");
 
     // Expand group utility and patch caveats detail on a DPS spec
-    await guide.locator("li", { hasText: "Elemental Shaman" }).locator("summary").click();
-    await expect(guide).toContainText("Group value:");
+    await mainCohort.locator("li", { hasText: "Elemental Shaman" }).locator("summary").click();
+    await expect(mainCohort).toContainText("Group value:");
 
     // Filter by class and sort
     await guide.getByLabel("Filter live board by class").selectOption("Hunter");
-    await expect(guide).toContainText("Marksmanship Hunter");
-    await expect(guide).not.toContainText("Elemental Shaman");
+    await expect(mainCohort).toContainText("Marksmanship Hunter");
+    await expect(mainCohort).not.toContainText("Elemental Shaman");
     await guide.getByLabel("Filter live board by class").selectOption("All");
     await guide.getByLabel("Sort live board rows").selectOption("samples");
 
-    // Switch to Level 60 Raids and toggle Standard vs Boss-Only
+    // Switch to Level 60 Raids and toggle Standard vs Boss-Only (S4 wording + R1 separation)
     await guide.getByRole("button", { name: "Level 60 Raids", exact: true }).click();
     await expect(guide).toContainText("Level 60 Raids (10/20/40-Player) · Standard");
-    await expect(guide).toContainText("Assassination Rogue");
-    await guide.getByRole("button", { name: "Boss-Only Damage", exact: true }).click();
+    await expect(mainCohort).toContainText("Assassination Rogue");
+    await expect(partialSection).toContainText("Survival Hunter");
+    await expect(mainCohort).not.toContainText("Survival Hunter");
+    await guide
+      .getByRole("button", { name: "Boss-Target Damage (Excl. Adds)", exact: true })
+      .click();
     await expect(guide).toContainText("Level 60 Raids (10/20/40-Player) · Boss-Only");
+    await expect(guide).toContainText("not a controlled single-target build or rotation benchmark");
 
     // Tank role: descriptive DTPS + mechanic editorial evaluation
     await guide.getByRole("button", { name: "Tank", exact: true }).click();
@@ -43,11 +56,12 @@ test.describe("WoW Forever Live Decision & Level 60 Boards", () => {
     await expect(guide).toContainText("Lower DTPS does not equal a stronger tank");
     await expect(guide).toContainText("Descriptive Metric · Unrated");
 
-    // Healer role: descriptive HPS + mechanic editorial + Pending Discipline Priest
+    // Healer role: descriptive HPS + mechanic editorial + separate partial Discipline Priest
     await guide.getByRole("button", { name: "Healer", exact: true }).click();
     await expect(guide).toContainText("Raid Healer Mechanic Editorial Evaluation");
     await expect(guide).toContainText("Higher raw HPS does not equal a stronger healer");
-    await expect(guide).toContainText("Pending · Insufficient Sample");
+    await expect(partialSection).toContainText("Discipline Priest");
+    await expect(partialSection).toContainText("Partial Coverage · Excluded from Main Rank");
 
     // Class, Leveling & Races view
     await guide.getByRole("button", { name: "Class, Leveling & Races", exact: true }).click();
@@ -64,9 +78,10 @@ test.describe("WoW Forever Live Decision & Level 60 Boards", () => {
     await guide.getByRole("button", { name: "Tank", exact: true }).click();
     await expect(guide).toContainText("Protection Paladin · Tank");
 
-    // PvP Objectives view
+    // PvP Objectives view (S3: Dec 1 survivability date)
     await guide.getByRole("button", { name: "PvP Objectives (Unrated)", exact: true }).click();
     await expect(guide).toContainText("PvP Objectives · Unrated");
+    await expect(guide).toContainText("December 1 survivability changes");
     await expect(guide).toContainText("Flag carrying and escape");
 
     // Archived Level 30 Beta section remains strictly isolated

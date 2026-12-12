@@ -304,12 +304,13 @@ export function WowLiveDecisionClient({ boards }: { boards: readonly WowLiveBoar
         <div id="wow-live-panel-pvp" className={styles.liveSubPanel}>
           <h3>PvP Objectives · Unrated (Mechanic Editorial)</h3>
           <p>
-            The December 10 survivability changes increased health and recovery. Choose for the
-            battleground objective and team composition rather than one universal class grade.
+            The December 1 survivability changes increased Stamina health scaling and recovery
+            (while the December 10 PvP hotfix adjusted Warsong Gulch flag-capture honor). Choose for
+            the battleground objective and team composition rather than one universal class grade.
           </p>
           <p>
             <a href={WOW_LIVE_SOURCES.pvpPatch} target="_blank" rel="noopener noreferrer">
-              Official December 10 balance changes
+              Official hotfix log (incl. Dec 1 &amp; Dec 10 entries)
             </a>{" "}
             ·{" "}
             <a href={WOW_LIVE_SOURCES.pvpGuides} target="_blank" rel="noopener noreferrer">

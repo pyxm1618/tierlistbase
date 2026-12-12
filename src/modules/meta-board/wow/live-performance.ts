@@ -90,11 +90,13 @@ const statisticSchema = z.object({
   median: z.number().nonnegative(),
   totalParses: z.number().int().nonnegative(),
   phaseName: z.string().nullable(),
+  weekNumber: z.number().int().positive().nullable(),
   apiPath: z.string(),
 });
 
 const sampleSchema = z.object({
   metric: metrics,
+  verifiedWeekNumber: z.number().int().positive().nullable(),
   observationCount: z.number().int().nonnegative(),
   statistics: z.array(statisticSchema),
 });
@@ -103,7 +105,7 @@ const probeSchema = z.object({
   retrievedAt: date,
   phase,
   filters: filtersSchema,
-  weekNumber: z.number().int().positive().nullable().optional(),
+  weekNumber: z.number().int().positive().nullable(),
   locations: z.array(z.string().min(1)),
   selectedLocation: z.string().min(1),
   samples: z.array(sampleSchema),
@@ -117,11 +119,18 @@ const inputSchema = z.object({
 
 const coverageStatusSchema = z.enum(["full", "partial", "insufficient"]);
 const confidenceSchema = z.enum(["high", "medium", "low", "insufficient"]);
-const evaluationTypeSchema = z.enum(["preliminary-log", "descriptive-metric", "pending"]);
+const evaluationTypeSchema = z.enum([
+  "preliminary-log",
+  "descriptive-metric",
+  "partial-observation",
+  "pending",
+]);
 
 const rowSchema = z.strictObject({
   spec: specKey,
   coverage: z.number().int().nonnegative(),
+  coveredLocations: z.array(z.string().min(1)),
+  missingLocations: z.array(z.string().min(1)),
   sampleCount: z.number().int().nonnegative(),
   index: z.number().positive().nullable(),
   tier: z.enum(["S", "A", "B", "C", "Pending", "Unrated"]),
@@ -131,7 +140,7 @@ const rowSchema = z.strictObject({
 });
 
 const boardSchema = z.strictObject({
-  schemaVersion: z.literal(2),
+  schemaVersion: z.literal(3),
   scopeLabel: z.string().min(4).max(120),
   source: z.literal("Forever Logs"),
   sourceUrl: z.literal("https://foreverlogs.gg/"),
@@ -172,9 +181,13 @@ const HIGH_CONFIDENCE_LOCATIONS = 3;
 const MAX_REVIEW_AGE = 24 * 60 * 60 * 1000;
 export const MAX_LIVE_DISPLAY_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
+/**
+ * Main comparable rankings strictly require full coverage of the exact same location set.
+ * Partial-coverage specs remain visible as separate observations and are never ranked or
+ * sorted against full-coverage specs.
+ */
 export function minCoverageForLocations(locationCount: number) {
-  if (locationCount <= 2) return locationCount;
-  return Math.max(2, Math.ceil(locationCount * 0.6));
+  return locationCount;
 }
 
 function assertUnique(values: readonly string[], label: string) {
@@ -195,12 +208,12 @@ function dpsTier(index: number): WowLiveRow["tier"] {
   return "C";
 }
 
-function classifyConfidence(
+export function classifyWowLiveConfidence(
   coverage: number,
   sampleCount: number,
-  minCoverage: number,
+  requiredLocations: number,
 ): WowLiveRow["confidence"] {
-  if (coverage < minCoverage || sampleCount < MIN_TOTAL_PARSES) return "insufficient";
+  if (coverage < requiredLocations || sampleCount < MIN_TOTAL_PARSES) return "insufficient";
   if (sampleCount >= HIGH_CONFIDENCE_PARSES && coverage >= HIGH_CONFIDENCE_LOCATIONS) {
     return "high";
   }
@@ -238,8 +251,8 @@ function expectedPath(
 /**
  * Derive a public comparison from privately retained, manually reviewed diagnostic receipts.
  * No API access, production writes, or implicit promotion of phase-wide data to post-hotfix data.
- * Benchmarks are anchored on the full-coverage core cohort (or min-coverage cohort when fewer than
- * two specs cover every location) with equal location weights.
+ * Only specs with full coverage of the exact same location set enter the main comparable cohort;
+ * partial-coverage specs retain their true sample counts and covered/missing locations separately.
  */
 export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoard {
   const { probes, review: rawReview } = inputSchema.parse(value);
@@ -276,7 +289,7 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
     if (filterKey(probe.filters) !== filterKey(review.filters)) {
       throw new Error("Receipt filters mismatch");
     }
-    if ((probe.weekNumber ?? null) !== weekNumber) {
+    if (probe.weekNumber !== weekNumber) {
       throw new Error("Receipt weekNumber mismatch");
     }
     const captured = Date.parse(probe.retrievedAt);
@@ -289,6 +302,9 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
     const sample = samples[0];
     if (samples.length !== 1 || !sample || sample.observationCount !== sample.statistics.length) {
       throw new Error("Invalid metric receipt");
+    }
+    if (sample.verifiedWeekNumber !== weekNumber) {
+      throw new Error("Sample verifiedWeekNumber mismatch");
     }
     const rows = new Map<string, Statistic>();
     const seen = new Set<string>();
@@ -306,6 +322,9 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
       if (stat.phaseName !== null && stat.phaseName !== review.phase.name) {
         throw new Error("Statistics phase mismatch");
       }
+      if (stat.weekNumber !== weekNumber) {
+        throw new Error("Statistics weekNumber mismatch");
+      }
       if (!eligible.has(stat.spec) && !excluded.has(stat.spec)) {
         throw new Error(`Unreviewed spec taxonomy: ${stat.spec}`);
       }
@@ -316,61 +335,57 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
     data.set(location, rows);
   }
 
-  const minCoverage = minCoverageForLocations(review.locations.length);
+  const requiredLocations = minCoverageForLocations(review.locations.length);
   const rows: WowLiveRow[] = review.eligibleSpecs.map((spec) => {
-    const observations = review.locations.map((location) => data.get(location)?.get(spec));
-    const valid = observations.filter((stat): stat is Statistic => stat !== undefined);
-    const sampleCount = valid.reduce((sum, stat) => sum + stat.totalParses, 0);
-    const coverageStatus: WowLiveRow["coverageStatus"] =
-      valid.length === review.locations.length && sampleCount >= MIN_TOTAL_PARSES
-        ? "full"
-        : valid.length >= minCoverage && sampleCount >= MIN_TOTAL_PARSES
-          ? "partial"
-          : "insufficient";
+    const coveredLocations: string[] = [];
+    const missingLocations: string[] = [];
+    let sampleCount = 0;
+    for (const location of review.locations) {
+      const stat = data.get(location)?.get(spec);
+      if (stat) {
+        coveredLocations.push(location);
+        sampleCount += stat.totalParses;
+      } else {
+        missingLocations.push(location);
+      }
+    }
+    const isFull = coveredLocations.length === requiredLocations && sampleCount >= MIN_TOTAL_PARSES;
+    const isPartial = !isFull && coveredLocations.length > 0;
     return {
       spec,
-      coverage: valid.length,
+      coverage: coveredLocations.length,
+      coveredLocations,
+      missingLocations,
       sampleCount,
       index: null,
       tier: "Pending",
-      coverageStatus,
-      confidence: classifyConfidence(valid.length, sampleCount, minCoverage),
-      evaluationType: "pending",
+      coverageStatus: isFull ? "full" : isPartial ? "partial" : "insufficient",
+      confidence: classifyWowLiveConfidence(
+        coveredLocations.length,
+        sampleCount,
+        requiredLocations,
+      ),
+      evaluationType: isPartial ? "partial-observation" : "pending",
     };
   });
 
+  // Strict comparability: only specs covering the exact same full location set are scored & ranked.
   const fullCohort = rows.filter((row) => row.coverageStatus === "full");
-  const eligibleCohort = rows.filter((row) => row.coverageStatus !== "insufficient");
 
-  if (eligibleCohort.length >= 2) {
+  if (fullCohort.length >= 2) {
     const benchmarks = new Map<string, number>();
     for (const location of review.locations) {
       const records = data.get(location)!;
-      const anchorValues =
-        fullCohort.length >= 2
-          ? fullCohort.map((row) => records.get(row.spec)!.median)
-          : eligibleCohort
-              .map((row) => records.get(row.spec)?.median)
-              .filter((value): value is number => value !== undefined && value > 0);
-      if (anchorValues.length >= 2) {
-        benchmarks.set(location, median(anchorValues));
-      }
+      const anchorValues = fullCohort.map((row) => records.get(row.spec)!.median);
+      benchmarks.set(location, median(anchorValues));
     }
 
-    for (const row of eligibleCohort) {
-      const ratios: number[] = [];
-      for (const location of review.locations) {
-        const stat = data.get(location)?.get(row.spec);
-        const benchmark = benchmarks.get(location);
-        if (stat && benchmark && benchmark > 0) {
-          ratios.push(stat.median / benchmark);
-        }
-      }
-      if (ratios.length < minCoverage) {
-        row.coverageStatus = "insufficient";
-        row.confidence = "insufficient";
-        continue;
-      }
+    for (const row of fullCohort) {
+      const ratios = review.locations.map((location) => {
+        const stat = data.get(location)!.get(row.spec)!;
+        const benchmark = benchmarks.get(location)!;
+        return stat.median / benchmark;
+      });
       const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
       const index = Math.round((total * 1000) / ratios.length);
       row.index = index / 10;
@@ -378,6 +393,7 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
         row.index = null;
         row.coverageStatus = "insufficient";
         row.confidence = "insufficient";
+        row.evaluationType = "pending";
         continue;
       }
       // HPS/DTPS are descriptive statistics, not overall role strength or a rank.
@@ -389,17 +405,27 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
         row.evaluationType = "descriptive-metric";
       }
     }
+  } else {
+    // Fewer than 2 full-coverage specs -> no comparable cohort can be formed.
+    for (const row of fullCohort) {
+      row.coverageStatus = "partial";
+      row.confidence = "insufficient";
+      row.evaluationType = "partial-observation";
+    }
   }
 
   rows.sort((a, b) => {
-    if (review.role === "dps" && a.index !== b.index) {
+    const aFull = a.index !== null;
+    const bFull = b.index !== null;
+    if (aFull !== bFull) return aFull ? -1 : 1;
+    if (aFull && bFull && review.role === "dps" && a.index !== b.index) {
       return (b.index ?? -1) - (a.index ?? -1);
     }
     return a.spec.localeCompare(b.spec);
   });
 
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     scopeLabel: review.scopeLabel ?? defaultScopeLabel(review),
     source: "Forever Logs",
     sourceUrl: "https://foreverlogs.gg/",
@@ -416,7 +442,7 @@ export function buildWowLiveBoard(value: unknown, now = new Date()): WowLiveBoar
     scopeReason: review.scopeReason,
     locationKind: review.locationKind,
     locations: review.locations,
-    minCoverageRequired: minCoverage,
+    minCoverageRequired: requiredLocations,
     excludedSpecs: [...review.excludedSpecs],
     timeWindow: weekNumber === null ? "phase-aggregate" : "phase-week",
     rows,
@@ -445,6 +471,11 @@ export function parseWowLiveBoards(value: unknown): WowLiveBoard[] {
     if (board.mode === "raid" && board.locationKind === "dungeon") {
       throw new Error("Public location kind mismatch");
     }
+    // S1: Enforce weekNumber <-> timeWindow consistency.
+    const expectedWindow = board.weekNumber === null ? "phase-aggregate" : "phase-week";
+    if (board.timeWindow !== expectedWindow) {
+      throw new Error("Public timeWindow does not match weekNumber");
+    }
     assertUnique(board.locations, "public location");
     assertUnique(
       board.rows.map((row) => row.spec),
@@ -458,28 +489,68 @@ export function parseWowLiveBoards(value: unknown): WowLiveBoard[] {
     }
     const age = Math.abs(Date.parse(board.capturedAt) - Date.parse(board.checkedAt));
     if (age > MAX_REVIEW_AGE) throw new Error("Public review time mismatch");
+    const locationSet = new Set(board.locations);
+
     for (const row of board.rows) {
       if (row.coverage > board.locations.length) throw new Error("Invalid public coverage");
       if (row.sampleCount < row.coverage * MIN_LOCATION_PARSES) {
         throw new Error("Invalid public sample count");
       }
+      assertUnique(row.coveredLocations, "public covered location");
+      assertUnique(row.missingLocations, "public missing location");
+      if (row.coveredLocations.length !== row.coverage) {
+        throw new Error("Public coveredLocations length does not match coverage");
+      }
+      if (row.coveredLocations.length + row.missingLocations.length !== board.locations.length) {
+        throw new Error("Public covered/missing locations do not partition board locations");
+      }
+      const coveredSet = new Set(row.coveredLocations);
+      for (const loc of row.coveredLocations) {
+        if (!locationSet.has(loc)) throw new Error("Unknown public covered location");
+      }
+      for (const loc of row.missingLocations) {
+        if (!locationSet.has(loc) || coveredSet.has(loc)) {
+          throw new Error("Invalid public missing location");
+        }
+      }
+
       if (row.index === null) {
-        if (row.tier !== "Pending" || row.evaluationType !== "pending") {
-          throw new Error("Grade without evidence");
+        if (row.tier !== "Pending") throw new Error("Grade without evidence");
+        if (row.confidence !== "insufficient") {
+          throw new Error("Invalid confidence for unindexed row");
+        }
+        if (row.coverage === 0) {
+          if (row.coverageStatus !== "insufficient" || row.evaluationType !== "pending") {
+            throw new Error("Invalid insufficient-coverage row state");
+          }
+        } else if (
+          row.coverageStatus !== "partial" ||
+          row.evaluationType !== "partial-observation"
+        ) {
+          throw new Error("Invalid partial-coverage row state");
         }
         continue;
       }
-      if (row.coverage < board.minCoverageRequired || row.sampleCount < MIN_TOTAL_PARSES) {
-        throw new Error("Index without sufficient coverage");
+
+      // R1: Indexed rows MUST have full location coverage and meet sample + confidence rules.
+      if (row.coverage !== board.locations.length || row.sampleCount < MIN_TOTAL_PARSES) {
+        throw new Error("Index without full location coverage");
+      }
+      if (row.coverageStatus !== "full") {
+        throw new Error("Invalid public coverage status");
+      }
+      const expectedConfidence = classifyWowLiveConfidence(
+        row.coverage,
+        row.sampleCount,
+        board.locations.length,
+      );
+      if (row.confidence !== expectedConfidence) {
+        throw new Error("Public confidence does not match sample/coverage thresholds");
       }
       const expectedTier = board.role === "dps" ? dpsTier(row.index) : "Unrated";
       const expectedType = board.role === "dps" ? "preliminary-log" : "descriptive-metric";
       if (row.tier !== expectedTier || row.evaluationType !== expectedType) {
         throw new Error("Invalid public grade");
-      }
-      const expectedCoverageStatus = row.coverage === board.locations.length ? "full" : "partial";
-      if (row.coverageStatus !== expectedCoverageStatus) {
-        throw new Error("Invalid public coverage status");
       }
     }
     if (board.rows.filter((row) => row.index !== null).length === 1) {
@@ -491,22 +562,129 @@ export function parseWowLiveBoards(value: unknown): WowLiveBoard[] {
 
 export type WowLiveBoardRowDiff = {
   readonly spec: string;
+  readonly changeType: "added" | "removed" | "updated";
   readonly previousTier: WowLiveRow["tier"] | null;
-  readonly nextTier: WowLiveRow["tier"];
+  readonly nextTier: WowLiveRow["tier"] | null;
   readonly previousIndex: number | null;
   readonly nextIndex: number | null;
   readonly indexDelta: number | null;
+  readonly previousCoverage: number | null;
+  readonly nextCoverage: number | null;
+  readonly coverageDelta: number;
+  readonly previousSampleCount: number | null;
+  readonly nextSampleCount: number | null;
   readonly sampleDelta: number;
+  readonly previousCoverageStatus: WowLiveRow["coverageStatus"] | null;
+  readonly nextCoverageStatus: WowLiveRow["coverageStatus"] | null;
+};
+
+export type WowLiveMetadataChange = {
+  readonly field:
+    | "phase"
+    | "locations"
+    | "locationKind"
+    | "eligibleSpecs"
+    | "excludedSpecs"
+    | "filters"
+    | "weekNumber"
+    | "timeWindow"
+    | "minCoverageRequired"
+    | "scopeLabel"
+    | "officialSourceUrl";
+  readonly previous: unknown;
+  readonly next: unknown;
 };
 
 export type WowLiveBoardDiff = {
   readonly key: string;
   readonly scopeLabel: string;
   readonly status: "added" | "updated" | "unchanged" | "removed";
+  readonly capturedAtChanged: boolean;
+  readonly metadataChanges: readonly WowLiveMetadataChange[];
   readonly rowChanges: readonly WowLiveBoardRowDiff[];
 };
 
-/** Compute structured diffs between a previous and candidate snapshot registry for review. */
+function arraysEqual(a: readonly string[], b: readonly string[]) {
+  return a.length === b.length && a.every((value, index) => value === b[index]);
+}
+
+function collectMetadataChanges(
+  oldBoard: WowLiveBoard,
+  nextBoard: WowLiveBoard,
+): readonly WowLiveMetadataChange[] {
+  const changes: WowLiveMetadataChange[] = [];
+  if (
+    oldBoard.phase.number !== nextBoard.phase.number ||
+    oldBoard.phase.name !== nextBoard.phase.name
+  ) {
+    changes.push({ field: "phase", previous: oldBoard.phase, next: nextBoard.phase });
+  }
+  if (!arraysEqual(oldBoard.locations, nextBoard.locations)) {
+    changes.push({ field: "locations", previous: oldBoard.locations, next: nextBoard.locations });
+  }
+  if (oldBoard.locationKind !== nextBoard.locationKind) {
+    changes.push({
+      field: "locationKind",
+      previous: oldBoard.locationKind,
+      next: nextBoard.locationKind,
+    });
+  }
+  const oldEligible = oldBoard.rows.map((row) => row.spec).sort();
+  const nextEligible = nextBoard.rows.map((row) => row.spec).sort();
+  if (!arraysEqual(oldEligible, nextEligible)) {
+    changes.push({ field: "eligibleSpecs", previous: oldEligible, next: nextEligible });
+  }
+  const oldExcluded = [...oldBoard.excludedSpecs].sort();
+  const nextExcluded = [...nextBoard.excludedSpecs].sort();
+  if (!arraysEqual(oldExcluded, nextExcluded)) {
+    changes.push({ field: "excludedSpecs", previous: oldExcluded, next: nextExcluded });
+  }
+  if (filterKey(oldBoard.filters) !== filterKey(nextBoard.filters)) {
+    changes.push({ field: "filters", previous: oldBoard.filters, next: nextBoard.filters });
+  }
+  if (oldBoard.weekNumber !== nextBoard.weekNumber) {
+    changes.push({
+      field: "weekNumber",
+      previous: oldBoard.weekNumber,
+      next: nextBoard.weekNumber,
+    });
+  }
+  if (oldBoard.timeWindow !== nextBoard.timeWindow) {
+    changes.push({
+      field: "timeWindow",
+      previous: oldBoard.timeWindow,
+      next: nextBoard.timeWindow,
+    });
+  }
+  if (oldBoard.minCoverageRequired !== nextBoard.minCoverageRequired) {
+    changes.push({
+      field: "minCoverageRequired",
+      previous: oldBoard.minCoverageRequired,
+      next: nextBoard.minCoverageRequired,
+    });
+  }
+  if (oldBoard.scopeLabel !== nextBoard.scopeLabel) {
+    changes.push({
+      field: "scopeLabel",
+      previous: oldBoard.scopeLabel,
+      next: nextBoard.scopeLabel,
+    });
+  }
+  if (oldBoard.officialSourceUrl !== nextBoard.officialSourceUrl) {
+    changes.push({
+      field: "officialSourceUrl",
+      previous: oldBoard.officialSourceUrl,
+      next: nextBoard.officialSourceUrl,
+    });
+  }
+  return changes;
+}
+
+/**
+ * Compute complete structured diffs between a previous and candidate snapshot registry for review.
+ * Reports spec additions, spec removals, metric/tier/coverage/sample updates, and board-level
+ * metadata/context changes independently of capturedAt timestamps.
+ */
 export function diffWowLiveBoards(
   previous: readonly WowLiveBoard[],
   next: readonly WowLiveBoard[],
@@ -522,50 +700,123 @@ export function diffWowLiveBoards(
         key,
         scopeLabel: board.scopeLabel,
         status: "added",
+        capturedAtChanged: true,
+        metadataChanges: [],
         rowChanges: board.rows.map((row) => ({
           spec: row.spec,
+          changeType: "added",
           previousTier: null,
           nextTier: row.tier,
           previousIndex: null,
           nextIndex: row.index,
           indexDelta: null,
+          previousCoverage: null,
+          nextCoverage: row.coverage,
+          coverageDelta: row.coverage,
+          previousSampleCount: null,
+          nextSampleCount: row.sampleCount,
           sampleDelta: row.sampleCount,
+          previousCoverageStatus: null,
+          nextCoverageStatus: row.coverageStatus,
         })),
       });
       continue;
     }
+
+    const metadataChanges = collectMetadataChanges(old, board);
     const oldRows = new Map(old.rows.map((row) => [row.spec, row] as const));
+    const nextRows = new Map(board.rows.map((row) => [row.spec, row] as const));
     const rowChanges: WowLiveBoardRowDiff[] = [];
+
     for (const row of board.rows) {
       const prior = oldRows.get(row.spec);
+      if (!prior) {
+        rowChanges.push({
+          spec: row.spec,
+          changeType: "added",
+          previousTier: null,
+          nextTier: row.tier,
+          previousIndex: null,
+          nextIndex: row.index,
+          indexDelta: null,
+          previousCoverage: null,
+          nextCoverage: row.coverage,
+          coverageDelta: row.coverage,
+          previousSampleCount: null,
+          nextSampleCount: row.sampleCount,
+          sampleDelta: row.sampleCount,
+          previousCoverageStatus: null,
+          nextCoverageStatus: row.coverageStatus,
+        });
+        continue;
+      }
       const indexDelta =
-        row.index !== null && prior?.index !== null && prior?.index !== undefined
+        row.index !== null && prior.index !== null
           ? Math.round((row.index - prior.index) * 10) / 10
           : null;
-      const sampleDelta = row.sampleCount - (prior?.sampleCount ?? 0);
+      const sampleDelta = row.sampleCount - prior.sampleCount;
+      const coverageDelta = row.coverage - prior.coverage;
+      const locationsChanged = !arraysEqual(prior.coveredLocations, row.coveredLocations);
       if (
-        !prior ||
         prior.tier !== row.tier ||
         prior.index !== row.index ||
         prior.coverage !== row.coverage ||
+        prior.coverageStatus !== row.coverageStatus ||
+        prior.confidence !== row.confidence ||
+        prior.evaluationType !== row.evaluationType ||
+        locationsChanged ||
         sampleDelta !== 0
       ) {
         rowChanges.push({
           spec: row.spec,
-          previousTier: prior?.tier ?? null,
+          changeType: "updated",
+          previousTier: prior.tier,
           nextTier: row.tier,
-          previousIndex: prior?.index ?? null,
+          previousIndex: prior.index,
           nextIndex: row.index,
           indexDelta,
+          previousCoverage: prior.coverage,
+          nextCoverage: row.coverage,
+          coverageDelta,
+          previousSampleCount: prior.sampleCount,
+          nextSampleCount: row.sampleCount,
           sampleDelta,
+          previousCoverageStatus: prior.coverageStatus,
+          nextCoverageStatus: row.coverageStatus,
         });
       }
     }
+
+    for (const prior of old.rows) {
+      if (!nextRows.has(prior.spec)) {
+        rowChanges.push({
+          spec: prior.spec,
+          changeType: "removed",
+          previousTier: prior.tier,
+          nextTier: null,
+          previousIndex: prior.index,
+          nextIndex: null,
+          indexDelta: null,
+          previousCoverage: prior.coverage,
+          nextCoverage: null,
+          coverageDelta: -prior.coverage,
+          previousSampleCount: prior.sampleCount,
+          nextSampleCount: null,
+          sampleDelta: -prior.sampleCount,
+          previousCoverageStatus: prior.coverageStatus,
+          nextCoverageStatus: null,
+        });
+      }
+    }
+
+    const capturedAtChanged = old.capturedAt !== board.capturedAt;
+    const hasSubstantiveChange = rowChanges.length > 0 || metadataChanges.length > 0;
     diffs.push({
       key,
       scopeLabel: board.scopeLabel,
-      status:
-        rowChanges.length > 0 || old.capturedAt !== board.capturedAt ? "updated" : "unchanged",
+      status: hasSubstantiveChange ? "updated" : "unchanged",
+      capturedAtChanged,
+      metadataChanges,
       rowChanges,
     });
   }
@@ -576,7 +827,25 @@ export function diffWowLiveBoards(
         key,
         scopeLabel: old.scopeLabel,
         status: "removed",
-        rowChanges: [],
+        capturedAtChanged: true,
+        metadataChanges: [],
+        rowChanges: old.rows.map((prior) => ({
+          spec: prior.spec,
+          changeType: "removed",
+          previousTier: prior.tier,
+          nextTier: null,
+          previousIndex: prior.index,
+          nextIndex: null,
+          indexDelta: null,
+          previousCoverage: prior.coverage,
+          nextCoverage: null,
+          coverageDelta: -prior.coverage,
+          previousSampleCount: prior.sampleCount,
+          nextSampleCount: null,
+          sampleDelta: -prior.sampleCount,
+          previousCoverageStatus: prior.coverageStatus,
+          nextCoverageStatus: null,
+        })),
       });
     }
   }

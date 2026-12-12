@@ -16,7 +16,7 @@
     "levelCap": 60,
     "checkedAt": "2026-12-12T06:00:00.000Z",
     "officialSourceUrl": "https://worldofwarcraft.blizzard.com/en-us/news/24301455",
-    "scopeReason": "Core Level 55-60 endgame dungeons in Forever Logs Phase 2 (Blackmaw Hold and Shaper's Terrace are not yet listed in Phase 2 locations); excludes low-level instances and non-standard shield-DPS tags (Justicar, Gladiator).",
+    "scopeReason": "Core Level 55-60 endgame dungeons in Forever Logs Phase 2 (Blackmaw Hold and Shaper's Terrace are not yet listed in Phase 2 locations); excludes low-level instances and non-standard shield-DPS tags (Justicar, Gladiator). Only full 5/5 location-coverage specs enter the main comparable ranking.",
     "locationKind": "dungeon",
     "locations": [
       "Lower Blackrock Spire",
@@ -68,7 +68,7 @@
     "levelCap": 60,
     "checkedAt": "2026-12-12T06:00:00.000Z",
     "officialSourceUrl": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-10-2026",
-    "scopeReason": "Three standard Tank specs across five core Level 55-60 dungeons. DTPS is a descriptive intake metric only and must be read alongside survival, threat, cooldowns and control.",
+    "scopeReason": "Three standard Tank specs across five core Level 55-60 dungeons. Aggregate avg_dtps is a descriptive intake metric only and cannot establish survival, threat, cooldown usage or pull assignments.",
     "locationKind": "dungeon",
     "locations": [
       "Lower Blackrock Spire",
@@ -99,7 +99,7 @@
     "levelCap": 60,
     "checkedAt": "2026-12-12T06:00:00.000Z",
     "officialSourceUrl": "https://worldofwarcraft.blizzard.com/en-us/news/24301455",
-    "scopeReason": "Five standard Healer specs across five core Level 55-60 dungeons (non-healer specs excluded from avg_hps). HPS is descriptive only and excludes shields, dispels and mana utility.",
+    "scopeReason": "Five standard Healer specs across five core Level 55-60 dungeons (non-healer specs excluded from avg_hps). Aggregate avg_hps is descriptive only and does not capture full preventive mitigation, dispels, mana utility or healing assignments.",
     "locationKind": "dungeon",
     "locations": [
       "Lower Blackrock Spire",
@@ -162,7 +162,7 @@
     "levelCap": 60,
     "checkedAt": "2026-12-12T06:00:00.000Z",
     "officialSourceUrl": "https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live",
-    "scopeReason": "All three Level 60 raids opened December 9 (The Barrow Deeps 10p, Hyjal Summit 20p, Onyxia's Lair 40p; single provider difficulty/bracket). Standard damage includes adds and bosses.",
+    "scopeReason": "All three Level 60 raids opened December 9 (The Barrow Deeps 10p, Hyjal Summit 20p, Onyxia's Lair 40p; single provider difficulty/bracket). Standard damage includes bosses and adds; only full 3/3 raid-coverage specs enter the main comparable ranking.",
     "locationKind": "raid-instance",
     "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
     "eligibleSpecs": [
@@ -208,7 +208,7 @@
     "levelCap": 60,
     "checkedAt": "2026-12-12T06:00:00.000Z",
     "officialSourceUrl": "https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live",
-    "scopeReason": "Boss-only damage across all three Level 60 raids (The Barrow Deeps 10p, Hyjal Summit 20p, Onyxia's Lair 40p) to isolate single-target and priority boss output from add cleave.",
+    "scopeReason": "Boss-target damage across all three Level 60 raids (The Barrow Deeps 10p, Hyjal Summit 20p, Onyxia's Lair 40p), counting damage dealt directly to bosses and excluding damage dealt to adds. Reflects live boss-target logs rather than a controlled single-target build or rotation benchmark; only full 3/3 raid-coverage specs enter the main comparable ranking.",
     "locationKind": "raid-instance",
     "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
     "eligibleSpecs": [
@@ -254,7 +254,7 @@
     "levelCap": 60,
     "checkedAt": "2026-12-12T06:00:00.000Z",
     "officialSourceUrl": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-10-2026",
-    "scopeReason": "Three standard Tank specs across The Barrow Deeps (10p), Hyjal Summit (20p) and Onyxia's Lair (40p). Main-tank vs off-tank assignments heavily skew DTPS, so DTPS is strictly descriptive.",
+    "scopeReason": "Three standard Tank specs across The Barrow Deeps (10p), Hyjal Summit (20p) and Onyxia's Lair (40p). Aggregate avg_dtps is strictly descriptive and cannot determine main-tank vs off-tank assignments, mitigation uptime or survival value.",
     "locationKind": "raid-instance",
     "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
     "eligibleSpecs": ["Druid::Guardian", "Paladin::Protection", "Warrior::Protection"],
@@ -279,7 +279,7 @@
     "levelCap": 60,
     "checkedAt": "2026-12-12T06:00:00.000Z",
     "officialSourceUrl": "https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live",
-    "scopeReason": "Five standard Healer specs across The Barrow Deeps (10p), Hyjal Summit (20p) and Onyxia's Lair (40p). Raw HPS is descriptive only; Discipline Priest remains Pending due to low raid parse count.",
+    "scopeReason": "Five standard Healer specs across The Barrow Deeps (10p), Hyjal Summit (20p) and Onyxia's Lair (40p). Aggregate avg_hps is descriptive only and does not capture full preventive mitigation, dispels, mana utility or healing assignments; Discipline Priest stays separate as partial-coverage due to low raid parse count.",
     "locationKind": "raid-instance",
     "locations": ["The Barrow Deeps", "Hyjal Summit", "Onyxia's Lair"],
     "eligibleSpecs": [

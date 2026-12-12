@@ -30,7 +30,13 @@ export async function probeForeverLogs(input: {
   const retrievedAt = input.now ?? new Date();
   const filters = parseWowLiveFilters(input.filters ?? DEFAULT_WOW_LIVE_FILTERS);
   const requestedMetrics = input.metrics?.length ? [...new Set(input.metrics)] : [...ALL_METRICS];
-  const weekNumber = input.weekNumber ?? null;
+  const requestedWeekNumber = input.weekNumber ?? null;
+  if (
+    requestedWeekNumber !== null &&
+    (!Number.isInteger(requestedWeekNumber) || requestedWeekNumber <= 0)
+  ) {
+    throw new Error("weekNumber must be a positive integer or null");
+  }
   const maxRetries = input.maxRateLimitRetries ?? 2;
   const sleepFn =
     input.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
@@ -73,6 +79,9 @@ export async function probeForeverLogs(input: {
   }
 
   const samples = [];
+  let verifiedResponseWeekNumber: number | null = null;
+  let hasVerifiedWeek = false;
+
   if (input.location !== undefined) {
     for (const metric of requestedMetrics) {
       const params = new URLSearchParams({
@@ -85,7 +94,7 @@ export async function probeForeverLogs(input: {
       });
       if (metric === "avg_dps") params.set("role", "dps");
       if (metric === "avg_dtps") params.set("role", "tank");
-      if (weekNumber !== null) params.set("weekNumber", String(weekNumber));
+      if (requestedWeekNumber !== null) params.set("weekNumber", String(requestedWeekNumber));
       const path = "/statistics?" + params.toString();
       const raw = await get(path);
       const parsed = parseForeverLogsStatisticsPayload(raw, {
@@ -99,13 +108,25 @@ export async function probeForeverLogs(input: {
           difficulty: filters.difficulty,
           bracket: filters.bracket,
           damageMode: filters.damageMode,
+          weekNumber: requestedWeekNumber,
         },
       });
       if (parsed.issues.length) {
         throw new Error("Live statistics payload failed context validation");
       }
+      const responseWeek = parsed.verifiedWeekNumber ?? null;
+      if (requestedWeekNumber !== null && responseWeek !== requestedWeekNumber) {
+        throw new Error("Live statistics response week_number did not match requested weekNumber");
+      }
+      if (!hasVerifiedWeek) {
+        verifiedResponseWeekNumber = responseWeek;
+        hasVerifiedWeek = true;
+      } else if (verifiedResponseWeekNumber !== responseWeek) {
+        throw new Error("Inconsistent response week_number across metrics");
+      }
       samples.push({
         metric,
+        verifiedWeekNumber: responseWeek,
         observationCount: parsed.observations.length,
         observedSpecs: parsed.observations.map((row) => `${row.className}::${row.specName}`),
         statistics: parsed.observations.map((row) => ({
@@ -113,6 +134,7 @@ export async function probeForeverLogs(input: {
           median: row.median,
           totalParses: row.totalParses,
           phaseName: row.phaseName,
+          weekNumber: row.weekNumber ?? null,
           apiPath: row.apiPath,
         })),
       });
@@ -122,7 +144,8 @@ export async function probeForeverLogs(input: {
     retrievedAt: retrievedAt.toISOString(),
     phase: { number: phase.id, name: phase.name },
     filters,
-    weekNumber,
+    // Strictly derived from verified provider response week_number (never copied blindly from request).
+    weekNumber: hasVerifiedWeek ? verifiedResponseWeekNumber : null,
     locations,
     selectedLocation: input.location ?? null,
     samples,
