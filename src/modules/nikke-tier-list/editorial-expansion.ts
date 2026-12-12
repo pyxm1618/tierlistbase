@@ -1646,7 +1646,8 @@ export const expandedEditorialProfiles: EditorialProfile[] = [
       order: "Skill 1 first",
       gear: "Survival and uptime; defer damage rerolls",
       cube: "Resilience",
-      condition: "Phase 1 reduces own Burst cooldown by 20s and buffs three high-ATK allies.",
+      condition:
+        "Nominal 40s B1; self cooldown reduction makes Milk effectively 20s from Phase 1. Stop here if the team only needs an advancing B1.",
     },
     grades: [
       {
@@ -1683,7 +1684,8 @@ export const expandedEditorialProfiles: EditorialProfile[] = [
       order: "Skill 2 and Skill 1",
       gear: "Survival and uptime; defer damage rerolls",
       cube: "Resilience",
-      condition: "Phase 2 adds team CDR after full-charge attacks; keep charge uptime.",
+      condition:
+        "Nominal 40s B1; effective 20s from Phase 1. Phase 2 adds team cooldown reduction on full-charge shots; stop here if sustain is adequate.",
     },
     grades: [
       {
@@ -1720,7 +1722,8 @@ export const expandedEditorialProfiles: EditorialProfile[] = [
       order: "CDR and attack then Burst healing",
       gear: "Survival and uptime; defer damage rerolls",
       cube: "Resilience",
-      condition: "Phase 3 also improves Burst; sustain needs attack uptime and damageable enemies.",
+      condition:
+        "Nominal 40s B1; effective 20s from Phase 1. Phase 3 adds sustain; spend 110 more only if the active team needs it.",
     },
     grades: [
       {

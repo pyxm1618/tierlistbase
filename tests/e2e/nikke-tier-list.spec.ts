@@ -162,7 +162,7 @@ test("NIKKE Burst filters include recorded stages without inferring special role
   page,
 }) => {
   await page.goto(route);
-  const burst = page.getByRole("group", { name: "Burst Type", exact: true });
+  const burst = page.getByRole("group", { name: "Burst Type (nominal)", exact: true });
   const names = page
     .getByRole("region", { name: "Character List", exact: true })
     .locator("button > strong");
@@ -194,7 +194,7 @@ test("NIKKE supports MG with combined filters, search and Reset All", async ({ p
   await expect(names).toHaveText(mgRoster.map((character) => character.name));
 
   await page
-    .getByRole("group", { name: "Burst Type", exact: true })
+    .getByRole("group", { name: "Burst Type (nominal)", exact: true })
     .getByRole("button", { name: "Burst III", exact: true })
     .click();
   await expect(names).toHaveText(
@@ -218,7 +218,7 @@ test("NIKKE supports MG with combined filters, search and Reset All", async ({ p
   await expect(page.getByRole("searchbox", { name: "Search characters", exact: true })).toHaveValue(
     "",
   );
-  for (const label of ["Burst Type", "Weapon", "Element"]) {
+  for (const label of ["Burst Type (nominal)", "Weapon", "Element"]) {
     await expect(
       page
         .getByRole("group", { name: label, exact: true })
@@ -353,6 +353,13 @@ for (const viewport of [
 
 test("NIKKE Quick Picks opens its own mode and clears conflicting filters", async ({ page }) => {
   await page.goto(route);
+  const build = page.getByRole("combobox", { name: "Build / ranking view" });
+  await build.selectOption("Archive");
+  for (const title of ["Campaign picks", "Boss picks", "Arena picks", "Starter value"]) {
+    await expect(
+      page.locator("#quick-picks article").filter({ hasText: title }).getByRole("button"),
+    ).not.toHaveCount(0);
+  }
   await page.getByRole("searchbox", { name: "Search characters", exact: true }).fill("unmatched");
   const pick = page
     .locator("#quick-picks article")
@@ -361,6 +368,7 @@ test("NIKKE Quick Picks opens its own mode and clears conflicting filters", asyn
     .first();
   const name = (await pick.locator("span").last().innerText()).trim();
   await pick.click();
+  await expect(build).toHaveValue("Reviewed build");
   await expect(page.getByRole("button", { name: /BOSS \/ RAID TIER LIST/ })).toHaveAttribute(
     "aria-pressed",
     "true",

@@ -37,6 +37,7 @@ import {
   arenaTeams,
   recruitmentPlans,
   rerollCandidates,
+  recruitEligibility,
   replacementRules,
   type EditorialTeam,
 } from "./decision-data";
@@ -47,6 +48,9 @@ import {
   catalogContentUpdate,
   catalogObservedOn,
   decisionEvidence,
+  effectiveBurstNote,
+  favoriteItemRequirements,
+  favoriteItemGuideSource,
   lineupGuidance,
   observedSquads,
   progressionGuideSource,
@@ -222,6 +226,11 @@ function CharacterCard({
             ? `${character.profile.phase} · ${character.profile.grades.find((grade) => grade.mode === mode)?.kind ?? "Unreviewed"}`
             : "Unreviewed"}
       </small>
+      {effectiveBurstNote(character.name, character.profile?.phase) ? (
+        <small className={styles.reviewLabel}>
+          {effectiveBurstNote(character.name, character.profile?.phase)}
+        </small>
+      ) : null}
     </button>
   );
 }
@@ -561,8 +570,20 @@ export function NikkeTierListPage() {
   const skillLevels = selected.skillInvestment?.recommended.split("/") ?? [];
   const investmentNote = verifiedInvestmentNotes[selected.name];
   const wishlistEntries = recruitmentPlans[wishlist] ?? recruitmentPlans["New Player"]!;
+  const reviewedPicksRoster = useMemo(
+    () =>
+      characters.map((character) => ({
+        ...character,
+        profile: getEditorialProfile(character.name, "Reviewed build", character.favoriteItem),
+        ratings: editorialRatings(character.name, "Reviewed build", character.favoriteItem),
+      })),
+    [],
+  );
+  const eligibleRerollCandidates = rerollCandidates.filter((candidate) =>
+    characters.some((row) => row.name === candidate.name && recruitEligibility(row).tutorial),
+  );
   const quickPicks = modes.map((item, index) => {
-    const available = roster.filter((character) =>
+    const available = reviewedPicksRoster.filter((character) =>
       character.profile?.grades.some(
         (grade) => grade.mode === item.key && grade.kind !== "Provisional",
       ),
@@ -576,7 +597,7 @@ export function NikkeTierListPage() {
         .map((character) => character.name),
     };
   });
-  const eligibleStarters = roster.filter(
+  const eligibleStarters = reviewedPicksRoster.filter(
     (character) =>
       character.profile?.newPlayer === "High" && character.profile.priority !== "Provisional",
   );
@@ -594,7 +615,7 @@ export function NikkeTierListPage() {
       title: "Tutorial candidates",
       mode: "campaign" as const,
       tone: "orange",
-      names: rerollCandidates.map((candidate) => candidate.name),
+      names: eligibleRerollCandidates.map((candidate) => candidate.name),
     },
   ];
   const roles = [...new Set(editorialProfiles.flatMap((profile) => profile.roles))].sort();
@@ -767,7 +788,7 @@ export function NikkeTierListPage() {
                         resetFilters();
                         setMode(pick.mode);
                         setSelectedName(name);
-                        if (buildPhase === "Archive") setBuildPhase("Reviewed build");
+                        setBuildPhase("Reviewed build");
                         setActiveNav("tier-list");
                         requestAnimationFrame(() => {
                           document.getElementById("tier-list")?.scrollIntoView({
@@ -902,7 +923,7 @@ export function NikkeTierListPage() {
                 />
               </label>
               <FilterButtons
-                label="Burst Type"
+                label="Burst Type (nominal)"
                 values={["All", "Burst I", "Burst II", "Burst III", "Burst I/II/III"]}
                 value={burst}
                 onChange={setBurst}
@@ -913,6 +934,7 @@ export function NikkeTierListPage() {
                 value={cooldown}
                 onChange={setCooldown}
               />
+              <p>Nominal filters do not guarantee an advancing Burst or effective cooldown.</p>
               <FilterButtons
                 label="New Player Value"
                 values={["All", "High", "Medium", "Low", "Unreviewed"]}
@@ -1193,10 +1215,15 @@ export function NikkeTierListPage() {
                   <p>Skill order: {selected.profile.build.order}</p>
                   <p>Equipment: {selected.profile.build.gear}</p>
                   <p>
-                    Cube starting option: {selected.profile.build.cube}; compare ammunition/reload
-                    and team uptime.
+                    Cube: {selected.profile.build.cube}; test the stated role before spending.
                   </p>
                   <p>{selected.profile.build.condition}</p>
+                  {selected.favoriteItem ? (
+                    <>
+                      <p>{favoriteItemRequirements}</p>
+                      <a href={favoriteItemGuideSource}>Favorite Item requirements and costs</a>
+                    </>
+                  ) : null}
                   <a href={selected.profile.source}>Skill evidence</a>
                 </section>
               ) : (
@@ -1272,15 +1299,15 @@ export function NikkeTierListPage() {
           <section id="reroll" className={styles.panel}>
             <h2>🎁 Reroll Guide</h2>
             <p>
-              The tutorial ten-pull excludes Pilgrims and limited event units. Ordinary and special
-              recruitment use separate pools; inspect the in-game probability list before rerolling.
+              The tutorial ten-pull excludes Pilgrims, Overspec, limited and collaboration units.
+              Ordinary eligibility does not prove Tutorial eligibility. Verify the in-game list.
             </p>
             <p>
               <a href={recruitGuideSource}>Recruitment rules reference</a>
             </p>
             <h3>Tutorial pool candidates (verify displayed probability list)</h3>
             <div className={styles.rerollRow}>
-              {rerollCandidates.map((entry) => (
+              {eligibleRerollCandidates.map((entry) => (
                 <div key={entry.name}>
                   <CharacterAvatar name={entry.name} />
                   <strong>{entry.name}</strong>
@@ -1293,9 +1320,9 @@ export function NikkeTierListPage() {
           <section id="wishlist" className={styles.panel}>
             <h2>◎ Wishlist Priority</h2>
             <p>
-              Before level 160, balance a usable squad with the five SSRs closest to three limit
-              breaks. After the wall, prioritize missing roles and targeted upgrades over duplicate
-              stats alone. Check manufacturer and Pilgrim/Overspec slots in the live recruit pool.
+              First copy: prioritize missing usable roles. For the level-160 wall, target duplicates
+              of five SSRs close to three limit breaks. Favorite Items need two limit breaks plus
+              bond/doll/quest prerequisites; do not chase duplicates without an active use.
             </p>
             <p>
               <a href={progressionGuideSource}>Progression rules reference</a>
@@ -1304,7 +1331,9 @@ export function NikkeTierListPage() {
               Fill all 20 slots after 40 ordinary recruits: five each for Elysion, Missilis, Tetra,
               and Pilgrim/Overspec. These are role-based candidate plans; replace unavailable units
               with eligible units you own or need.{" "}
-              <a href="https://nikke.gg/december-26-patch-notes/">Pool rules</a>.
+              <a href="https://nikke.gg/december-26-patch-notes/">Pool rules</a>. Overspec units
+              occupy Pilgrim/Overspec slots, not their equipment manufacturer slots. New Player and
+              General PvE share the same role-first baseline intentionally.
             </p>
             <div className={styles.panelTabs}>
               {["New Player", "General PvE", "Raid", "PvP"].map((tab) => (

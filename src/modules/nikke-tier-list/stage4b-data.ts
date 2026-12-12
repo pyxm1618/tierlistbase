@@ -197,6 +197,29 @@ export const burstMechanics: Record<string, { note: string; source: string }> = 
   },
 };
 
+export const favoriteItemRequirements =
+  "Two limit breaks (three total copies), bond level 30, SR doll phase 15, then the exclusive quest. Phase 1 unlock costs no item materials; Phase 2 costs 50; Phase 3 costs another 110 (160 total).";
+export const favoriteItemGuideSource =
+  "https://www.invenglobal.com/articles/29108/from-levels-to-favorite-items-a-growth-guide-for-beginner-commanders-in-nikke";
+
+export function effectiveBurstNote(name: string, phase: string | undefined) {
+  if (!phase) return null;
+  if (name === "Milk") {
+    return phase === "Base"
+      ? "40s B1; second B1 for repeated cycles"
+      : "40s nominal; effective 20s B1 from Phase 1";
+  }
+  if (name === "Viper") {
+    return phase === "Phase 3"
+      ? "B2 re-entry; another advancing B2 required"
+      : "Advancing B2 (before Phase 3)";
+  }
+  if (name === "Anis: Star") {
+    return "Sole B1: CDR/ATK; other B1: re-entry/heal";
+  }
+  return null;
+}
+
 export type Banner = {
   character: string;
   opens: string;
@@ -389,7 +412,7 @@ export const verifiedInvestmentNotes: Record<string, { note: string; source: str
     source: "https://www.prydwen.gg/nikke/characters/viper-treasure",
   },
   Privaty: {
-    note: "Phase 3 and base are different evaluation states. One November 5 test found improved team damage in a particular fully-skilled fire squad; it does not establish a universal upgrade priority.",
+    note: "Phase 3 and base are different evaluation states. One November 5 team comparison recorded performance for a particular fully-skilled fire squad; it does not establish a universal upgrade priority.",
     source: "https://note.com/humeijin617/n/n7d1eaca3c688",
   },
   Liter: {

@@ -2086,12 +2086,12 @@ export const specialistProfiles: EditorialProfile[] = [
     priority: "Specialist",
     build: {
       budget: "4/4/4",
-      target: "7/7/7",
-      order: "Burst for active damage and stun, S1 if used as reload flex",
-      gear: "ATK and matching elemental damage; test ammo or charge before rerolling",
+      target: "7/4/4",
+      order: "S1 for off-Burst flex; Burst only for active elemental damage",
+      gear: "Survival off-Burst; ATK and elemental damage if active carry",
       cube: "Resilience",
       condition:
-        "Phase 1 upgrades Burst with elemental advantage; base reload/ammo tradeoff remains. No Phase 2 debuff or Phase 3 team attack damage.",
+        "Phase 1 adds elemental screen Burst and Designated Target. Keep base if using only reload support; stop at Phase 1 if active Burst is the sole need.",
     },
     grades: [
       {
@@ -2125,12 +2125,12 @@ export const specialistProfiles: EditorialProfile[] = [
     priority: "Specialist",
     build: {
       budget: "4/4/4",
-      target: "7/7/7",
-      order: "S2 for last-bullet debuff, S1 for reload, Burst if active",
+      target: "7/7/4",
+      order: "S2 for last-bullet vulnerability; S1 reload; Burst only if active",
       gear: "ATK and matching elemental damage; test ammo or charge before rerolling",
       cube: "Resilience",
       condition:
-        "Phase 2 adds last-bullet vulnerability and Designated Target hit effect. Phase 3 team attack damage is not unlocked; manage ammo reduction.",
+        "Phase 2 adds last-bullet vulnerability and extra Designated Target effect. Stop here if the debuff is sufficient; test ammo compatibility before spending 110 more.",
     },
     grades: [
       {
@@ -2163,12 +2163,12 @@ export const specialistProfiles: EditorialProfile[] = [
     priority: "Specialist",
     build: {
       budget: "4/4/4",
-      target: "7/7/7",
-      order: "S1 for heal and gauge, Burst only if healing cycle needed",
+      target: "7/4/4",
+      order: "S1 for full-charge heal and gauge; leave Burst low off-Burst",
       gear: "Survival and weapon uptime; defer damage rerolls",
-      cube: "Resilience",
+      cube: "Adjutant or Quantum for Arena; Resilience for PvE",
       condition:
-        "Phase 1 upgrades full-charge heal and gauge; team attack-damage passive from Phase 2 is not available yet.",
+        "Phase 1 improves full-charge gauge and healing. Stop here if opening gauge is the only need; Phase 2 adds off-Burst damage support.",
     },
     grades: [
       {
@@ -2201,12 +2201,12 @@ export const specialistProfiles: EditorialProfile[] = [
     priority: "Specialist",
     build: {
       budget: "4/4/4",
-      target: "7/7/7",
-      order: "S1 for gauge/heal, S2 for team damage, Burst if needed",
+      target: "7/7/4",
+      order: "S1 and S2 for off-Burst support; Burst only if active",
       gear: "Survival and weapon uptime; defer damage rerolls",
-      cube: "Resilience",
+      cube: "Adjutant or Quantum for Arena; Resilience for PvE",
       condition:
-        "Phase 2 adds Full Burst attack damage and interruption-part damage; no Phase 3 burst upgrade. Can remain off-burst.",
+        "Retains Phase 1 gauge and healing; adds attack damage support. Stop at Phase 2 for off-Burst use; Phase 3 costs 110 more and improves active Burst.",
     },
     grades: [
       {
@@ -2354,11 +2354,11 @@ export const specialistProfiles: EditorialProfile[] = [
     build: {
       budget: "4/4/4",
       target: "7/7/7",
-      order: "S1/S2 for repeated shield and elemental buff",
-      gear: "HP and survival; avoid offensive gear rerolls",
-      cube: "Resilience",
+      order: "S1 for shield cycling and Iron advantage; S2 for team ATK",
+      gear: "HP and survival; avoid damage rerolls",
+      cube: "Quantum for opener or Adjutant for full-charge timing",
       condition:
-        "Phase 2 adds Iron ally elemental advantage on S2 and initial healing stockpile. Final burst heal from Phase 3 remains locked.",
+        "Phase 2 upgrades S1: S2 activation grants Iron allies stacking elemental advantage, plus initial healing/stockpile. Stop at Phase 2 for Iron amplification; Phase 3 costs 110 more for Burst healing.",
     },
     grades: [
       {
@@ -2391,12 +2391,12 @@ export const specialistProfiles: EditorialProfile[] = [
     priority: "Specialist",
     build: {
       budget: "4/4/4",
-      target: "7/7/7",
-      order: "S1 for damage-share and healing; Burst to initiate state",
-      gear: "Survival and weapon uptime; defer damage rerolls",
-      cube: "Resilience",
+      target: "7/4/4",
+      order: "S1 for damage share and healing; Burst level 1 can trigger sharing",
+      gear: "HP and damage reduction; avoid damage rerolls",
+      cube: "Tempering/Vigor for survival or Quantum for timing",
       condition:
-        "Phase 1 adds continuous damage sharing after burst and full-charge heal for other allies. Cover-sharing upgrade remains Phase 2.",
+        "Phase 1 enables damage sharing after her own Burst while she remains alive. Requires another advancing B2 for a sustained cycle; stop at Phase 1 if sharing and healing solve the matchup.",
     },
     grades: [
       {
@@ -2429,12 +2429,12 @@ export const specialistProfiles: EditorialProfile[] = [
     priority: "Specialist",
     build: {
       budget: "4/4/4",
-      target: "7/7/7",
-      order: "S1/S2 for sustained sharing and recovery",
-      gear: "Survival and weapon uptime; defer damage rerolls",
-      cube: "Resilience",
+      target: "7/7/4",
+      order: "S1/S2 for damage share, own-cover sharing and recovery",
+      gear: "HP and damage reduction; avoid damage rerolls",
+      cube: "Tempering/Vigor for survival or Quantum for timing",
       condition:
-        "Phase 2 adds continuous sharing with own cover and cover recovery; once-per-battle rebuild remains Phase 3.",
+        "Phase 2 adds own-cover damage sharing and recovery. Stop here if cover survives the matchup; Phase 3 costs 110 more for conditional rebuild and mitigation.",
     },
     grades: [
       {
@@ -2468,11 +2468,11 @@ export const specialistProfiles: EditorialProfile[] = [
     build: {
       budget: "4/4/4",
       target: "7/7/7",
-      order: "S1 for reliable temporary modification, then base Burst",
+      order: "S2 and Burst for shotgun output; S1 for ammo sustain",
       gear: "Survival and weapon uptime; defer damage rerolls",
-      cube: "Resilience",
+      cube: "Bastion or Resilience (test reload gaps)",
       condition:
-        "Phase 1 improves recurring ammo stacking; Phase 2 shotgun burst attack and Phase 3 stronger speed not yet unlocked.",
+        "S1 triggers every 10 normal attacks instead of a random proc. Existing S2 speed is unchanged. Stop at Phase 1 if reliable stacks solve the team; Phase 2 costs 50 materials for longer ATK buffs.",
     },
     grades: [
       {
@@ -2506,11 +2506,11 @@ export const specialistProfiles: EditorialProfile[] = [
     build: {
       budget: "4/4/4",
       target: "7/7/7",
-      order: "S1 then Burst for shotgun attack; S2 only after need",
+      order: "S2 for existing shotgun speed and Burst for ATK; S1 as needed",
       gear: "Survival and weapon uptime; defer damage rerolls",
-      cube: "Resilience",
+      cube: "Bastion or Resilience (test reload gaps)",
       condition:
-        "Phase 2 upgrades shotgun-targeted attack burst based on temporary modification stacks; Phase 3 attack-speed increase not yet unlocked.",
+        "Phase 2 extends the stack-based Burst ATK buffs from 10s to 15s. Shotgun speed is already available. Stop here for most dedicated shotgun teams; Phase 3 costs 110 more for crit rate.",
     },
     grades: [
       {

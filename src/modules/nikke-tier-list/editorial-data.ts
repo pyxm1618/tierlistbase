@@ -106,13 +106,14 @@ export const editorialProfiles: EditorialProfile[] = [
       gear: "Survival before damage; check DEF-gated effect",
       cube: "Resilience",
       condition:
-        "If another regular B1 is present, plan her re-entry and the advancing B1; otherwise use her own advancing cycle.",
+        "My Own Star: no other standard B1, advances B1, gains self ATK and team CDR/ATK. Everyone's Star: another B1, re-enters B1 and heals on full-charge attacks; requires an advancing B1. These states are mutually exclusive.",
     },
     grades: [
       {
         mode: "campaign",
         grade: "SSS",
-        reason: "CDR, sustain and a conditional two-B1 chain support fast wave cycles.",
+        reason:
+          "My Own Star provides CDR and ATK in the observed single-B1 clear; Everyone's Star provides re-entry and healing only with another B1.",
         kind: "Battle-supported",
         battle: "https://enikk.app/campaign/26-27",
       },
@@ -120,7 +121,7 @@ export const editorialProfiles: EditorialProfile[] = [
         mode: "boss",
         grade: "SSS",
         reason:
-          "Healing and offensive buffs let a fire-oriented or mixed carry team retain a damage slot.",
+          "The November 5 training used Anis as sole standard B1: offensive buffs and CDR, not her conditional heal. Two-B1 sustain trades away that CDR/ATK state.",
         kind: "Battle-supported",
         battle: "https://note.com/humeijin617/n/n7d1eaca3c688",
       },
@@ -128,7 +129,7 @@ export const editorialProfiles: EditorialProfile[] = [
         mode: "pvp",
         grade: "SS",
         reason:
-          "Gauge support and opening utility can matter before sustained damage; verify the second B1 path.",
+          "Gauge support is shared; choose sole-B1 offensive cycling or a planned two-B1 healing/re-entry chain.",
         kind: "Editorial",
       },
     ],
@@ -349,11 +350,11 @@ export const editorialProfiles: EditorialProfile[] = [
     build: {
       budget: "4/4/7",
       target: "7/7/10",
-      order: "Burst then charge/target skills",
-      gear: "ATK, elemental damage; test charge breakpoints",
-      cube: "Resilience",
+      order: "S1 for repeated damage; S2 and Burst for active carry damage",
+      gear: "ATK for PvP, elemental damage for matching PvE; no charge-speed OL rerolls",
+      cube: "Quantum or survival in Arena; Resilience/Bastion for PvE uptime",
       condition:
-        "Enhanced charged shots reward aligned core/parts targets; protect the charge window.",
+        "Ordinary charge is fixed at 1.2s; enhanced Burst shots at 3.2s. Charge-speed buffs, OL lines and Adjutant cannot shorten either. Use another B3 if instant damage is needed.",
     },
     grades: [
       {
@@ -371,8 +372,9 @@ export const editorialProfiles: EditorialProfile[] = [
       },
       {
         mode: "pvp",
-        grade: "B",
-        reason: "Long charge windows are easier to interrupt than quick opening nukes.",
+        grade: "SS",
+        reason:
+          "S1 screen and sequential hits plus pierce make an exceptional opening gauge battery. Her own enhanced 3.2s shot is delayed and vulnerable to instant nukes or timed protection.",
         kind: "Editorial",
       },
     ],
@@ -1051,13 +1053,13 @@ export const editorialProfiles: EditorialProfile[] = [
     investment: "Medium",
     priority: "Arena core",
     build: {
-      budget: "4/4/4",
-      target: "7/7/7",
-      order: "Burst invulnerability first",
-      gear: "HP and survival",
-      cube: "Resilience",
+      budget: "1/1/1",
+      target: "4/4/4",
+      order: "Keep Burst at 1 for immunity; raise S1/S2 or Burst DEF only for survival",
+      gear: "Survival; charge-speed OL only for a verified timing threshold",
+      cube: "Quantum or Adjutant for timing; Tempering for survival",
       condition:
-        "40s B2; time the three-second protection and provide another B2 if repeated cycles matter.",
+        "Team invulnerability lasts a fixed 3 seconds even at skill level 1. Start 1/1/1; raise S1 mitigation, S2 ATK reduction or Burst DEF only if survival fails. 4/4/4 is optional, not a prerequisite.",
     },
     grades: [
       {
@@ -1548,12 +1550,12 @@ export const editorialProfiles: EditorialProfile[] = [
     priority: "Specialist",
     build: {
       budget: "4/4/4",
-      target: "7/7/7",
-      order: "Upgrade passive team effect; do not assume Burst priority",
-      gear: "Survival before personal damage",
-      cube: "Resilience",
+      target: "7/4/4",
+      order: "S1 first off-Burst; S2 for last-bullet teams; Burst only if active",
+      gear: "Survival off-Burst; ATK and elemental damage if active carry",
+      cube: "Resilience or Bastion; test last-bullet frequency",
       condition:
-        "Full item improves attack damage but retains ammo interaction; check carry reload and last-bullet needs.",
+        "Phase 3 adds team attack damage but retains the ammo penalty. Keep base for reload alone or Phase 2 for debuff; spend 110 more only if a compatible active team benefits.",
     },
     grades: [
       {
@@ -1627,12 +1629,12 @@ export const editorialProfiles: EditorialProfile[] = [
     priority: "Specialist",
     build: {
       budget: "4/4/4",
-      target: "7/7/10",
-      order: "Team damage support and enhanced Burst first",
-      gear: "ATK, elemental damage if used on-field",
-      cube: "Resilience",
+      target: "7/7/7",
+      order: "S1 and S2 for off-Burst support; Burst only if active",
+      gear: "Survival for gauge flex; ATK and element only if active carry",
+      cube: "Adjutant or Quantum for Arena; Resilience for PvE",
       condition:
-        "Enhanced full-charge gauge and team attack damage support plus lifesteal; compare against needed flex role.",
+        "Retains Phase 1 gauge/healing and Phase 2 damage support. Phase 3 improves active Burst; spend 110 more only when using her Burst. Stop at Phase 1 for gauge or Phase 2 for off-Burst support.",
     },
     grades: [
       {
@@ -1650,8 +1652,9 @@ export const editorialProfiles: EditorialProfile[] = [
       },
       {
         mode: "pvp",
-        grade: "S",
-        reason: "Improved charge gauge and sustain add options when the opening chain is valid.",
+        grade: "SS",
+        reason:
+          "Retains Phase 2 opening gauge and damage support; active Burst improves sustain, not opening gauge.",
         kind: "Editorial",
       },
     ],
@@ -1781,24 +1784,26 @@ export const editorialProfiles: EditorialProfile[] = [
     priority: "Specialist",
     build: {
       budget: "4/4/4",
-      target: "7/7/7",
-      order: "Shield/heal and enhanced debuff",
-      gear: "HP and survival",
-      cube: "Resilience",
+      target: "7/7/4",
+      order: "S1/S2 for Iron and shield support; Burst only if heal is insufficient",
+      gear: "HP and survival; avoid damage rerolls",
+      cube: "Quantum for opener or Adjutant for full-charge timing",
       condition:
-        "Enhanced healing and defense effects need relevant conditions; use iron advantage where useful.",
+        "Retains Phase 2 Iron amplification and adds team healing on Burst. Stop at Phase 2 unless the active team needs the extra Burst heal; Phase 3 costs 110 materials and does not add gauge or Iron amplification.",
     },
     grades: [
       {
         mode: "campaign",
-        grade: "S",
-        reason: "Added heal and debuff improve sustained high-deficit progression.",
+        grade: "SS",
+        reason:
+          "Retains Phase 2 protection and Iron amplification, adding Burst healing without losing earlier effects.",
         kind: "Editorial",
       },
       {
         mode: "boss",
-        grade: "S",
-        reason: "More offensive and sustain value than base, with iron matchup benefits.",
+        grade: "SS",
+        reason:
+          "Retains Iron specialist value and adds Burst healing when sustain is needed; marginal damage gain is limited.",
         kind: "Editorial",
       },
       {
@@ -1857,11 +1862,11 @@ export const editorialProfiles: EditorialProfile[] = [
     build: {
       budget: "4/4/4",
       target: "7/7/7",
-      order: "Enhanced cover and damage-share effects",
-      gear: "HP and survival",
-      cube: "Resilience",
+      order: "S1/S2 for sharing; Burst only for active stall use",
+      gear: "HP and damage reduction; avoid damage rerolls",
+      cube: "Tempering/Vigor for survival or Quantum for timing",
       condition:
-        "Enhanced persistent sharing and cover recovery favor stall; plan actual opponent damage and B2 timing.",
+        "Phase 3 adds a once-per-battle cover rebuild on Burst and mitigation. Spend 110 more only when needed for that stall matchup. She remains a 40s B2; do not use as the sole advancing B2 for a sustained cycle.",
     },
     grades: [
       {
@@ -1896,10 +1901,11 @@ export const editorialProfiles: EditorialProfile[] = [
     build: {
       budget: "4/4/4",
       target: "7/7/7",
-      order: "Stack/shotgun attack skills",
-      gear: "Survival and firing uptime",
-      cube: "Resilience",
-      condition: "Build only for a shotgun carry roster; base stack reliability limits her.",
+      order: "S1 for ammo uptime; S2 for existing shotgun speed; Burst for ATK",
+      gear: "Survival and ammo uptime; avoid damage rerolls for support",
+      cube: "Bastion or Resilience (test reload gaps)",
+      condition:
+        "Base S1 is chance-based; max stacks already grant 42.24% shotgun speed at S2 level 10. Stop if no active shotgun carry; Phase 1 improves stack reliability.",
     },
     grades: [
       {
@@ -1933,11 +1939,11 @@ export const editorialProfiles: EditorialProfile[] = [
     build: {
       budget: "4/4/4",
       target: "7/7/7",
-      order: "Enhanced stack reliability and shotgun speed effects",
-      gear: "Survival and uptime",
-      cube: "Resilience",
+      order: "Existing S2 speed and Burst ATK first; extra crit only if justified",
+      gear: "Survival and ammo uptime; defer damage rerolls",
+      cube: "Bastion or Resilience (test reload gaps)",
       condition:
-        "Favorite Item is targeted shotgun investment, not universal; keep a sustainable B2.",
+        "Phase 3 raises max-stack crit rate from 3.32% to 10.08% at S2 level 10; shotgun speed stays 42.24%. Spend the extra 110 materials only if the active shotgun team benefits from crit; otherwise stop at Phase 1 or 2.",
     },
     grades: [
       {
@@ -1951,7 +1957,7 @@ export const editorialProfiles: EditorialProfile[] = [
         mode: "boss",
         grade: "SS",
         reason:
-          "Enhanced ammo/attack/speed support substantially strengthens dedicated shotgun teams.",
+          "Reliable stacks and longer ATK buffs retain shotgun-team value; Phase 3 adds crit rate, not more speed.",
         kind: "Editorial",
       },
       {

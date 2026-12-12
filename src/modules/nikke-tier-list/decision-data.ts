@@ -1,3 +1,71 @@
+import type { Character } from "./data";
+
+type RecruitPool = "Elysion" | "Missilis" | "Tetra" | "Pilgrim/Overspec";
+type RecruitFacts = Pick<Character, "name" | "rarity" | "availability" | "manufacturer">;
+
+// Dated, conservative subset of Ordinary Recruit eligibility, not the live probability list.
+// Independent of the recommended wishlist arrays; unreviewed names fail closed.
+const ordinaryPoolEvidence: Record<RecruitPool, readonly string[]> = {
+  Elysion: [
+    "D: Killer Wife",
+    "Mast: Romantic Maid",
+    "Anchor: Innocent Maid",
+    "Privaty",
+    "Marciana",
+    "Helm",
+    "Sky",
+  ],
+  Missilis: ["Liter", "Naga", "Tia", "Maxwell", "Centi", "Tove", "Jackal"],
+  Tetra: ["Alice", "Blanc", "Noir", "Noise", "Biscuit", "Mint", "Prika", "Bay"],
+  "Pilgrim/Overspec": [
+    "Crown",
+    "Marian: Queen",
+    "Scarlet: Goddeath",
+    "Little Mermaid",
+    "Rapi: Red Hood",
+    "Noah",
+    "Scarlet",
+    "Cinderella",
+    "Anis: Star",
+    "Neon: Vision Eye",
+  ],
+};
+const overspecNames = new Set(["Rapi: Red Hood", "Anis: Star", "Neon: Vision Eye"]);
+const tutorialCandidates = new Set(["Liter", "Centi", "Alice"]);
+const wishlistSource = "https://nikke.gg/december-26-patch-notes/";
+const winterSource = "https://nikke.gg/december-3-patch-notes/";
+const datedRecruitSources: Record<string, string> = {
+  "Marian: Queen": winterSource,
+  "Scarlet: Goddeath": winterSource,
+  Sky: winterSource,
+  Mint: "https://nikke.gg/june-11-patch-notes/",
+  Prika: "https://nikke.gg/june-11-patch-notes/",
+  "Anis: Star": "https://nikke.gg/may-14-patch-notes/",
+  "Neon: Vision Eye": "https://nikke.gg/june-11-patch-notes/",
+};
+
+export function recruitEligibility(character: RecruitFacts) {
+  const pool = (Object.keys(ordinaryPoolEvidence) as RecruitPool[]).find((key) =>
+    ordinaryPoolEvidence[key].includes(character.name),
+  );
+  const overspec = overspecNames.has(character.name);
+  const ordinary =
+    character.rarity === "SSR" &&
+    character.availability === "Standard" &&
+    pool !== undefined &&
+    (pool === "Pilgrim/Overspec"
+      ? overspec || character.manufacturer === "Pilgrim"
+      : character.manufacturer === pool && !overspec);
+  return {
+    pool: ordinary ? pool : undefined,
+    ordinary,
+    overspec,
+    tutorial: ordinary && pool !== "Pilgrim/Overspec" && tutorialCandidates.has(character.name),
+    source: datedRecruitSources[character.name] ?? wishlistSource,
+    reviewedOn: "2026-12-12",
+  };
+}
+
 export type EditorialTeam = {
   title: string;
   kind: "Observed clear" | "Editorial allocation";
@@ -18,11 +86,11 @@ export const campaignTeams: readonly EditorialTeam[] = [
   {
     title: "Hard 26-27 clear",
     kind: "Observed clear",
-    members: ["Anis: Star", "Crown", "Marian: Queen", "Snow White: Heavy Arms", "Rapi: Red Hood"],
+    members: ["Crown", "Anis: Star", "Marian: Queen", "Snow White: Heavy Arms", "Rapi: Red Hood"],
     chain:
-      "Anis advances B1, Crown B2; Rapi remains B3 with Anis present. Alternate damage Bursts.",
+      "Anis alone supplies standard B1 (My Own Star: CDR/ATK); Crown advances B2; Rapi remains B3.",
     condition:
-      "Observed November 24 clear at 475,067 CP (50.8% of recommended). The clear does not isolate character contribution.",
+      "Observed November 24 clear at 475,067 CP (50.8% of recommended); listed in recorded formation order. No isolated character contribution.",
     substitute:
       "Liter or Little Mermaid can fill B1; this is a different team and not the recorded clear. Re-evaluate charge and sustain.",
     source: stage26,
@@ -56,9 +124,9 @@ export const raidTeams: readonly EditorialTeam[] = [
     title: "Fire amplification",
     kind: "Editorial allocation",
     members: ["Anis: Star", "Crown", "Marian: Queen", "Scarlet: Goddeath", "Privaty"],
-    chain: "Anis B1, Crown B2, alternate Marian and Goddeath B3. Privaty Phase 3 is off-Burst.",
+    chain: "Anis sole standard B1 (My Own Star: CDR/ATK), Crown B2, alternate Marian and Goddeath B3. Privaty Phase 3 off-Burst.",
     condition:
-      "Inspired by the November 5 controlled training comparison; not a raid record. Fire weakness, core access and ammo penalties matter.",
+      "November 5 training used Anis as sole standard B1, not her conditional heal; not a raid record. Fire weakness, core access and ammo penalties matter.",
     substitute:
       "Helm Phase 3 or Rapunzel: Sanctuary for Privaty if sustain matters; reallocate them from any other team.",
     source: range,
@@ -120,32 +188,32 @@ export const arenaTeams: readonly EditorialTeam[] = [
     title: "Fast screen damage",
     kind: "Editorial allocation",
     members: ["Jackal", "Centi", "Scarlet", "Privaty", "Red Hood"],
-    chain: "Jackal B1, Centi B2, choose Scarlet B3 for opening damage; verify auto order.",
+    chain: "Auto: Jackal B1, Centi B2, Scarlet B3; keep competing Burst users Privaty and Red Hood to the right.",
     condition:
       "Gauge and target damage share depend on position, gear and enemy. Not a guaranteed first Burst.",
     substitute:
-      "A different fast B2 or B3 must preserve opening timing; don't reuse another arena squad member.",
+      "A replacement must preserve opening timing and leftmost eligible Burst order; do not reuse another squad member.",
     source: "https://enikk.app/characters/jackal",
   },
   {
     title: "Defensive counter",
     kind: "Editorial allocation",
     members: ["Noise", "Noah", "Biscuit", "Cinderella", "Emilia"],
-    chain: "Noise B1, Noah B2, Cinderella or Emilia B3. Biscuit protects a defender.",
+    chain: "Auto: Noise B1, Noah B2 before Biscuit, Cinderella B3 before Emilia. Biscuit protects a defender.",
     condition:
-      "One-cycle plan, not repeated 20s rotation. Time Noah protection against enemy nuke.",
+      "One-cycle plan, not repeated 20s rotation. Noah must Burst before the enemy nuke for her fixed 3-second immunity to help.",
     substitute:
-      "Choose a protected damage dealer according to matchup; don't treat temporary invulnerability as permanent.",
+      "For Emilia B3, swap Cinderella and Emilia (P4/P5). Keep Noah left of Biscuit; test gauge timing and targeting.",
     source: arena,
   },
   {
     title: "Protected alternative",
     kind: "Editorial allocation",
     members: ["Anis: Star", "Blanc", "Noir", "Neon: Vision Eye", "Bay"],
-    chain: "Anis B1 (no other regular B1), Blanc B2, Neon or Noir B3; Bay off-Burst.",
+    chain: "Auto: Anis B1 (My Own Star), Blanc B2, Noir B3 before Neon; Bay off-Burst.",
     condition:
-      "777 ally enables Blanc cooldown; use positioning and gauge tests. No simulated win rate.",
-    substitute: "If Blanc or Noir is unavailable, choose a separate valid B2 and protection plan.",
+      "777 ally enables Blanc cooldown; leftmost eligible unit Bursts. No simulated win rate.",
+    substitute: "For Neon B3, swap Noir and Neon (P3/P4). If Blanc or Noir is unavailable, choose a valid B2 and protection plan.",
     source: "https://enikk.app/characters/blanc",
   },
 ];
@@ -186,15 +254,13 @@ export const rerollCandidates = [
   { name: "Liter", reason: "20s cooldown core; long-term utility" },
   { name: "Centi", reason: "20s B2 shield and gauge; starter utility" },
   { name: "Alice", reason: "Long-term carry; needs charge investment" },
-  { name: "D: Killer Wife", reason: "If included in tutorial pool: full-charge CDR" },
-  { name: "Naga", reason: "If included in tutorial pool: shield-linked support" },
 ];
 
 export const replacementRules: Record<string, string> = {
   Crown:
     "Naga (healing and core buffs), Centi (shield and gauge), or Rupee (budget attack) can advance B2, but none reproduces every Crown effect.",
   "Anis: Star":
-    "Little Mermaid or Liter as advancing B1. If adding an advancing B1 alongside Anis, check her re-entry, rather than counting two independently advancing B1s.",
+    "Little Mermaid or Liter as advancing B1; adding either switches Anis to Everyone's Star (re-entry/heal instead of My Own Star CDR/ATK).",
   "Marian: Queen":
     "Scarlet: Goddeath or Rapi: Red Hood (B3) for fire damage; different hit geometry and timing. Protect the chosen carry with a valid B2.",
   Liter:

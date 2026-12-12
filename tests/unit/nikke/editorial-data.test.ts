@@ -12,7 +12,13 @@ import {
   arenaTeams,
   recruitmentPlans,
   rerollCandidates,
+  recruitEligibility,
 } from "@/modules/nikke-tier-list/decision-data";
+
+import {
+  effectiveBurstNote,
+  favoriteItemRequirements,
+} from "@/modules/nikke-tier-list/stage4b-data";
 
 describe("NIKKE winter editorial evidence", () => {
   it("validates unique character/state records, mode grades, sources and build targets", () => {
@@ -122,15 +128,95 @@ describe("NIKKE winter editorial evidence", () => {
         for (const name of slots) {
           const character = characters.find((row) => row.name === name);
           expect(character).toBeTruthy();
-          if (manufacturer !== "Pilgrim/Overspec")
-            expect(character?.manufacturer).toBe(manufacturer);
+          if (!character) throw new Error(name);
+          expect(character.rarity).toBe("SSR");
+          expect(character.availability).toBe("Standard");
+          expect(recruitEligibility(character).ordinary).toBe(true);
+          expect(recruitEligibility(character).pool).toBe(manufacturer);
         }
       }
     }
     for (const item of rerollCandidates) {
       const character = characters.find((row) => row.name === item.name);
-      expect(character?.rarity).toBe("SSR");
-      expect(["Tetra", "Missilis", "Elysion"]).toContain(character?.manufacturer);
+      if (!character) throw new Error(item.name);
+      expect(recruitEligibility(character).tutorial).toBe(true);
+    }
+  });
+});
+
+describe("NIKKE Audit 2 targeted regressions", () => {
+  it("separates Tove's real skill deltas from expensive marginal upgrades", () => {
+    expect(getEditorialProfile("Tove", "Base", true)?.build.condition).toContain("42.24%");
+    expect(getEditorialProfile("Tove", "Phase 1", true)?.build.condition).toContain("10 normal attacks");
+    expect(getEditorialProfile("Tove", "Phase 2", true)?.build.condition).toContain("10s to 15s");
+    const final = getEditorialProfile("Tove", "Phase 3", true)?.build.condition;
+    expect(final).toContain("3.32% to 10.08%");
+    expect(final).toContain("speed stays 42.24%");
+    expect(final).toContain("110 materials");
+  });
+
+  it("distinguishes opening gauge from fixed charge and conditional Anis states", () => {
+    const snow = getEditorialProfile("Snow White: Heavy Arms", "Base", false);
+    expect(snow?.build.condition).toContain("1.2s");
+    expect(snow?.build.condition).toContain("3.2s");
+    expect(snow?.build.gear).toContain("no charge-speed");
+    expect(editorialRatings("Snow White: Heavy Arms", "Base", false).pvp).toBe("SS");
+    const anis = getEditorialProfile("Anis: Star", "Base", false);
+    expect(anis?.build.condition).toContain("My Own Star");
+    expect(anis?.build.condition).toContain("Everyone's Star");
+    expect(anis?.build.condition).toContain("mutually exclusive");
+    expect(anis?.grades.find((g) => g.mode === "boss")?.reason).toContain("not her conditional heal");
+  });
+
+  it("preserves acquired phase strength while recommending cheaper stopping points", () => {
+    for (const mode of ["campaign", "boss"] as const) {
+      expect(editorialRatings("Centi", "Phase 3", true)[mode]).toBe("SS");
+    }
+    expect(editorialRatings("Helm", "Phase 3", true).pvp).toBe("SS");
+    expect(getEditorialProfile("Helm", "Phase 3", true)?.build.condition).toContain("Stop at Phase 1");
+    const noah = getEditorialProfile("Noah", "Base", false)?.build;
+    expect(noah?.budget).toBe("1/1/1");
+    expect(noah?.condition).toContain("fixed 3 seconds");
+    expect(favoriteItemRequirements).toContain("Two limit breaks");
+    expect(favoriteItemRequirements).toContain("Phase 2 costs 50");
+    expect(favoriteItemRequirements).toContain("another 110");
+  });
+
+  it("exposes effective cycles without rewriting nominal cooldowns", () => {
+    expect(characters.find((c) => c.name === "Milk")?.cooldown).toBe("40s");
+    expect(effectiveBurstNote("Milk", "Base")).toContain("second B1");
+    expect(effectiveBurstNote("Milk", "Phase 1")).toContain("effective 20s");
+    expect(effectiveBurstNote("Viper", "Phase 2")).toContain("Advancing B2");
+    expect(effectiveBurstNote("Viper", "Phase 3")).toContain("another advancing B2");
+    expect(effectiveBurstNote("Viper", undefined)).toBeNull();
+  });
+
+  it("keeps intended Arena auto Burst users before their competing stages", () => {
+    expect(arenaTeams[0]?.members).toEqual(["Jackal", "Centi", "Scarlet", "Privaty", "Red Hood"]);
+    expect(arenaTeams[1]?.members).toEqual(["Noise", "Noah", "Biscuit", "Cinderella", "Emilia"]);
+    expect(arenaTeams[1]?.substitute).toContain("P4/P5");
+    expect(arenaTeams[2]?.members).toEqual(["Anis: Star", "Blanc", "Noir", "Neon: Vision Eye", "Bay"]);
+    expect(arenaTeams[2]?.substitute).toContain("P3/P4");
+  });
+
+  it("rejects invalid or unreviewed ordinary and tutorial recruitment entries", () => {
+    const liter = characters.find((c) => c.name === "Liter")!;
+    expect(recruitEligibility(liter).tutorial).toBe(true);
+    expect(recruitEligibility({ ...liter, rarity: "SR" }).ordinary).toBe(false);
+    expect(recruitEligibility({ ...liter, availability: "Limited" }).ordinary).toBe(false);
+    expect(recruitEligibility({ ...liter, availability: "Collaboration" }).ordinary).toBe(false);
+    expect(recruitEligibility({ ...liter, name: "Unreviewed" }).ordinary).toBe(false);
+    for (const name of ["Rapi: Red Hood", "Anis: Star", "Neon: Vision Eye"]) {
+      const result = recruitEligibility(characters.find((c) => c.name === name)!);
+      expect(result.pool).toBe("Pilgrim/Overspec");
+      expect(result.overspec).toBe(true);
+      expect(result.tutorial).toBe(false);
+    }
+    for (const name of ["Marian: Queen", "Scarlet: Goddeath", "Sky", "Mint", "Prika"]) {
+      const result = recruitEligibility(characters.find((c) => c.name === name)!);
+      expect(result.ordinary).toBe(true);
+      expect(result.tutorial).toBe(false);
+      expect(result.source).toMatch(/^https:\/\//);
     }
   });
 });
