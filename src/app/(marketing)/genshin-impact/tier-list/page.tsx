@@ -6,6 +6,8 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { routeRegistry } from "@/config/routes.config";
 import {
+  buildVersionReview,
+  versionReview,
   loadGenshinData,
   GenshinChanges,
   GenshinDecisionGuide,
@@ -156,7 +158,23 @@ export default async function GenshinImpactTierListPage() {
             live-version ranking.
           </span>
         </div>
+        <div className={styles.mockNotice}>
+          <strong>
+            Version {versionReview.version} partial review · {versionReview.assessed}/
+            {versionReview.count} assessed combat entries
+          </strong>
+          <span>
+            {versionReview.provisional} provisional; unreviewed entries have no current grade.
+            {" "}Checked {versionReview.checkedAt}; review checkpoint {versionReview.reviewBy}.
+            {" "}Traveler forms are evaluated separately.{" "}
+            {new Date().toISOString().slice(0, 10) >= versionReview.reviewBy
+              ? "Historical reference — review required."
+              : "Switch editions below to inspect the partial review."}
+          </span>
+        </div>
         <GenshinTierBoard
+          reviewCharacters={data.version === "7.1" ? buildVersionReview(data.characters) : undefined}
+          reviewLabel={`${versionReview.version} partial review`}
           characters={presentArchivedCharacters(data.version, data.characters)}
           changes={<GenshinChanges data={data} />}
         />

@@ -75,6 +75,7 @@ describe("Genshin dated player decisions and archived evidence", () => {
     for (const record of [data.abyss, data.theater, data.bosses, data.comparisons, data.pulls])
       expect(record.reviewBy > data.reviewedOn).toBe(true);
   });
+
   it("keeps role comparisons conditional and marks review checkpoints without a live API", () => {
     expect(data.comparisons.records).toHaveLength(7);
     expect(new Set(data.comparisons.records.map((record) => record.name)).size).toBe(7);

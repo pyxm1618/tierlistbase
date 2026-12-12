@@ -6,3 +6,4 @@ export { default as genshinHero } from "./assets/hero-f958fb67df.webp";
 export { loadGenshinData } from "./data";
 export { presentArchivedCharacters } from "./archive-presentation";
 export { GenshinDecisionGuide } from "./decision-guide";
+export { buildVersionReview, versionReview } from "./version-review";

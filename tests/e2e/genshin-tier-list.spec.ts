@@ -258,3 +258,21 @@ test("dated decisions are distinct from the archived grades", async ({ page }) =
   await expect(guide).toContainText("three non-overlapping teams");
   await expect(page.locator("[data-character-card]")).toHaveCount(121);
 });
+
+test("version review separates new grades and Traveler forms from the historical board", async ({
+  page,
+}) => {
+  await page.goto(route);
+  const edition = page.getByRole("group", { name: "Ranking edition" });
+  await edition.getByRole("button", { name: "7.2 partial review" }).click();
+  await expect(page.locator("[data-character-card]")).toHaveCount(129);
+  await page.getByRole("searchbox", { name: "Search characters" }).fill("Traveler");
+  await expect(page.locator("[data-character-card]")).toHaveCount(7);
+  await page.getByRole("searchbox", { name: "Search characters" }).fill("Mitya");
+  await page.getByRole("button", { name: /^Mitya, Electro/ }).click();
+  const detail = page.locator('[data-ia-section="character-detail"]');
+  await expect(detail).toContainText("Provisional");
+  await expect(detail).toContainText("Investment priority");
+  await edition.getByRole("button", { name: "7.1 archive" }).click();
+  await expect(page.locator("[data-character-card]")).toHaveCount(121);
+});

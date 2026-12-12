@@ -50,7 +50,7 @@ export function GenshinDecisionGuide() {
       </p>
       <div className={styles.decisionGrid}>
         <article className={styles.decisionCard}>
-          <h3>New 7.2 characters — not yet rated</h3>
+          <h3>New 7.2 characters — provisional review</h3>
           {data.newCharacters.map((character) => (
             <div key={character.name}>
               <h4>{character.name}</h4>

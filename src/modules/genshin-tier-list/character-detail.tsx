@@ -19,7 +19,7 @@ export function CharacterDetail({ character, titleId }: { character: Character; 
       </div>
       <dl className={styles.characterFacts}>
         <div>
-          <dt>Snapshot Tier</dt>
+          <dt>{character.evaluationStatus ? "Review Tier" : "Snapshot Tier"}</dt>
           <dd>{character.tier}</dd>
         </div>
         <div>
@@ -35,6 +35,7 @@ export function CharacterDetail({ character, titleId }: { character: Character; 
           <dd>{character.rarity}★</dd>
         </div>
       </dl>
+      {character.evaluationStatus && <p className={styles.label}>{character.evaluationStatus}</p>}
       <section className={styles.why}>
         <h3>Why this Tier</h3>
         <p>{character.whyThisTier}</p>
@@ -63,10 +64,18 @@ export function CharacterDetail({ character, titleId }: { character: Character; 
         <h3>Ranking Assumption</h3>
         <p>{character.rankingAssumption}</p>
       </section>
+      {character.investment && (
+        <section>
+          <h3>Investment priority</h3>
+          <p>{character.investment}</p>
+        </section>
+      )}
       <section>
         <h3>Evidence Summary</h3>
         <p>{character.evidenceSummary}</p>
-        <p>Original snapshot assessment context, not a current-version verification.</p>
+        {!character.evaluationStatus && (
+          <p>Original snapshot assessment context, not a current-version verification.</p>
+        )}
       </section>
       <section>
         <h3>Evidence Sources</h3>
