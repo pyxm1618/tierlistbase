@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for f in src/modules/nikke-tier-list/*.ts src/modules/nikke-tier-list/*.tsx src/modules/nikke-tier-list/*.css tests/unit/nikke/*.test.ts tests/e2e/nikke-tier-list.spec.ts scripts/nikke-catalog-audit.ts; do
+          for f in src/modules/nikke-tier-list/*.ts src/modules/nikke-tier-list/*.tsx src/modules/nikke-tier-list/*.css tests/unit/nikke/*.test.ts tests/e2e/nikke-tier-list.spec.ts scripts/nikke-catalog-audit.ts scripts/nikke-editorial-audit.ts src/config/routes.config.ts tests/unit/seo/nikke-route.test.ts tests/production/seo-production.spec.ts; do
             bunx prettier --write "$f" >/dev/null
             if ! git diff --quiet -- "$f"; then
               echo "NIKKE_FORMAT_BEGIN $f"
@@ -35,8 +35,11 @@ jobs:
             fi
           done
       - name: Focused unit checks
-        run: bunx vitest run tests/unit/nikke
+        run: bunx vitest run tests/unit/nikke tests/unit/seo/nikke-route.test.ts
       - name: Typecheck
         run: bun run typecheck
       - name: Catalog refresh
         run: bun scripts/nikke-catalog-audit.ts --revision 71cdf67cdfc30d98e0f18be6f3d5c34e0642216d
+
+      - name: Editorial coverage report
+        run: bun scripts/nikke-editorial-audit.ts

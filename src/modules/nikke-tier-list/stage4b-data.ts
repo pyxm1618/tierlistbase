@@ -171,9 +171,12 @@ export const catalogAdditions: readonly Addition[] = [
   },
 ];
 
-export const catalogFieldCorrections = {
+export const catalogFieldCorrections: Record<string, { cooldown: "20s"; source: string }> = {
   Rem: { cooldown: "20s", source: "https://enikk.app/characters/rem" },
-} as const;
+  "iDoll Ocean": { cooldown: "20s", source: "https://enikk.app/characters/idoll-ocean" },
+  "Product 23": { cooldown: "20s", source: "https://enikk.app/characters/product-23" },
+  "Soldier FA": { cooldown: "20s", source: "https://enikk.app/characters/soldier-fa" },
+};
 
 export const burstMechanics: Record<string, { note: string; source: string }> = {
   "Red Hood": {

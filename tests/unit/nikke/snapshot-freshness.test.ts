@@ -5,12 +5,11 @@ import { describe, expect, it } from "vitest";
 
 import { routeRegistry } from "@/config/routes.config";
 import { snapshotDate, snapshotPhase, snapshotVersion } from "@/modules/nikke-tier-list/data";
+import { editorialDate } from "@/modules/nikke-tier-list/editorial-data";
 
 /**
- * Minimal NIKKE freshness regression: the recorded ranking snapshot is the single source of
- * truth, so page and metadata wording must describe that snapshot instead of claiming live
- * rankings. If the recorded data moves to a new version or phase, these assertions fail until
- * the copy is reviewed again.
+ * The archive and dated editorial review are separate. Metadata must describe both without
+ * claiming a live feed. A new review or archive change requires corresponding copy review.
  */
 const CURRENT_RANKING_CLAIM =
   /\bcurrent (?:character |meta )?\w*rankings?\b|\blatest (?:character )?rankings?\b|\breal-time rankings?\b|\bup-to-date rankings?\b/i;
@@ -54,12 +53,13 @@ describe("NIKKE ranking freshness", () => {
 
     expect(definition.description).toContain(snapshotVersion);
     expect(definition.description.toLowerCase()).toContain(snapshotPhase.toLowerCase());
-    expect(definition.description).toContain(formatRecordedDate(snapshotDate));
+    expect(definition.description).toContain(formatRecordedDate(editorialDate));
   });
 
   it("publishes metadata that is not older than the recorded snapshot", () => {
     const definition = nikkeDefinition();
     expect(definition.lastModified >= snapshotDate).toBe(true);
+    expect(definition.lastModified >= editorialDate).toBe(true);
   });
 
   it("keeps page components reading the snapshot instead of hardcoding it", () => {

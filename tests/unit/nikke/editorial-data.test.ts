@@ -57,11 +57,18 @@ describe("NIKKE winter editorial evidence", () => {
     });
   });
 
-  it("records direct cooldown correction without changing historical inputs", () => {
-    expect(characters.find((row) => row.name === "Rem")?.cooldown).toBe("20s");
-    expect(characters.find((row) => row.name === "Rem")?.sources).toContain(
-      "https://enikk.app/characters/rem",
-    );
+  it("records direct cooldown corrections without changing historical inputs", () => {
+    for (const [name, slug] of [
+      ["Rem", "rem"],
+      ["iDoll Ocean", "idoll-ocean"],
+      ["Product 23", "product-23"],
+      ["Soldier FA", "soldier-fa"],
+    ] as const) {
+      expect(characters.find((row) => row.name === name)?.cooldown).toBe("20s");
+      expect(characters.find((row) => row.name === name)?.sources).toContain(
+        `https://enikk.app/characters/${slug}`,
+      );
+    }
   });
 
   it("covers every catalog character and recorded Favorite Item state", () => {

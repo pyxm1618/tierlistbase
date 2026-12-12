@@ -142,7 +142,7 @@ test("WoW production SEO keeps the approved registry and structured data contrac
 test("NIKKE production SEO is indexable", async ({ page, request }) => {
   const nikkeTitle = "NIKKE Tier List – Best Characters in Goddess of Victory";
   const nikkeDescription =
-    "Review the Goddess of Victory NIKKE tier list as a v122.8 pre-anniversary character ranking snapshot from October 25, 2026, with Campaign, Boss and PvP tiers.";
+    "Review the Goddess of Victory NIKKE tier list: December 12, 2026 editorial Campaign, Boss and PvP grades, builds and the v122.8 pre-anniversary archive.";
 
   const nikke = routeRegistry.get("/nikke/tier-list");
   expect(nikke.class).toBe("public_indexable");

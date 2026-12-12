@@ -488,8 +488,11 @@ function BannerPanel() {
               <time dateTime={banner.closes}>{banner.closes.slice(0, 16).replace("T", " ")}</time>{" "}
               UTC+9 (exclusive). Check in-game availability before spending.
             </p>
+            <p>{getEditorialProfile(banner.character, "Base", false)?.build.condition}</p>
             <p>
               <a href={banner.source}>Recruitment announcement</a>
+              {" · "}
+              <a href={getEditorialProfile(banner.character, "Base", false)?.source}>Skill evidence</a>
             </p>
           </div>
         </div>
