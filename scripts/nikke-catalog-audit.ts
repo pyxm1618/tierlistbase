@@ -21,15 +21,15 @@ if (localFile) {
   if (pinnedRevision) {
     revision = pinnedRevision;
   } else {
-  const head = await fetch(`https://api.github.com/repos/${repo}/commits/main`, {
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!head.ok) throw new Error(`SDK revision request failed: ${head.status}`);
-  const result = (await head.json()) as { sha?: string };
-  if (!result.sha || !/^[0-9a-f]{40}$/.test(result.sha)) {
-    throw new Error("Unexpected SDK revision");
-  }
-  revision = result.sha;
+    const head = await fetch(`https://api.github.com/repos/${repo}/commits/main`, {
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!head.ok) throw new Error(`SDK revision request failed: ${head.status}`);
+    const result = (await head.json()) as { sha?: string };
+    if (!result.sha || !/^[0-9a-f]{40}$/.test(result.sha)) {
+      throw new Error("Unexpected SDK revision");
+    }
+    revision = result.sha;
   }
   const response = await fetch(`https://raw.githubusercontent.com/${repo}/${revision}/${path}`, {
     signal: AbortSignal.timeout(15000),

@@ -26,6 +26,7 @@ describe("NIKKE winter editorial evidence", () => {
       expect(character).toBeTruthy();
       if (row.phase !== "Base") expect(character?.favoriteItem).toBe(true);
       expect(row.source).toMatch(/^https:\/\//);
+      expect(row.grades).toHaveLength(3);
       expect(row.build.condition.length).toBeGreaterThan(20);
       expect(new Set(row.grades.map((item) => item.mode)).size).toBe(row.grades.length);
       for (const grade of row.grades) {
@@ -37,11 +38,7 @@ describe("NIKKE winter editorial evidence", () => {
   });
 
   it("does not inherit archive or Favorite Item grades into unreviewed states", () => {
-    expect(editorialRatings("Viper", "Phase 1", true)).toEqual({
-      campaign: "NR",
-      boss: "NR",
-      pvp: "NR",
-    });
+    expect(getEditorialProfile("Viper", "Phase 1", true)?.build.condition).toContain("still advances B2");
     expect(getEditorialProfile("Viper", "Phase 2", true)?.build.condition).toContain(
       "advancing B2",
     );
@@ -51,7 +48,7 @@ describe("NIKKE winter editorial evidence", () => {
     expect(editorialRatings("Crown", "Phase 3", false)).toEqual(
       editorialRatings("Crown", "Base", false),
     );
-    expect(editorialRatings("Crow", "Base", false)).toEqual({
+    expect(editorialRatings("Product 08", "Base", false)).toEqual({
       campaign: "NR",
       boss: "NR",
       pvp: "NR",

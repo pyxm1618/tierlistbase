@@ -1,5 +1,6 @@
 import type { ModeKey, Rating } from "./data";
 import { expandedEditorialProfiles } from "./editorial-expansion";
+import { specialistProfiles } from "./editorial-specialists";
 
 export const editorialDate = "2026-12-12";
 export const editorialUpdate = "December winter update (December 3 / December 10 releases)";
@@ -43,6 +44,7 @@ export type EditorialProfile = {
 // Numeric skill targets are spending ceilings for the stated use, not proven breakpoints.
 export const editorialProfiles: EditorialProfile[] = [
   ...expandedEditorialProfiles,
+  ...specialistProfiles,
   {
     name: "Crown",
     phase: "Base",
@@ -375,7 +377,7 @@ export const editorialProfiles: EditorialProfile[] = [
     name: "Nayuta",
     phase: "Base",
     source: "https://enikk.app/characters/nayuta",
-    roles: ["Buff", "Healing", "Shield"],
+    roles: ["Buff", "Healing", "Protection"],
     newPlayer: "High",
     investment: "Medium",
     priority: "Core",
@@ -612,7 +614,7 @@ export const editorialProfiles: EditorialProfile[] = [
     name: "Cinderella",
     phase: "Base",
     source: "https://enikk.app/characters/cinderella",
-    roles: ["Damage", "Shield"],
+    roles: ["Damage", "Decoy"],
     newPlayer: "Medium",
     investment: "High",
     priority: "Carry",
@@ -1040,7 +1042,7 @@ export const editorialProfiles: EditorialProfile[] = [
     name: "Noah",
     phase: "Base",
     source: "https://enikk.app/characters/noah",
-    roles: ["Shield", "Taunt"],
+    roles: ["Protection", "Taunt"],
     newPlayer: "Medium",
     investment: "Medium",
     priority: "Arena core",
@@ -1119,7 +1121,7 @@ export const editorialProfiles: EditorialProfile[] = [
     name: "Biscuit",
     phase: "Base",
     source: "https://enikk.app/characters/biscuit",
-    roles: ["Healing", "Shield", "Cover repair"],
+    roles: ["Healing", "Protection", "Cover repair"],
     newPlayer: "Medium",
     investment: "Medium",
     priority: "Arena specialist",
@@ -1273,7 +1275,7 @@ export const editorialProfiles: EditorialProfile[] = [
     name: "Rei",
     phase: "Base",
     source: "https://enikk.app/characters/rei",
-    roles: ["Taunt", "Shield"],
+    roles: ["Taunt", "Decoy"],
     newPlayer: "Medium",
     investment: "Low",
     priority: "Starter",
@@ -2387,7 +2389,9 @@ export function getEditorialProfile(
 ): EditorialProfile | undefined {
   if (phase === "Archive") return undefined;
   const profiles = editorialProfiles.filter((profile) => profile.name === name);
-  if (phase === "Reviewed build") return profiles.at(-1);
+  if (phase === "Reviewed build") {
+    return [...profiles].sort((a, b) => buildPhases.indexOf(a.phase) - buildPhases.indexOf(b.phase)).at(-1);
+  }
   return profiles.find((profile) => profile.phase === (favoriteItem ? phase : "Base"));
 }
 
