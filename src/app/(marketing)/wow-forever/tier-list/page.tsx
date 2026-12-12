@@ -9,6 +9,7 @@ import {
   buildWowSpecs,
   summarizeWowStatus,
   WowWorkspace,
+  WowLiveDecisionGuide,
   WowRoleLinks,
   WowChanges,
   WowInsights,
@@ -154,6 +155,7 @@ export default async function WowForeverTierListPage({ searchParams }: PageProps
             </dl>
           </div>
         </header>
+        <WowLiveDecisionGuide />
         <section className={styles.context} aria-labelledby="wow-context-heading">
           <h2 id="wow-context-heading">Ranking Context</h2>
           <p>

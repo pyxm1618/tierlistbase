@@ -12,6 +12,7 @@ vi.mock("@/modules/meta-board", () => ({
   buildWowSpecs: () => [],
   summarizeWowStatus: () => "Current",
   WowWorkspace: () => null,
+  WowLiveDecisionGuide: () => null,
   WowRoleLinks: () => null,
   WowChanges: () => null,
   WowInsights: () => null,
