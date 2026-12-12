@@ -86,11 +86,13 @@ export function CharacterDetail({ character, titleId }: { character: Character; 
                 <a href={source.url} target="_blank" rel="noopener noreferrer">
                   {source.name}
                 </a>
-                <span>
-                  {" "}
-                  · {source.observationCount}{" "}
-                  {source.observationCount === 1 ? "observation" : "observations"}
-                </span>
+                {!character.evaluationStatus && (
+                  <span>
+                    {" "}
+                    · {source.observationCount}{" "}
+                    {source.observationCount === 1 ? "observation" : "observations"}
+                  </span>
+                )}
                 {source.observationNote && <p>{source.observationNote}</p>}
               </li>
             ))}

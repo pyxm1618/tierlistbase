@@ -45,6 +45,7 @@ test("Genshin V1 preserves the complete architecture, local filters and reviewed
     if (request.resourceType() === "fetch") requests.push(request.url());
   });
   await page.goto(route);
+  await page.getByRole("button", { name: "7.1 archive", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Genshin Tier List");
   await expect(page.getByText("Select a character to view details", { exact: true })).toBeVisible();
   expect(
@@ -192,6 +193,7 @@ test("Genshin V1 preserves the complete architecture, local filters and reviewed
 test("mobile detail is modal, traps focus and restores the trigger", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(route);
+  await page.getByRole("button", { name: "7.1 archive", exact: true }).click();
   const trigger = page.getByRole("button", { name: /Nahida, Dendro/ });
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "Nahida" });
@@ -241,6 +243,7 @@ test("a failed detail avatar does not hide the next character's valid avatar", a
   });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(route);
+  await page.getByRole("button", { name: "7.1 archive", exact: true }).click();
   await page.getByRole("button", { name: /Nahida, Dendro/ }).click();
   const detail = page.locator('[data-ia-section="character-detail"] [data-avatar="detail"]');
   await expect(detail.locator('img[alt=""]')).toBeVisible();
@@ -252,24 +255,32 @@ test("dated decisions are distinct from the archived grades", async ({ page }) =
   await page.goto(route);
   const guide = page.locator('[data-ia-section="decision-guide"]');
   await expect(guide).toContainText("New 7.2 characters");
-  await expect(guide.getByRole("heading", { name: "Mitya", exact: true })).toBeVisible();
-  await expect(guide.getByRole("heading", { name: "Valeriy", exact: true })).toBeVisible();
+  const newCharacters = guide.getByRole("article", { name: "New 7.2 characters" });
+  await expect(newCharacters.getByRole("heading", { name: "Mitya", exact: true })).toBeVisible();
+  await expect(newCharacters.getByRole("heading", { name: "Valeriy", exact: true })).toBeVisible();
   await expect(guide).toContainText("not a complete new ranking");
   await expect(guide).toContainText("three non-overlapping teams");
-  await expect(page.locator("[data-character-card]")).toHaveCount(121);
+  await expect(page.locator("[data-character-card]")).toHaveCount(129);
 });
 
 test("version review separates new grades and Traveler forms from the historical board", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(route);
   const edition = page.getByRole("group", { name: "Ranking edition" });
-  await edition.getByRole("button", { name: "7.2 partial review" }).click();
+  await expect(edition.getByRole("button", { name: "7.2 editorial review" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   await expect(page.locator("[data-character-card]")).toHaveCount(129);
+  await expect(page.locator('[data-evaluation-status="Provisional"]')).toHaveCount(80);
   await page.getByRole("searchbox", { name: "Search characters" }).fill("Traveler");
   await expect(page.locator("[data-character-card]")).toHaveCount(7);
   await page.getByRole("searchbox", { name: "Search characters" }).fill("Mitya");
-  await page.getByRole("button", { name: /^Mitya, Electro/ }).click();
+  const mitya = page.getByRole("button", { name: /^Mitya, Electro/ });
+  await expect(mitya).toContainText("Provisional");
+  await mitya.click();
   const detail = page.locator('[data-ia-section="character-detail"]');
   await expect(detail).toContainText("Provisional");
   await expect(detail).toContainText("Investment priority");

@@ -187,7 +187,7 @@
       "limitations": ["Hydro can remove Cryo aura", "Not a Stellar enabler"],
       "context": "Hydro / Cryo / Stellar Swirl",
       "investment": "Skill and level first; Burst is optional in most support rotations.",
-      "url": "https://keqingmains.com/q/vodyanitsa-quickguide//"
+      "url": "https://keqingmains.com/q/vodyanitsa-quickguide/"
     },
     {
       "name": "Alyosha",
@@ -1691,6 +1691,24 @@
       "context": "Vaporize / Hyperbloom / Hydro core",
       "investment": "Burst and ER first, then Skill; ensure coordinated attacks trigger in the actual team.",
       "url": "https://keqingmains.com/q/xingqiu-quickguide/"
+    }
+  ],
+  "addedCharacters": [
+    {
+      "name": "Mitya",
+      "element": "Electro",
+      "weapon": "Catalyst",
+      "rarity": 5,
+      "releaseVersion": "7.2",
+      "officialUrl": "https://www.hoyolab.com/article/47306125?reply=1"
+    },
+    {
+      "name": "Valeriy",
+      "element": "Electro",
+      "weapon": "Sword",
+      "rarity": 4,
+      "releaseVersion": "7.2",
+      "officialUrl": "https://www.hoyolab.com/article/47306125?reply=1"
     }
   ]
 }

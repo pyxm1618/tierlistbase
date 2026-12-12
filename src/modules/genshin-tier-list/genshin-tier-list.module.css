@@ -144,6 +144,15 @@
   align-items: end;
   padding: 12px 0;
 }
+.editionFilter {
+  grid-column: 1 / -1;
+}
+.provisional {
+  color: #ffdc9c;
+  font-size: 10px;
+  padding: 3px 2px 0;
+  overflow-wrap: anywhere;
+}
 .search {
   display: grid;
   gap: 5px;

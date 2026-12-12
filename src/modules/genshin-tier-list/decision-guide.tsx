@@ -49,7 +49,7 @@ export function GenshinDecisionGuide() {
         claims or a complete new ranking.
       </p>
       <div className={styles.decisionGrid}>
-        <article className={styles.decisionCard}>
+        <article className={styles.decisionCard} aria-label="New 7.2 characters">
           <h3>New 7.2 characters — provisional review</h3>
           {data.newCharacters.map((character) => (
             <div key={character.name}>
@@ -96,8 +96,8 @@ export function GenshinDecisionGuide() {
       <DateBound reviewBy={data.comparisons.reviewBy} />
       <p>{data.comparisons.assumptions}</p>
       <p>
-        {data.comparisons.records.length} selected character comparisons; the rest of the roster has
-        no new overall grade in this reference.
+        {data.comparisons.records.length} selected character comparisons for additional decision
+        context. See the separate version review for overall grades.
       </p>
       <div className={styles.decisionGrid}>
         {data.comparisons.records.map((record) => (

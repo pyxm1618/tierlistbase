@@ -82,9 +82,10 @@ describe("Genshin dated player decisions and archived evidence", () => {
     expect(data.comparisons.records.filter((record) => record.status === "Provisional")).toHaveLength(
       2,
     );
-    expect(data.comparisons.records.every((record) => record.priority.startsWith("Conditional"))).toBe(
-      true,
+    const conditional = data.comparisons.records.every((record) =>
+      record.priority.startsWith("Conditional"),
     );
+    expect(conditional).toBe(true);
     expect(decisionReviewStatus("2026-12-16", "2026-12-15")).toBe("dated");
     expect(decisionReviewStatus("2026-12-16", "2026-12-16")).toBe("review-due");
     expect(decisionReviewStatus("2026-12-16", "2026-12-17")).toBe("review-due");

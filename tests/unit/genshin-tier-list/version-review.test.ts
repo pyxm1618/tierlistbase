@@ -19,20 +19,23 @@ describe("Genshin versioned editorial review", () => {
   });
 
   it("never carries an archival grade into an unreviewed entry", () => {
-    const pending = entries.filter((entry) => entry.evaluationStatus === "Unrated");
-    expect(pending).toHaveLength(versionReview.count - versionReview.assessed);
-    for (const entry of pending) {
-      expect(entry.tier).toBe("Pending Evaluation");
-      expect(entry.evidenceSources).toEqual([]);
-    }
+    const incomplete = {
+      ...review,
+      assessments: review.assessments.filter((entry) => entry.name !== "Nahida"),
+    };
+    const pending = buildVersionReview(archive, incomplete).find((entry) => entry.name === "Nahida");
+    expect(pending?.tier).toBe("Pending Evaluation");
+    expect(pending?.evaluationStatus).toBe("Unrated");
+    expect(pending?.evidenceSources).toEqual([]);
+    expect(pending?.investment).toBeUndefined();
+    expect(versionReview.assessed).toBe(versionReview.count);
     expect(entries.find((entry) => entry.name === "Mitya")?.evaluationStatus).toBe("Provisional");
     expect(entries.find((entry) => entry.name === "Valeriy")?.evaluationStatus).toBe("Provisional");
   });
 
   it("has a unique explicit source, reason, role and investment for each graded entry", () => {
-    expect(new Set(review.assessments.map((item) => item.name)).size).toBe(
-      review.assessments.length,
-    );
+    const names = new Set(review.assessments.map((item) => item.name));
+    expect(names.size).toBe(review.assessments.length);
     for (const item of review.assessments) {
       expect(review.roster).toContain(item.name);
       expect(tiers.map((tier) => tier.name)).toContain(item.tier);
