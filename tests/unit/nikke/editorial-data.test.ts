@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import rawData from "../../../nikke-real-data.json";
 import { characters } from "@/modules/nikke-tier-list/data";
 import {
   editorialDate,
@@ -131,6 +132,13 @@ describe("NIKKE winter editorial evidence", () => {
           if (!character) throw new Error(name);
           expect(character.rarity).toBe("SSR");
           expect(character.availability).toBe("Standard");
+          const archived = rawData.characters.find((row) => row.name === name);
+          if (archived) {
+            expect(archived.isLimited).toBe(false);
+            expect(archived.isCollaboration).toBe(false);
+          } else {
+            expect(character.newCatalogEntry).toBe(true);
+          }
           expect(recruitEligibility(character).ordinary).toBe(true);
           expect(recruitEligibility(character).pool).toBe(manufacturer);
         }
@@ -147,9 +155,10 @@ describe("NIKKE winter editorial evidence", () => {
 describe("NIKKE Audit 2 targeted regressions", () => {
   it("separates Tove's real skill deltas from expensive marginal upgrades", () => {
     expect(getEditorialProfile("Tove", "Base", true)?.build.condition).toContain("42.24%");
-    expect(getEditorialProfile("Tove", "Phase 1", true)?.build.condition).toContain(
-      "10 normal attacks",
-    );
+    const first = getEditorialProfile("Tove", "Phase 1", true)?.build;
+    expect(first?.condition).toContain("10 normal attacks at S1 level 9 or 10");
+    expect(first?.budget).toBe("3/7/7");
+    expect(first?.target).toBe("9/10/10");
     expect(getEditorialProfile("Tove", "Phase 2", true)?.build.condition).toContain("10s to 15s");
     const final = getEditorialProfile("Tove", "Phase 3", true)?.build.condition;
     expect(final).toContain("3.32% to 10.08%");
@@ -231,6 +240,8 @@ describe("NIKKE Audit 2 targeted regressions", () => {
       "Bay",
     ]);
     expect(arenaTeams[2]?.substitute).toContain("P3/P4");
+    expect(arenaTeams[2]?.condition).toContain("does not activate her Favorite Item sharing");
+    expect(arenaTeams[2]?.substitute).toContain("place Bay before Blanc");
   });
 
   it("rejects invalid or unreviewed ordinary and tutorial recruitment entries", () => {

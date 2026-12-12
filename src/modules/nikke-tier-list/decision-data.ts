@@ -32,12 +32,14 @@ const ordinaryPoolEvidence: Record<RecruitPool, readonly string[]> = {
 };
 const overspecNames = new Set(["Rapi: Red Hood", "Anis: Star", "Neon: Vision Eye"]);
 const tutorialCandidates = new Set(["Liter", "Centi", "Alice"]);
-export const tutorialEligibilitySource =
-  "https://mythossian.com/games/nikke/guides/nikke-reroll-first-pulls";
 const wishlistSource = "https://nikke.gg/december-26-patch-notes/";
 const winterSource = "https://nikkers.cc/updates/2026-12-03";
 const datedRecruitSources: Record<string, string> = {
   "Rapi: Red Hood": wishlistSource,
+  "Mast: Romantic Maid": "https://nikke.gg/january-23-update-patch-notes/",
+  "Anchor: Innocent Maid": "https://nikke.gg/january-23-update-patch-notes/",
+  "Little Mermaid": "https://nikke.gg/april-24-update-patch-notes/",
+  Cinderella: "https://nikke.gg/december-5-update-patch-notes/",
   "Marian: Queen": winterSource,
   "Scarlet: Goddeath": winterSource,
   Sky: winterSource,
@@ -82,8 +84,7 @@ export type EditorialTeam = {
 const stage26 = "https://enikk.app/campaign/26-27";
 const range = "https://note.com/humeijin617/n/n7d1eaca3c688";
 const raid = "https://note.com/shiro_gov/n/nea61a6aec590";
-const arena =
-  "https://enikk.app/champion-arena/compositions/328101%3A343001%3A101801%3A423201%3A111101";
+const arena = "https://www.prydwen.gg/nikke/guides/pvp-burst";
 
 export const campaignTeams: readonly EditorialTeam[] = [
   {
@@ -126,13 +127,13 @@ export const raidTeams: readonly EditorialTeam[] = [
   {
     title: "Fire amplification",
     kind: "Editorial allocation",
-    members: ["Anis: Star", "Crown", "Marian: Queen", "Scarlet: Goddeath", "Privaty"],
+    members: ["Anis: Star", "Crown", "Scarlet: Goddeath", "Marian: Queen", "Privaty"],
     chain:
-      "Anis sole standard B1 (My Own Star: CDR/ATK), Crown B2, alternate Marian and Goddeath B3. Privaty Phase 3 off-Burst.",
+      "Anis sole standard B1 (My Own Star: CDR/ATK), Crown B2, Goddeath then Marian B3. Privaty Phase 3 off-Burst.",
     condition:
       "November 5 training used Anis as sole standard B1, not her conditional heal; not a raid record. Fire weakness, core access and ammo penalties matter.",
     substitute:
-      "Helm Phase 3 or Rapunzel: Sanctuary for Privaty if sustain matters; reallocate them from any other team.",
+      "Helm Phase 2 or Rapunzel: Sanctuary can replace Privaty for sustain; the cited test used Helm Phase 3. Reallocate any substitute from other teams.",
     source: range,
   },
   {
@@ -219,9 +220,9 @@ export const arenaTeams: readonly EditorialTeam[] = [
     members: ["Anis: Star", "Blanc", "Noir", "Neon: Vision Eye", "Bay"],
     chain: "Auto: Anis B1 (My Own Star), Blanc B2, Noir B3 before Neon; Bay off-Burst.",
     condition:
-      "777 ally enables Blanc cooldown; leftmost eligible unit Bursts. No simulated win rate.",
+      "777 ally enables Blanc cooldown. Bay off-Burst does not activate her Favorite Item sharing. No simulated win rate.",
     substitute:
-      "For Neon B3, swap Noir and Neon (P3/P4). If Blanc or Noir is unavailable, choose a valid B2 and protection plan.",
+      "For Neon B3, swap Noir/Neon (P3/P4). To use Bay sharing, place Bay before Blanc; retest timing and protection instead of assuming both B2s activate.",
     source: "https://enikk.app/characters/blanc",
   },
 ];

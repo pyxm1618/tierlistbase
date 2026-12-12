@@ -2353,8 +2353,8 @@ export const specialistProfiles: EditorialProfile[] = [
     priority: "Specialist",
     build: {
       budget: "4/4/4",
-      target: "7/7/7",
-      order: "S1 for shield cycling and Iron advantage; S2 for team ATK",
+      target: "7/7/4",
+      order: "S1 for shield cycling/Iron advantage; S2 for team ATK; Burst situational",
       gear: "HP and survival; avoid damage rerolls",
       cube: "Quantum for opener or Adjutant for full-charge timing",
       condition:
@@ -2393,7 +2393,7 @@ export const specialistProfiles: EditorialProfile[] = [
       budget: "4/4/4",
       target: "7/4/4",
       order: "S1 for damage share and healing; Burst level 1 can trigger sharing",
-      gear: "HP and damage reduction; avoid damage rerolls",
+      gear: "HP/DEF via gear and doll; damage reduction cube, not OL stat",
       cube: "Tempering/Vigor for survival or Quantum for timing",
       condition:
         "Phase 1 enables damage sharing after her own Burst while she remains alive. Requires another advancing B2 for a sustained cycle; stop at Phase 1 if sharing and healing solve the matchup.",
@@ -2431,7 +2431,7 @@ export const specialistProfiles: EditorialProfile[] = [
       budget: "4/4/4",
       target: "7/7/4",
       order: "S1/S2 for damage share, own-cover sharing and recovery",
-      gear: "HP and damage reduction; avoid damage rerolls",
+      gear: "HP/DEF via gear and doll; damage reduction cube, not OL stat",
       cube: "Tempering/Vigor for survival or Quantum for timing",
       condition:
         "Phase 2 adds own-cover damage sharing and recovery. Stop here if cover survives the matchup; Phase 3 costs 110 more for conditional rebuild and mitigation.",
@@ -2466,13 +2466,13 @@ export const specialistProfiles: EditorialProfile[] = [
     investment: "High",
     priority: "Specialist",
     build: {
-      budget: "4/4/4",
-      target: "7/7/7",
-      order: "S2 and Burst for shotgun output; S1 for ammo sustain",
-      gear: "Survival and weapon uptime; defer damage rerolls",
+      budget: "3/7/7",
+      target: "9/10/10",
+      order: "Only active shotgun teams: S1 timing, then S2/Burst; no PvP-only spend",
+      gear: "ATK gear levels for buff; no mandatory ammo OL after Phase 1",
       cube: "Bastion or Resilience (test reload gaps)",
       condition:
-        "S1 triggers every 10 normal attacks instead of a random proc. Existing S2 speed is unchanged. Stop at Phase 1 if reliable stacks solve the team; Phase 2 costs 50 materials for longer ATK buffs.",
+        "S1 becomes shot-count based: 10 normal attacks at S1 level 9 or 10, not at every skill level. Start S1 at 3; consider 6 or 9 if stacks are late. S2 speed is unchanged. Stop here if the active shotgun team needs only reliability; Phase 2 costs 50 materials.",
     },
     grades: [
       {
@@ -2504,13 +2504,13 @@ export const specialistProfiles: EditorialProfile[] = [
     investment: "High",
     priority: "Specialist",
     build: {
-      budget: "4/4/4",
-      target: "7/7/7",
-      order: "S2 for existing shotgun speed and Burst for ATK; S1 as needed",
-      gear: "Survival and weapon uptime; defer damage rerolls",
+      budget: "3/7/7",
+      target: "9/10/10",
+      order: "Only active shotgun teams: S1 timing, then S2/Burst; no PvP-only spend",
+      gear: "ATK gear levels for buff; no mandatory ammo OL after Phase 1",
       cube: "Bastion or Resilience (test reload gaps)",
       condition:
-        "Phase 2 extends the stack-based Burst ATK buffs from 10s to 15s. Shotgun speed is already available. Stop here for most dedicated shotgun teams; Phase 3 costs 110 more for crit rate.",
+        "Phase 2 extends the stack-based Burst ATK buffs from 10s to 15s. Longer uptime helps extended Full Burst teams. Raise S1 only to reach three stacks in time; stop here for the active shotgun team unless extra crit justifies Phase 3's 110 materials.",
     },
     grades: [
       {

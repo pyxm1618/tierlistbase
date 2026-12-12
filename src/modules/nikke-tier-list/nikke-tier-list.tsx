@@ -38,7 +38,6 @@ import {
   recruitmentPlans,
   rerollCandidates,
   recruitEligibility,
-  tutorialEligibilitySource,
   replacementRules,
   type EditorialTeam,
 } from "./decision-data";
@@ -1049,11 +1048,11 @@ export function NikkeTierListPage() {
                       <dd>{selected.rarity}</dd>
                     </div>
                     <div>
-                      <dt>Burst Type</dt>
+                      <dt>Burst Type (nominal)</dt>
                       <dd>{selected.burst}</dd>
                     </div>
                     <div>
-                      <dt>Burst Cooldown</dt>
+                      <dt>Burst Cooldown (nominal)</dt>
                       <dd>{selected.cooldown}</dd>
                     </div>
                     <div>
@@ -1303,9 +1302,6 @@ export function NikkeTierListPage() {
             </p>
             <p>
               <a href={recruitGuideSource}>Recruitment rules reference</a>
-            </p>
-            <p>
-              <a href={tutorialEligibilitySource}>Launch-pool candidate evidence</a>
             </p>
             <h3>Tutorial pool candidates (verify displayed probability list)</h3>
             <div className={styles.rerollRow}>

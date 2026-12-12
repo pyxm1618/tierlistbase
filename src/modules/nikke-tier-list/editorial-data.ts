@@ -348,13 +348,13 @@ export const editorialProfiles: EditorialProfile[] = [
     investment: "High",
     priority: "Carry",
     build: {
-      budget: "4/4/7",
-      target: "7/7/10",
-      order: "S1 for repeated damage; S2 and Burst for active carry damage",
+      budget: "4/4/4",
+      target: "7/7/7",
+      order: "Off-Burst battery: low skills; active carry: S1/S2, then Burst as needed",
       gear: "ATK for PvP, elemental damage for matching PvE; no charge-speed OL rerolls",
-      cube: "Quantum or survival in Arena; Resilience/Bastion for PvE uptime",
+      cube: "Quantum or Tempering in Arena; Resilience/Bastion for PvE uptime",
       condition:
-        "Ordinary charge is fixed at 1.2s; enhanced Burst shots at 3.2s. Charge-speed buffs, OL lines and Adjutant cannot shorten either. Use another B3 if instant damage is needed.",
+        "Ordinary charge is fixed at 1.2s; enhanced Burst shots at 3.2s. Charge-speed buffs, OL lines and Adjutant cannot shorten either. Test S1/S2 at 10 for a main carry; raise Burst for active damage, not merely gauge. Use another B3 if instant damage is needed.",
     },
     grades: [
       {
@@ -1553,7 +1553,7 @@ export const editorialProfiles: EditorialProfile[] = [
       target: "7/4/4",
       order: "S1 first off-Burst; S2 for last-bullet teams; Burst only if active",
       gear: "Survival off-Burst; ATK and elemental damage if active carry",
-      cube: "Resilience or Bastion; test last-bullet frequency",
+      cube: "Resilience; avoid ammo refill when last-bullet cadence is needed",
       condition:
         "Phase 3 adds team attack damage but retains the ammo penalty. Keep base for reload alone or Phase 2 for debuff; spend 110 more only if a compatible active team benefits.",
     },
@@ -1863,7 +1863,7 @@ export const editorialProfiles: EditorialProfile[] = [
       budget: "4/4/4",
       target: "7/7/7",
       order: "S1/S2 for sharing; Burst only for active stall use",
-      gear: "HP and damage reduction; avoid damage rerolls",
+      gear: "HP/DEF via gear and doll; damage reduction cube, not OL stat",
       cube: "Tempering/Vigor for survival or Quantum for timing",
       condition:
         "Phase 3 adds a once-per-battle cover rebuild on Burst and mitigation. Spend 110 more only when needed for that stall matchup. She remains a 40s B2; do not use as the sole advancing B2 for a sustained cycle.",
@@ -1899,13 +1899,13 @@ export const editorialProfiles: EditorialProfile[] = [
     investment: "Medium",
     priority: "Specialist",
     build: {
-      budget: "4/4/4",
-      target: "7/7/7",
-      order: "S1 for ammo uptime; S2 for existing shotgun speed; Burst for ATK",
-      gear: "Survival and ammo uptime; avoid damage rerolls for support",
+      budget: "1/1/1",
+      target: "9/10/10",
+      order: "For an active shotgun team: S1 reliability first, then S2 and Burst",
+      gear: "ATK gear levels for caster ATK; ammo only if base stacks drop",
       cube: "Bastion or Resilience (test reload gaps)",
       condition:
-        "Base S1 is chance-based; max stacks already grant 42.24% shotgun speed at S2 level 10. Stop if no active shotgun carry; Phase 1 improves stack reliability.",
+        "Base S1 proc is random (5% at level 10); build S1 toward 9 only for an active shotgun team if not unlocking Phase 1 soon. Max stacks already grant 42.24% shotgun speed at S2 level 10. Otherwise save manuals.",
     },
     grades: [
       {
@@ -1937,13 +1937,13 @@ export const editorialProfiles: EditorialProfile[] = [
     investment: "High",
     priority: "Specialist",
     build: {
-      budget: "4/4/4",
-      target: "7/7/7",
-      order: "Existing S2 speed and Burst ATK first; extra crit only if justified",
-      gear: "Survival and ammo uptime; defer damage rerolls",
+      budget: "3/7/7",
+      target: "9/10/10",
+      order: "Only active shotgun teams: S1 timing, then S2/Burst; no PvP-only spend",
+      gear: "ATK gear levels for buff; no mandatory ammo OL after Phase 1",
       cube: "Bastion or Resilience (test reload gaps)",
       condition:
-        "Phase 3 raises max-stack crit rate from 3.32% to 10.08% at S2 level 10; shotgun speed stays 42.24%. Spend the extra 110 materials only if the active shotgun team benefits from crit; otherwise stop at Phase 1 or 2.",
+        "Phase 3 raises max-stack crit rate from 3.32% to 10.08% at S2 level 10; shotgun speed stays 42.24%. At S1 level 9/10 the proc requires 10 shots. Spend the extra 110 materials only for an active shotgun team that needs crit; otherwise stop at Phase 1 or 2.",
     },
     grades: [
       {

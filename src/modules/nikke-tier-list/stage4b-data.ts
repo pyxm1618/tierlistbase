@@ -393,7 +393,7 @@ export const observedSquads = {
     title: "November 5 shooting-range comparison (not Raid leaderboard)",
     members: ["Anis: Star", "Crown", "Scarlet: Goddeath", "Marian: Queen", "Privaty"],
     conditions:
-      "Wind boss, three minutes, five auto trials per configuration, all skills 10. Privaty is Favorite Item Phase 3. The report compares her with Helm Phase 3 and Rapunzel: Sanctuary; this does not establish a universal best support or actual Raid score.",
+      "Wind boss, three minutes, five auto trials per configuration, all skills 10. Privaty is Favorite Item Phase 3. Anis is the sole standard B1, with CDR/ATK rather than her conditional heal; Goddeath Bursts before Marian. The report compares Privaty with Helm Phase 3 and Rapunzel: Sanctuary, not an isolated rank or Raid score.",
     source: "https://note.com/humeijin617/n/n7d1eaca3c688",
   },
   pvp: {
@@ -407,6 +407,14 @@ export const observedSquads = {
 } as const;
 
 export const verifiedInvestmentNotes: Record<string, { note: string; source: string }> = {
+  Tove: {
+    note: "Skill levels affect the shot-count threshold after Phase 1. Start at S1 level 3 and test timing before raising to 6 or 9; Phase 3 changes crit, not attack speed. Save the extra 110 materials unless needed.",
+    source: "https://nikke.gg/tove-favorite-item-analysis/",
+  },
+  "Snow White: Heavy Arms": {
+    note: "Arena gauge comes from the screen and sequential hits, not faster charge-speed gear. Her enhanced shot is slower; a matchup can favor a different active B3. Treat gear and cube spending as conditional.",
+    source: "https://www.prydwen.gg/nikke/characters/snow-white-heavy-arms",
+  },
   Viper: {
     note: "Before upgrading Phase 3, check the intended lineup. The new re-entry effect requires another advancing Burst II. A squad relying on Viper alone for stage II can lose its Full Burst cycle.",
     source: "https://www.prydwen.gg/nikke/characters/viper-treasure",
