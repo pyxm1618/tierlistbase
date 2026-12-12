@@ -154,9 +154,12 @@
         "Version 7.2 known issues: special Charged Attacks may miss vertically moving enemies; Polestar Field may fail after certain boss phase transitions. The announced 7.3 fix is not credited."
       ],
       "context": "Stellar-Conduct",
-      "investment": "On-field: Normal Attack before Skill; off-field: Skill first. Build reaction access before premium weapons.",
+      "investment": "On-field: prioritize Normal Attack; off-field: prioritize Skill. Other talents are lower priority for the selected role. Establish reaction access and EM before expensive upgrades.",
       "url": "https://www.hoyolab.com/article/47299561?reply=1",
-      "additionalUrls": ["https://www.hoyolab.com/article/47312224?reply=1"]
+      "additionalUrls": [
+        "https://www.hoyolab.com/article/47312224?reply=1",
+        "https://www.icy-veins.com/genshin-impact/mitya-guide-best-builds"
+      ]
     },
     {
       "name": "Valeriy",
@@ -167,9 +170,9 @@
       "strengths": ["Shield and Electro buff", "Low rarity"],
       "limitations": ["C6 not guaranteed", "Electro-specific"],
       "context": "Stellar-Conduct",
-      "investment": "Develop Normal Attack for the special Charged Attack buff, Skill for shield; Burst for reliable rotation. ATK supports both functions.",
+      "investment": "Prioritize Normal Attack for the special Charged Attack buff, then Skill for shield strength. Burst mainly supports the resource cycle; obtain rotation energy before increasing its damage talent. Build ATK.",
       "url": "https://www.hoyolab.com/article/47329297",
-      "additionalUrls": []
+      "additionalUrls": ["https://gamewith.net/genshin-impact/article/show/78081"]
     },
     {
       "name": "Vesna",
@@ -178,11 +181,11 @@
       "role": "Main DPS",
       "reason": "Strong focused Stellar Swirl carry and reaction enabler, but a player with Mizuki already built should compare the marginal benefit before spending wishes. Odette or Vodyanitsa can improve multiple teams instead.",
       "strengths": ["Stellar Swirl", "Accessible teammates"],
-      "limitations": ["Dedicated carry", "Hydro aura interference"],
+      "limitations": ["Dedicated carry", "Requires Cryo aura", "Hydro aura interference"],
       "context": "Stellar Swirl",
       "investment": "Skill first, Burst secondary; ordinary Normal Attack talent does not scale her direct Stellar damage.",
       "url": "https://www.icy-veins.com/genshin-impact/vesna-guide-best-builds",
-      "additionalUrls": []
+      "additionalUrls": ["https://library.keqingmains.com/characters/vesna/"]
     },
     {
       "name": "Vodyanitsa",
@@ -522,7 +525,7 @@
       "strengths": ["Simple reaction driving", "Healing"],
       "limitations": ["Needs enabler", "Field time"],
       "context": "Stellar Swirl",
-      "investment": "Level 90 and EM first; avoid unnecessary direct Anemo talent spending for pure reaction builds.",
+      "investment": "Prioritize Skill for the party Stellar Swirl bonus, then EM and character level. Raise Burst only to meet healing needs; direct reaction damage from Revelation gains little from talent levels.",
       "url": "https://keqingmains.com/q/mizuki-quickguide/",
       "additionalUrls": []
     },
@@ -1548,13 +1551,20 @@
       "tier": "A+",
       "status": "Mechanics-based editorial",
       "role": "Sub DPS",
-      "reason": "Oz supplies persistent off-field Electro and energy, and Hexerei can add EM or ATK support when the correct reactions occur. This makes her an efficient alternative to premium Electro units, but she does not independently enable Lunar-Charged.",
+      "reason": "Oz supplies persistent off-field Electro and energy. After unlocking Witch's Homework and pairing with another Hexerei character, Overloaded provides an ATK buff and Electro-Charged or Lunar-Charged provides EM; C6 strengthens the bonus. These conditional benefits broaden her use without making her a Lunar enabler.",
       "strengths": ["Off-field damage", "Energy", "Conditional Hexerei buffs"],
-      "limitations": ["Reaction conditions", "Mostly single-target"],
+      "limitations": [
+        "Second Hexerei required for faction buffs",
+        "Reaction-specific ATK or EM buff",
+        "Mostly single-target"
+      ],
       "context": "Aggravate / Lunar-Charged / Overload",
-      "investment": "Unlock Hexerei, prioritize Skill and alternate casts to maintain Oz; verify the intended reaction actually triggers the buff.",
+      "investment": "Prioritize Skill and alternate Skill/Burst to maintain Oz. Unlock Witch's Homework and check for the second Hexerei member before crediting the reaction buff.",
       "url": "https://keqingmains.com/q/fischl-quickguide/",
-      "additionalUrls": ["https://keqingmains.com/q/flins-quickguide/"]
+      "additionalUrls": [
+        "https://keqingmains.com/q/flins-quickguide/",
+        "https://wiki.hoyolab.com/pc/genshin/entry/9347?lang=en-us"
+      ]
     },
     {
       "name": "Jean",
@@ -1665,11 +1675,15 @@
       "tier": "A",
       "status": "Mechanics-based editorial",
       "role": "Support",
-      "reason": "Witch's Revelation shortens Skill downtime and adds reaction-specific Stellar buffs, expanding her utility beyond healing. She still lacks broad energy support, and requires the relevant reaction enabler rather than independently providing Stellar access.",
-      "strengths": ["Healing", "Stellar-specific buffs"],
-      "limitations": ["Energy generation", "Reaction conditions"],
-      "context": "Stellar-Conduct / Stellar Swirl",
-      "investment": "Unlock Revelation; prioritize healing and team rotation, with additional ATK scaling reviewed at owned constellations.",
+      "reason": "With Revelation unlocked, her Skill can maintain healing and Cryo coverage. In a Polestar Field at C0, Stellar-Conduct and Superconduct buffs distinguish her from general healers; do not count C6 additional damage stacks or assume she enables the reaction.",
+      "strengths": ["Healing", "Conditional Stellar-Conduct buff"],
+      "limitations": [
+        "Limited energy generation at C0",
+        "Requires Polestar Field for reaction buff",
+        "No C6 damage stacks at C0"
+      ],
+      "context": "Stellar-Conduct / Cryo sustain",
+      "investment": "Unlock Revelation. Raise Skill to the healing requirement; the reaction buff does not scale with talent level. Burst and ER are optional before C6 unless the rotation actually needs them.",
       "url": "https://keqingmains.com/q/qiqi-quickguide/",
       "additionalUrls": []
     },
@@ -1678,13 +1692,20 @@
       "tier": "B+",
       "status": "Provisional",
       "role": "Main DPS",
-      "reason": "Hexerei team interactions and reaction-driving options broaden his use beyond Physical damage, but C6 and specific supports materially affect outcomes. Separate conventional Physical and reaction builds rather than using an obsolete Physical-only rating.",
+      "reason": "After unlocking Witch's Homework, his Burst gains additional Electro damage. With another Hexerei teammate, overflowing Electro Sigils can trigger damage and restore energy during Burst; C6 further alters his direct-damage build. These improvements support reaction teams but still demand field time and compatible partners.",
       "strengths": ["Flexible reaction options", "Accessible carry"],
-      "limitations": ["Constellation and partner dependence"],
+      "limitations": [
+        "Second Hexerei required for Sigil overflow",
+        "Field time",
+        "Constellation and partner dependence"
+      ],
       "context": "Hexerei / reaction carry",
       "investment": "Unlock Homework; choose EM for reaction ownership or direct-damage talents for conventional carry.",
       "url": "https://keqingmains.com/q/razor-quickguide/",
-      "additionalUrls": ["https://keqingmains.com/q/nicole-quickguide/"]
+      "additionalUrls": [
+        "https://keqingmains.com/q/nicole-quickguide/",
+        "https://gamewith.net/genshin-impact/article/show/71621"
+      ]
     },
     {
       "name": "Sucrose",
