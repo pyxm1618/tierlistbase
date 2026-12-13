@@ -5,9 +5,27 @@ import { MemoryCacheHandler, setDataCacheHandler } from "vinext/shims/cache";
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => import("vinext/shims/cache"));
 
+import { decisionTransitionStatus } from "../../../src/modules/genshin-tier-list/decision-review-status";
+
 const reads = vi.hoisted(() => ({ load: vi.fn() }));
 vi.mock("@/modules/genshin-tier-list", () => ({
   loadGenshinData: reads.load,
+  buildVersionReview: vi.fn(() => []),
+  decisionTransitionStatus: (
+    window: { earliestEndUtc: string; latestEndUtc: string },
+    nowIso: string,
+  ) => decisionTransitionStatus(window, nowIso),
+  versionReview: {
+    version: "7.2",
+    checkedAt: "2026-12-12",
+    reviewBy: "2026-12-16",
+    reviewByUtc: "2026-12-15T22:00:00Z",
+    count: 129,
+    assessed: 129,
+    provisional: 45,
+  },
+  presentArchivedCharacters: (_version: string, characters: unknown[]) => characters,
+  GenshinDecisionGuide: () => null,
   GenshinChanges: () => null,
   GenshinEditorial: () => null,
   GenshinTierBoard: () => null,
@@ -70,4 +88,29 @@ it("bypasses the shared reviewed-data cache in the test environment", async () =
   await GenshinImpactTierListPage();
 
   expect(reads.load).toHaveBeenCalledTimes(2);
+});
+
+it("transitions page reviewDue at the exact millisecond UTC boundary without string-comparison lag", async () => {
+  vi.stubEnv("APP_ENV", "test");
+  reads.load.mockResolvedValue({
+    status: "available",
+    data: { version: "7.1", updatedAt: "2026-10-16T00:00:00Z", characters: [] },
+  });
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date("2026-12-15T21:59:59.999Z"));
+    const before = renderToStaticMarkup(await GenshinImpactTierListPage());
+    expect(before).toContain("Provisional grades require further evidence review.");
+    expect(before).not.toContain("Historical reference — review required.");
+
+    vi.setSystemTime(new Date("2026-12-15T22:00:00.000Z"));
+    const exact = renderToStaticMarkup(await GenshinImpactTierListPage());
+    expect(exact).toContain("Historical reference — review required.");
+
+    vi.setSystemTime(new Date("2026-12-15T22:00:00.999Z"));
+    const subsecond = renderToStaticMarkup(await GenshinImpactTierListPage());
+    expect(subsecond).toContain("Historical reference — review required.");
+  } finally {
+    vi.useRealTimers();
+  }
 });

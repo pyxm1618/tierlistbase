@@ -1,0 +1,1217 @@
+[
+  {
+    "id": "ed-ef5449600f48911810a15d8d8e3c4e6e1",
+    "name": "Aino",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 brings useful Lunar-Charged support and off-field Hydro, but Aino faces strong slot competition and is rarely indispensable.",
+    "strengths": ["Off-field Hydro", "C6 Lunar-Charged buff", "Short rotations"],
+    "limitations": ["Lunar-focused", "Modest personal contribution"],
+    "bestUseContext": "Flins / Lunar-Charged"
+  },
+  {
+    "id": "ed-ed25e50136fe21299bc550fe83aff7acd",
+    "name": "Albedo",
+    "tier": "A",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "Hexerei improves his off-field damage and team utility, but his coverage and core value remain below top general-purpose sub-DPS units.",
+    "strengths": ["Low-field-time Geo", "Consistent damage", "Hexerei buffs"],
+    "limitations": ["Geo team dependence", "Replaceable"],
+    "bestUseContext": "Geo / Hexerei off-field slot"
+  },
+  {
+    "id": "ed-764b1aef49f715ba21bf8386a7b699d04",
+    "name": "Alhaitham",
+    "tier": "B+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "His Dendro kit and established teams remain reliable, but newer endgame carries have higher ceilings or better encounter fit.",
+    "strengths": ["Strong Dendro driver", "Established reaction teams", "Consistency"],
+    "limitations": ["Many carry alternatives", "Not a top ceiling"],
+    "bestUseContext": "Quickbloom / Hyperbloom"
+  },
+  {
+    "id": "ed-cbbcf629aada55a0a793a57e4c4d068a0",
+    "name": "Aloy",
+    "tier": "E",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Limited kit scaling, team contribution and progression leave little distinctive endgame value.",
+    "strengths": ["Free Cryo application", "Short burst window"],
+    "limitations": ["No constellation progression", "Weak scaling and synergy"],
+    "bestUseContext": "Rare Cryo burst situations"
+  },
+  {
+    "id": "ed-192d6e05dec00ff14b24aad212defee48",
+    "name": "Alyosha",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 combines buffs, off-field Electro and sustain for Stellar-Conduct; value falls considerably outside that archetype.",
+    "strengths": ["Off-field Electro", "Healing and buffs", "Strong C6"],
+    "limitations": ["Stellar-Conduct dependence"],
+    "bestUseContext": "Sandrone / Cyno / Cryo Traveler Stellar-Conduct"
+  },
+  {
+    "id": "ed-e12cb357d7af2353da30757c87f10dbe0",
+    "name": "Amber",
+    "tier": "E",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C6 has modest team utility, but limited damage, coverage and replaceability make her a low endgame priority.",
+    "strengths": ["Small C6 team buff", "Pyro bow utility"],
+    "limitations": ["Low damage", "Limited team contribution"],
+    "bestUseContext": "Rare burst or support niches"
+  },
+  {
+    "id": "ed-0a7f65fcb068cb37c2bde36f24eb8c1eb",
+    "name": "Arataki Itto",
+    "tier": "B",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Reliable Geo carry, but team restrictions and damage competition from newer Geo and reaction carries constrain him.",
+    "strengths": ["Consistent Geo damage", "High interruption resistance"],
+    "limitations": ["Fixed team structure", "Long field time"],
+    "bestUseContext": "Gorou / Geo hypercarry"
+  },
+  {
+    "id": "ed-695a9009560efd9a3909fff5cb1223b58",
+    "name": "Arlecchino",
+    "tier": "A+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C0 without signature weapon has high damage, stable rotations and established teams. Dedicated carry competition and survival management limit the grade.",
+    "strengths": ["High on-field damage", "Strong burst damage", "Established teams"],
+    "limitations": ["Healing restrictions", "Dedicated carry"],
+    "bestUseContext": "Vaporize / Overload / Pyro carry"
+  },
+  {
+    "id": "ed-59ddca2c8a33e7e1813338908bff2cf43",
+    "name": "Baizhu",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "Combines sustain, Dendro application and reaction utility across several Dendro teams, but rarely the optimal core.",
+    "strengths": ["Party healing", "Dendro", "Small interruption-resistant shields"],
+    "limitations": ["Limited application", "Modest offensive buffs"],
+    "bestUseContext": "Dendro sustain"
+  },
+  {
+    "id": "ed-85d9b63a46e908a300602fda8c665052f",
+    "name": "Barbara",
+    "tier": "B",
+    "primaryRole": "Support",
+    "whyThisTier": "Reliable healing and Hydro application, but field time or self-applied Hydro drawbacks, narrow utility and stronger Hydro sustain alternatives limit her.",
+    "strengths": ["Strong healing", "Hydro catalyst"],
+    "limitations": ["Self-applied Hydro", "Narrow contribution"],
+    "bestUseContext": "Budget Hydro sustain"
+  },
+  {
+    "id": "ed-9c61e68dd7d9be70bb073affda1cb8cb8",
+    "name": "Beidou",
+    "tier": "B+",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C6 retains substantial multi-target off-field damage and resistance reduction, but enemy count, energy and partners matter.",
+    "strengths": ["Strong C6 multi-target damage", "Resistance reduction", "Damage reduction"],
+    "limitations": ["Weaker single-target damage", "Energy demands"],
+    "bestUseContext": "Multi-target Electro / Stellar-Conduct support"
+  },
+  {
+    "id": "ed-30254ee8d147103180987894d8573a8b6",
+    "name": "Bennett",
+    "tier": "A+",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 remains a powerful ATK buffer and healer; circle restriction, energy, ATK scaling and Nicole/Hexerei competition limit cross-archetype indispensability.",
+    "strengths": ["High ATK buff", "Healing", "Low cost"],
+    "limitations": ["Circle restriction", "Some newer archetypes do not benefit fully"],
+    "bestUseContext": "ATK carries / Melt / Pyro"
+  },
+  {
+    "id": "ed-9714da2d8db847e517938918e3a0611b8",
+    "name": "Candace",
+    "tier": "C",
+    "primaryRole": "Support",
+    "whyThisTier": "Offers specific Hydro infusion and Normal Attack support, but narrow coverage and stronger alternatives limit the grade.",
+    "strengths": ["Hydro infusion", "Normal Attack support"],
+    "limitations": ["Very narrow applicability", "Many alternatives"],
+    "bestUseContext": "Specific Hydro Normal Attack teams"
+  },
+  {
+    "id": "ed-78b2b6813c5124fd580d7010be6239502",
+    "name": "Charlotte",
+    "tier": "B",
+    "primaryRole": "Support",
+    "whyThisTier": "Party healing and Cryo application are useful with Furina, but her concentrated contribution faces stronger Cryo sustain alternatives.",
+    "strengths": ["Party healing", "Cryo", "Furina synergy"],
+    "limitations": ["Low offensive contribution", "Replaceable"],
+    "bestUseContext": "Furina / Cryo sustain"
+  },
+  {
+    "id": "ed-1c600edf032e5157b09530805b8e9a7bc",
+    "name": "Chasca",
+    "tier": "A",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C0 has strong ranged damage and elemental adaptability, but team composition, encounter mechanics and elemental constraints reduce breadth.",
+    "strengths": ["Range", "Elemental adaptability", "Strong single-target damage"],
+    "limitations": ["Team composition requirements", "Boss and element dependence"],
+    "bestUseContext": "Mixed Pyro / Hydro / Electro / Cryo teams"
+  },
+  {
+    "id": "ed-47b942c443c308ef2e9c55a58a56d22cb",
+    "name": "Chevreuse",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 is highly valuable for Overloaded. Narrow archetype restriction, not lack of power within it, limits the overall grade.",
+    "strengths": ["Strong C6 Overloaded buffs", "Healing", "Resistance reduction"],
+    "limitations": ["Strict Pyro/Electro composition"],
+    "bestUseContext": "Overload"
+  },
+  {
+    "id": "ed-1041215be9a8ab29f9dcf04b216962f2d",
+    "name": "Chiori",
+    "tier": "B+",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "Reliable low-field-time Geo damage, but Geo structure dependence and limited team buffs reduce flexibility.",
+    "strengths": ["Consistent off-field Geo", "Low field time"],
+    "limitations": ["Construct and Geo team constraints"],
+    "bestUseContext": "Double-Geo cores"
+  },
+  {
+    "id": "ed-92496c0e2138a5d83a4d3813b45dd372a",
+    "name": "Chongyun",
+    "tier": "C",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "Cryo infusion and burst damage have niche uses; few reference endgame teams uniquely need those tools.",
+    "strengths": ["Cryo infusion", "Short cooldown", "Burst damage"],
+    "limitations": ["No core reference team", "Can disrupt some carries"],
+    "bestUseContext": "Specialized Cryo quickswap"
+  },
+  {
+    "id": "ed-62236620f0d6740b7a601c52daabafaba",
+    "name": "Citlali",
+    "tier": "A+",
+    "primaryRole": "Support",
+    "whyThisTier": "Shielding, elemental support and strong team compatibility are valuable; not all archetypes need her.",
+    "strengths": ["Shield", "Resistance reduction and buffs", "Elemental application"],
+    "limitations": ["Archetype compatibility required"],
+    "bestUseContext": "Strong Pyro / Cryo-related teams"
+  },
+  {
+    "id": "ed-e57c9db0598c69dfb6b9916e1ace537c5",
+    "name": "Clorinde",
+    "tier": "B+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C0 offers reliable output and playability, but dedicated carry competition is high in the reference endgame.",
+    "strengths": ["Mobility", "Consistent on-field Electro", "Smooth rotations"],
+    "limitations": ["Dedicated carry", "Strong competition"],
+    "bestUseContext": "Aggravate / Overload"
+  },
+  {
+    "id": "ed-10f6fc0cb1bb50f0f16d63d55e207bcdb",
+    "name": "Collei",
+    "tier": "B",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C6 provides usable off-field Dendro and fits short rotations, but Nahida and Lauma offer stronger packages.",
+    "strengths": ["Off-field Dendro", "Short rotations", "C6"],
+    "limitations": ["Modest application and range"],
+    "bestUseContext": "Budget Dendro core"
+  },
+  {
+    "id": "ed-be1320f2d1056f140cce3c93390ab14f2",
+    "name": "Columbina",
+    "tier": "S",
+    "primaryRole": "Support",
+    "whyThisTier": "Enables and strengthens multiple Lunar reactions with reliable off-field Hydro and personal damage; high coverage and irreplaceability in Lunar teams.",
+    "strengths": ["Multi-Lunar enabler", "Hydro", "Off-field damage", "Buffs"],
+    "limitations": ["Lower value outside Lunar", "Energy needs"],
+    "bestUseContext": "Lunar-Charged / Bloom / Crystallize"
+  },
+  {
+    "id": "ed-6d9da84832681668dc3de02c86049d4f9",
+    "name": "Cyno",
+    "tier": "A",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Stellar-Conduct raises his ceiling with strong C0 teams, but long field time and specific partners limit flexibility.",
+    "strengths": ["High Stellar-Conduct ceiling", "EM scaling", "Sustained damage"],
+    "limitations": ["Long field time", "Team and rotation dependence"],
+    "bestUseContext": "Stellar-Conduct"
+  },
+  {
+    "id": "ed-9d8487dff7f6a36df5be0be65827bc320",
+    "name": "Dahlia",
+    "tier": "D",
+    "primaryRole": "Support",
+    "whyThisTier": "Has sustain and support uses, but overall contribution, coverage and slot competition constrain the grade.",
+    "strengths": ["Some sustain and support"],
+    "limitations": ["Low total contribution", "Strong slot competition"],
+    "bestUseContext": "A few specialized teams"
+  },
+  {
+    "id": "ed-615d9c6d8ce21f83273dec8b417a92fa1",
+    "name": "Dehya",
+    "tier": "C",
+    "primaryRole": "Support",
+    "whyThisTier": "Interruption resistance and damage mitigation are useful, but sustained damage, offensive utility and team efficiency lag behind.",
+    "strengths": ["Interruption resistance", "Damage mitigation", "Off-field Pyro"],
+    "limitations": ["Low damage", "Incomplete protection"],
+    "bestUseContext": "Burning or Pyro teams needing interruption resistance"
+  },
+  {
+    "id": "ed-8ab70b117751ab4660cc1fbad46ddc97b",
+    "name": "Diluc",
+    "tier": "B",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "New supports enable effective teams, but C0 personal ceiling and on-field competition limit him against modern carries.",
+    "strengths": ["Easy play", "Established Vaporize/Melt", "Benefits from newer supports"],
+    "limitations": ["Older damage ceiling"],
+    "bestUseContext": "Pyro Plunge / Vaporize"
+  },
+  {
+    "id": "ed-d6f9bfb1399d2b26f36b00e1efcaef1ea",
+    "name": "Diona",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 combines shielding, healing and EM with Stellar-Conduct support, improving niche value rather than universal standing.",
+    "strengths": ["C6 EM", "Shield", "Healing", "Cryo"],
+    "limitations": ["Circle restriction", "Low personal damage"],
+    "bestUseContext": "Stellar-Conduct / Cryo"
+  },
+  {
+    "id": "ed-8131e26e334129f959fc14ce57a33b6e1",
+    "name": "Dori",
+    "tier": "C",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 heals, restores energy and contributes to reactions, but delivery and overall team value remain limited.",
+    "strengths": ["Energy", "Healing", "Electro"],
+    "limitations": ["Tether and positioning", "Low team damage contribution"],
+    "bestUseContext": "Selected Electro sustain teams"
+  },
+  {
+    "id": "ed-38f6a1d0961793c8acdc4516b1cc5a1bb",
+    "name": "Durin",
+    "tier": "S",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "Off-field damage, two Burst modes, resistance reduction and Hexerei synergy fit multiple strong archetypes; some effects are hard to replace.",
+    "strengths": ["Two modes", "Off-field Pyro", "Multi-element resistance reduction", "Hexerei"],
+    "limitations": ["Some modes need specific reactions", "Slow Pyro application"],
+    "bestUseContext": "Anemo / Geo / Electro / Dendro / Hexerei cores"
+  },
+  {
+    "id": "ed-0dc0eadce4d1f4de51cc0dcd312266b0e",
+    "name": "Emilie",
+    "tier": "B+",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "Strong consistent off-field Burning damage, but reaction dependence limits flexibility.",
+    "strengths": ["High off-field Burning damage", "Consistency"],
+    "limitations": ["Burning dependence"],
+    "bestUseContext": "Kinich / Burning"
+  },
+  {
+    "id": "ed-971a18f3c737674e89e58dc6b24f04d0f",
+    "name": "Escoffier",
+    "tier": "A+",
+    "primaryRole": "Support",
+    "whyThisTier": "Near the top in Freeze, but strongest resistance reduction requires a Hydro/Cryo-only team. Stellar-Conduct reduces that effect and introduces competition.",
+    "strengths": ["Cryo/Hydro resistance reduction", "Healing", "Off-field damage"],
+    "limitations": ["Strongest in pure Cryo/Hydro", "Element restrictions"],
+    "bestUseContext": "Freeze / Cryo-Hydro / Stellar-Conduct"
+  },
+  {
+    "id": "ed-256bc35a4ac8eb60364d7af2955db2e73",
+    "name": "Eula",
+    "tier": "C",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Large Physical bursts remain possible, but Physical-team competitiveness, energy, hit reliability and enemy fit reduce consistency.",
+    "strengths": ["Large burst", "Established Physical resistance reduction tools"],
+    "limitations": ["Burst can miss", "Energy demands", "Physical weakness"],
+    "bestUseContext": "Physical hypercarry"
+  },
+  {
+    "id": "ed-2af337e61745559fd804d5caded5ccb0f",
+    "name": "Faruzan",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 is a strong specialized Anemo carry support with buffs, resistance reduction and energy; little value outside that role.",
+    "strengths": ["C6 Anemo buffs", "Resistance reduction", "Particles"],
+    "limitations": ["Anemo-specific"],
+    "bestUseContext": "Xiao / Wanderer / Vesna / Varka"
+  },
+  {
+    "id": "ed-4ddef39de4aeb63f112c620e41a8b3b86",
+    "name": "Fischl",
+    "tier": "A+",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C6 off-field damage, Electro application and Hexerei benefits offer broad utility, including beyond Stellar and Lunar teams.",
+    "strengths": ["C6 Oz", "Low field time", "High Electro application", "Hexerei"],
+    "limitations": ["Limited area damage"],
+    "bestUseContext": "Aggravate / Overload / Lunar-Charged / Stellar-Conduct"
+  },
+  {
+    "id": "ed-c401c6024cf82d7e7118de3bdd9bd1685",
+    "name": "Flins",
+    "tier": "A+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Strong Lunar-Charged ceiling and historical performance signals, but needs a Lunar core and faces dedicated carry competition.",
+    "strengths": ["Lunar-Charged carry", "Strong historical signal", "Adjustable short rotations"],
+    "limitations": ["Needs Lunar-Charged enablers"],
+    "bestUseContext": "Ineffa / Columbina Lunar-Charged"
+  },
+  {
+    "id": "ed-c17cfaabd7906dde5c4a6c54684241411",
+    "name": "Freminet",
+    "tier": "D",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C6 can execute full rotations, but split Physical/Cryo identity, damage ceiling and team resource efficiency limit the grade.",
+    "strengths": ["Physical or Cryo", "Simple play"],
+    "limitations": ["Low damage and team efficiency"],
+    "bestUseContext": "Budget Physical / Cryo"
+  },
+  {
+    "id": "ed-7e6ec5105e9b22661f1820374ef599337",
+    "name": "Furina",
+    "tier": "S",
+    "primaryRole": "Support",
+    "whyThisTier": "Party-wide damage buffs, reliable off-field Hydro, personal damage and broad healer synergy provide high account-level endgame value.",
+    "strengths": ["Party buff", "Hydro", "Off-field damage", "Broad applicability"],
+    "limitations": ["Needs healing synergy"],
+    "bestUseContext": "Most damage teams with a healer"
+  },
+  {
+    "id": "ed-3e1d1803851d7c8187a77bc877eb5ce64",
+    "name": "Gaming",
+    "tier": "B+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C6 has strong value and output in Plunge teams but depends on specific supports and is replaceable as a carry.",
+    "strengths": ["Strong C6 Plunge", "Four-star cost"],
+    "limitations": ["Support dependence, including Xianyun, Bennett or Furina"],
+    "bestUseContext": "Plunge Vaporize / Melt"
+  },
+  {
+    "id": "ed-a822509f1020a76b93f6aa312840d6211",
+    "name": "Ganyu",
+    "tier": "B",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Melt and Freeze remain viable, but charged shots, interruption resistance and reference boss and archetype competition reduce consistency.",
+    "strengths": ["Range", "Melt and Freeze", "Area damage"],
+    "limitations": ["Charged-shot pressure", "Boss conditions"],
+    "bestUseContext": "Melt / Freeze"
+  },
+  {
+    "id": "ed-15245394b2bdfa8009a6c008634819e55",
+    "name": "Gorou",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 is a strong DEF/Geo buffer, but tightly restricted to that composition.",
+    "strengths": ["C6 Geo and DEF buffs", "Low field time"],
+    "limitations": ["Highly Geo-specific"],
+    "bestUseContext": "Itto / Noelle / DEF Geo"
+  },
+  {
+    "id": "ed-79899b3b35a9c3f3a48c3919ead5d01af",
+    "name": "Hu Tao",
+    "tier": "B+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Single-target Vaporize remains competitive, but execution, survival management and newer carry competition constrain overall value.",
+    "strengths": ["Strong single-target Vaporize", "Established teams"],
+    "limitations": ["HP and Charged Attack management", "Competition"],
+    "bestUseContext": "Single-target Vaporize"
+  },
+  {
+    "id": "ed-9d56ba04eca1764942c313289438f90c3",
+    "name": "Iansan",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 offers strong buffs for compatible ATK carries and fits reference high-difficulty teams, but is not universal.",
+    "strengths": ["C6 ATK support", "Strong team compatibility"],
+    "limitations": ["Requires a compatible carry"],
+    "bestUseContext": "ATK-scaling hypercarry"
+  },
+  {
+    "id": "ed-217a54c6805e5c9d4737712a5c548fa60",
+    "name": "Ifa",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 combines Anemo/reaction support and some sustain, but stronger Anemo supports compete for the slot.",
+    "strengths": ["C6 Anemo utility", "Sustain"],
+    "limitations": ["Modest broad ceiling"],
+    "bestUseContext": "Anemo reaction flex"
+  },
+  {
+    "id": "ed-05c0a15606dd26b0c66164add8643dd6a",
+    "name": "Illuga",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 offers strong buffs in intended archetypes, but limited coverage constrains overall rating.",
+    "strengths": ["Strong specialized C6 buffs"],
+    "limitations": ["Limited team coverage"],
+    "bestUseContext": "Compatible Geo and newer archetype teams"
+  },
+  {
+    "id": "ed-6e6b2267ccdc8c45774497a4e948dd6fc",
+    "name": "Ineffa",
+    "tier": "S",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "Core Lunar-Charged off-field damage and reaction contribution fit multiple strong teams, with high historical usage signals.",
+    "strengths": ["Lunar-Charged core", "High off-field damage", "Low field time"],
+    "limitations": ["Lunar-Charged specialization"],
+    "bestUseContext": "Flins / Columbina Lunar-Charged"
+  },
+  {
+    "id": "ed-c248a0497a66d7b23a4fe33cba07f2ba9",
+    "name": "Jahoda",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 combines healing, elemental application and Moonsign utility, but needs field time and is not the first choice in most Lunar teams.",
+    "strengths": ["Healing", "Off-field elements", "C6 Moonsign buff"],
+    "limitations": ["Skill charging", "Slot competition"],
+    "bestUseContext": "Moonsign / Lunar flex"
+  },
+  {
+    "id": "ed-ac651a4ade38a4ee3ef0e81176619563d",
+    "name": "Jean",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "Viridescent Venerer, party healing and Furina synergy remain reliable, but stronger alternatives exist for control, buffs and specialized tools.",
+    "strengths": ["Viridescent Venerer", "Party healing", "Furina synergy"],
+    "limitations": ["Weak grouping", "Few buffs"],
+    "bestUseContext": "Furina and Anemo flex"
+  },
+  {
+    "id": "ed-2f5793172b5fed97f0d3316f6857dd011",
+    "name": "Kaedehara Kazuha",
+    "tier": "A+",
+    "primaryRole": "Support",
+    "whyThisTier": "Grouping, resistance reduction and elemental damage buffs are reliable and broad, but newer Lunar/Stellar archetypes do not always maximize his value.",
+    "strengths": ["Grouping", "Viridescent Venerer", "Elemental damage buffs", "Consistency"],
+    "limitations": ["Some newer reactions do not use conventional damage buffs"],
+    "bestUseContext": "Pyro / Hydro / Electro / Cryo reactions and area damage"
+  },
+  {
+    "id": "ed-53d07bbcb26d473068b8acde220539c34",
+    "name": "Kaeya",
+    "tier": "C",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C6 off-field Cryo damage and application are usable, but stronger modern options compete on range, damage and support.",
+    "strengths": ["Budget Cryo", "Particles", "Off-field Burst"],
+    "limitations": ["Limited range and damage"],
+    "bestUseContext": "Budget Melt / Freeze"
+  },
+  {
+    "id": "ed-ae7097a19a6caab8cbed09616f2ca11d6",
+    "name": "Kachina",
+    "tier": "B",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "Affordable Geo and Nightsoul off-field utility has clear uses, but damage and total contribution constrain the grade.",
+    "strengths": ["Nightsoul", "Off-field Geo", "Low cost"],
+    "limitations": ["Low damage"],
+    "bestUseContext": "Natlan / Geo utility"
+  },
+  {
+    "id": "ed-484e21b8fff742f392a6a40d14f7e9944",
+    "name": "Kamisato Ayaka",
+    "tier": "B+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Freeze and Cryo burst teams remain capable, but boss Freeze immunity, Burst hit reliability and team cost limit overall performance.",
+    "strengths": ["Strong Freeze burst", "Front-loaded Cryo"],
+    "limitations": ["Boss Freeze immunity", "Burst can miss"],
+    "bestUseContext": "Freeze / Cryo burst"
+  },
+  {
+    "id": "ed-a93d040550f8b99b93184966f3d40f4b5",
+    "name": "Kamisato Ayato",
+    "tier": "B",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Smooth play and flexible Hydro application, but personal damage and distinctive team contributions face strong competition.",
+    "strengths": ["Hydro driver", "Area damage", "Simple play"],
+    "limitations": ["Moderate personal damage"],
+    "bestUseContext": "Taser / Hyperbloom / Vaporize flex"
+  },
+  {
+    "id": "ed-8db9c75bdcfeb0845f7cc5e793d5d2acf",
+    "name": "Kaveh",
+    "tier": "C",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C6 works in Bloom, but damage and team control struggle against modern Dendro/Lunar-Bloom alternatives.",
+    "strengths": ["Bloom driver", "Some self-sustain against Bloom"],
+    "limitations": ["Low damage", "Strong competition"],
+    "bestUseContext": "Budget Bloom"
+  },
+  {
+    "id": "ed-d251ae8794168912c9bfb752bb5dbe773",
+    "name": "Keqing",
+    "tier": "B",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Aggravate offers reliable short rotations, but ceiling and reference encounter fit face strong competition.",
+    "strengths": ["Short rotations", "Aggravate", "Mobility"],
+    "limitations": ["Moderate ceiling"],
+    "bestUseContext": "Quicken / Aggravate"
+  },
+  {
+    "id": "ed-3ecc8db117a6b407a3e4a4ac4bf70dddc",
+    "name": "Kinich",
+    "tier": "A",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Strong mobile damage in Burning/Burgeon teams benefits from modern supports, but archetype and target requirements limit breadth.",
+    "strengths": ["High single-target damage", "Mobility", "Burning core"],
+    "limitations": ["Archetype dependence"],
+    "bestUseContext": "Burning / Burgeon"
+  },
+  {
+    "id": "ed-b6f3068b4aaf4a306b20e74d135d50f2f",
+    "name": "Kirara",
+    "tier": "B",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 offers shielding, Dendro and damage buffs, but limited combined damage and healing create slot competition.",
+    "strengths": ["Shield", "Dendro", "C6 buff"],
+    "limitations": ["Modest application and damage"],
+    "bestUseContext": "Dendro defensive flex"
+  },
+  {
+    "id": "ed-d8e9685dc06785f95cba8cfda35f091c3",
+    "name": "Klee",
+    "tier": "B+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Hexerei and modern partners improve her damage environment, but close-range catalyst execution, positioning and competition limit consistency.",
+    "strengths": ["Hexerei benefits", "High Pyro application"],
+    "limitations": ["Close range", "Execution and stagger"],
+    "bestUseContext": "Hexerei / Overload / Pyro"
+  },
+  {
+    "id": "ed-c52201a1906398ec07f229d8667b5cfc3",
+    "name": "Kujou Sara",
+    "tier": "B",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 offers strong Electro carry buffs, but short buff duration and near-exclusive Electro specialization narrow her use.",
+    "strengths": ["C6 Electro buff", "Short burst"],
+    "limitations": ["Short buff", "Electro-specific"],
+    "bestUseContext": "Raiden / Yae / Electro carry"
+  },
+  {
+    "id": "ed-87ba0ca619975d23e7f382ed3cfb5b809",
+    "name": "Kuki Shinobu",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "Healing, off-field Electro and Hyperbloom triggering combine efficiently with low field time, but top Lunar/Stellar teams do not always need her.",
+    "strengths": ["Healing", "Hyperbloom trigger", "Low field time"],
+    "limitations": ["Low personal damage"],
+    "bestUseContext": "Hyperbloom / Quickbloom"
+  },
+  {
+    "id": "ed-47e757e2748787a75f92c342d690b800f",
+    "name": "Lan Yan",
+    "tier": "B",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 brings shielding, Anemo utility and catalyst support, but offensive utility is below leading Anemo supports.",
+    "strengths": ["Shield", "Anemo / Viridescent Venerer", "Catalyst utility"],
+    "limitations": ["Low offensive contribution"],
+    "bestUseContext": "Defensive Anemo flex"
+  },
+  {
+    "id": "ed-92c201d519e49f60f599b3a8c8449e6f7",
+    "name": "Lauma",
+    "tier": "A+",
+    "primaryRole": "Support",
+    "whyThisTier": "Core Lunar-Bloom buffer and enabler for Nefer and Columbina; applicability narrows outside Bloom archetypes.",
+    "strengths": ["Lunar-Bloom buff", "Dendro resistance reduction and application"],
+    "limitations": ["Lunar-Bloom specialization"],
+    "bestUseContext": "Nefer / Columbina Lunar-Bloom"
+  },
+  {
+    "id": "ed-0a43b16c89ab84362589fb4bb92b7de9d",
+    "name": "Layla",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "Strong shields, Cryo application and little field time fit teams needing stability, but offensive buffs and role compression are limited.",
+    "strengths": ["Strong shield", "Off-field Cryo", "Low field time"],
+    "limitations": ["Little healing or strong buffing"],
+    "bestUseContext": "Cryo / Freeze defensive slot"
+  },
+  {
+    "id": "ed-99abaf156c390092de1284678267c4ecc",
+    "name": "Linnea",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "Combines sustain, Geo/Lunar-Crystallize support and personal damage; good role compression but mainly Geo/Lunar-specialized.",
+    "strengths": ["Sustain", "Geo resistance reduction and utility", "Lunar-Crystallize"],
+    "limitations": ["Geo/Lunar specialization"],
+    "bestUseContext": "Zibai / Geo / Lunar-Crystallize"
+  },
+  {
+    "id": "ed-a892cd52e36399564c60159266e58b445",
+    "name": "Lisa",
+    "tier": "C",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C6 offers DEF reduction and reaction value, but field requirements, energy and skill execution limit efficiency and stability.",
+    "strengths": ["DEF reduction", "Catalyst", "Electro"],
+    "limitations": ["Burst energy and area restriction"],
+    "bestUseContext": "Budget Aggravate / Stellar-Conduct flex"
+  },
+  {
+    "id": "ed-c8a0ea9151bfabd26b602ec433329551b",
+    "name": "Lohen",
+    "tier": "A",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C0 without signature weapon is strong, but premium performance depends on Nicole, Durin or strong off-field cores. Team cost and carry competition constrain the grade.",
+    "strengths": ["On-field Cryo", "Frequent application", "Multiple archetypes"],
+    "limitations": ["Demanding partners", "Dedicated carry"],
+    "bestUseContext": "Durin / Nicole Hexerei, Freeze, Stellar-Conduct"
+  },
+  {
+    "id": "ed-3cb7235efefe601fd580fa0dd7a728c92",
+    "name": "Lynette",
+    "tier": "B",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C6 offers Anemo driving and off-field utility, but damage and team support face more established Anemo choices.",
+    "strengths": ["Viridescent Venerer", "Off-field Anemo", "C6 driver"],
+    "limitations": ["Weaker than top Anemo supports"],
+    "bestUseContext": "Budget Anemo flex"
+  },
+  {
+    "id": "ed-85b7217cd4b1040b5dcebfd86b9cd3c9f",
+    "name": "Lyney",
+    "tier": "B+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Strong single-target and front-loaded Pyro damage, but team elements, positioning and charged-shot timing reduce breadth.",
+    "strengths": ["Front-loaded Pyro", "Range"],
+    "limitations": ["Charged shots and mono-element tendency"],
+    "bestUseContext": "Mono Pyro / Pyro carry"
+  },
+  {
+    "id": "ed-3136a347ff4ff638226bf696ac3feee22",
+    "name": "Mavuika",
+    "tier": "A+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Combines carry and off-field capability with high damage and more team contribution than a typical dedicated carry, though team and resource competition remain.",
+    "strengths": ["Main and sub-DPS roles", "High damage", "Flexible Pyro"],
+    "limitations": ["Nightsoul and teammate competition"],
+    "bestUseContext": "Pyro carry / off-field damage"
+  },
+  {
+    "id": "ed-d68e4ab01a6aabf65d3fbd707cb28f60a",
+    "name": "Mika",
+    "tier": "C",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 provides a complete Physical support package, but Physical's limited competitiveness reduces overall endgame value.",
+    "strengths": ["Healing", "Physical and attack-speed buffs", "C6"],
+    "limitations": ["Narrow Physical archetype"],
+    "bestUseContext": "Physical carry"
+  },
+  {
+    "id": "ed-584ed73dd5e714229e8adf359c594ac61",
+    "name": "Mona",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "Hexerei improvements restore burst buffs and synergy in some newer teams, but sustained coverage and broad consistency lag behind leading supports.",
+    "strengths": ["Omen", "Hydro", "Hexerei"],
+    "limitations": ["Buff uptime and energy", "Fragility"],
+    "bestUseContext": "Burst teams / Hexerei cores"
+  },
+  {
+    "id": "ed-4e313310f574e0cbaaf1d16c5e786b8eb",
+    "name": "Mualani",
+    "tier": "A",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C0 has high burst and single-target damage, but Vaporize setup, target, timing and team composition affect consistency.",
+    "strengths": ["Very high single-hit Vaporize", "Mobility"],
+    "limitations": ["Sensitive setup and target switching"],
+    "bestUseContext": "Forward Vaporize"
+  },
+  {
+    "id": "ed-6c57ec9195ef6ba8832f13aa35a46a6c5",
+    "name": "Nahida",
+    "tier": "A+",
+    "primaryRole": "Support",
+    "whyThisTier": "Dendro application, EM buffs and marking remain widely useful across Dendro teams, but some newer Lunar teams reduce her necessity.",
+    "strengths": ["Strong Dendro application", "EM", "Marking"],
+    "limitations": ["Re-marking new waves", "Not always needed in newer Lunar teams"],
+    "bestUseContext": "Quicken / Hyperbloom / Bloom"
+  },
+  {
+    "id": "ed-8ae16e001120b974ea0c443bf31923e3e",
+    "name": "Navia",
+    "tier": "A",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Front-loaded Geo damage, flexible rotations and relatively modest encounter dependence make her reliable, though dedicated carry alternatives remain.",
+    "strengths": ["High front-loaded damage", "Flexible Geo", "Short rotations"],
+    "limitations": ["Crystallize setup", "Dedicated carry"],
+    "bestUseContext": "Geo / quickswap flex"
+  },
+  {
+    "id": "ed-28e66a5f3a92f7be866f5d79c9786bda0",
+    "name": "Nefer",
+    "tier": "A+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "High Lunar-Bloom ceiling and straightforward play, but significant Lauma/Moonsign and enemy aura dependence.",
+    "strengths": ["High Lunar-Bloom damage", "Invulnerability frames", "Simple play"],
+    "limitations": ["Lauma / Moonsign", "Elemental aura restrictions"],
+    "bestUseContext": "Premium Lunar-Bloom"
+  },
+  {
+    "id": "ed-da5a3b6303ec4228cab28a6bb0a76486b",
+    "name": "Neuvillette",
+    "tier": "A+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C0 without signature weapon has strong area damage, range, self-sustain and forgiving execution; dedicated carry competition limits the rating.",
+    "strengths": ["Area damage", "Range", "Self-healing", "Low execution burden"],
+    "limitations": ["Some team anti-synergies", "Dedicated carry"],
+    "bestUseContext": "Hydro hypercarry"
+  },
+  {
+    "id": "ed-49fca12b9b4f19517dd97ef639436b8ff",
+    "name": "Nicole",
+    "tier": "S",
+    "primaryRole": "Support",
+    "whyThisTier": "Strong team ATK buffs, shielding, low field time and Hexerei synergy fit powerful teams and offer alternatives to circle-bound supports.",
+    "strengths": ["ATK buff", "Shield", "Off-field buff coverage", "Hexerei"],
+    "limitations": ["Best value requires a second Hexerei character"],
+    "bestUseContext": "Varka / Lohen / Durin / Hexerei ATK teams"
+  },
+  {
+    "id": "ed-21b6d91243886c1a580ccb423b25eda17",
+    "name": "Nilou",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "Bloom teams still offer strong area reaction damage with simple play, but element restrictions and Lunar-Bloom competition limit total value.",
+    "strengths": ["Bloom conversion", "Large area damage", "Simple play"],
+    "limitations": ["Hydro/Dendro restriction"],
+    "bestUseContext": "Nilou Bloom"
+  },
+  {
+    "id": "ed-62d2a84270194061f090d56a65dbd500c",
+    "name": "Ningguang",
+    "tier": "C",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C6 can carry or quickswap as Geo, but multipliers, area damage and team value lag behind modern Geo carries.",
+    "strengths": ["Geo burst", "Range"],
+    "limitations": ["Limited area damage and scaling", "Modern Geo competition"],
+    "bestUseContext": "Geo quickswap / main DPS"
+  },
+  {
+    "id": "ed-fbd22ca2278ce728e8c7ae8d234931993",
+    "name": "Noelle",
+    "tier": "B",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C6 with Furina and other supports provides damage and self-sustain, but needs field time and strong teammates.",
+    "strengths": ["C6 damage, shielding and healing"],
+    "limitations": ["Long field time", "Support requirements"],
+    "bestUseContext": "Furina / Geo carry"
+  },
+  {
+    "id": "ed-96e4587ce58791aadc5bbd1792c4e5af9",
+    "name": "Odette",
+    "tier": "S",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "Enables and strengthens Stellar-Conduct and Stellar-Swirl, combining off-field Cryo, damage and buffs that are hard to replace in reference encounters.",
+    "strengths": ["Dual Stellar enabler", "Off-field Cryo", "High off-field damage", "Buffs"],
+    "limitations": ["Much lower value outside Stellar"],
+    "bestUseContext": "Sandrone / Yae / Vesna / Mizuki Stellar"
+  },
+  {
+    "id": "ed-b7b9e5fcebe92a881915fefcaefd4dd59",
+    "name": "Ororon",
+    "tier": "B+",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C6 brings off-field damage and support in suitable reactions, but has less breadth and distinctive value than top Electro off-field units.",
+    "strengths": ["Off-field Electro", "Reaction support"],
+    "limitations": ["Specific team requirements"],
+    "bestUseContext": "Electro-Charged / Nightsoul flex"
+  },
+  {
+    "id": "ed-2a3590e8adecde755e88db72ec2b3fb13",
+    "name": "Prune",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 gives strong ATK and team damage buffs for Hexerei/Anemo teams, especially Varka and Venti, but depends on that structure.",
+    "strengths": ["C6 ATK and damage buffs", "Hexerei", "Anemo"],
+    "limitations": ["Energy and Hexerei dependence"],
+    "bestUseContext": "Varka / Venti / Hexerei carry"
+  },
+  {
+    "id": "ed-698b444d2dc0659c60cfa532d49e7bc45",
+    "name": "Qiqi",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "Under the five-star C0 baseline, Stellar mechanics provide healing, particles and buffs concentrated in Stellar-Conduct and Stellar Glimmer; extra C6 Quill effects are excluded.",
+    "strengths": ["Strong healing", "Stellar-Conduct buff", "Cryo"],
+    "limitations": ["Value concentrated in Stellar-Conduct"],
+    "bestUseContext": "Sandrone / Cryo Traveler Stellar-Conduct"
+  },
+  {
+    "id": "ed-f143afe67272ae2ef94fdfc7ad378762f",
+    "name": "Raiden Shogun",
+    "tier": "A",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Combines on-field output, energy restoration and multiple team options, but pure damage is no longer leading and some utility is replaceable.",
+    "strengths": ["Battery", "Burst damage", "Multiple archetypes"],
+    "limitations": ["Pure damage not top-tier"],
+    "bestUseContext": "Raiden National / Hypercarry / Electro-Charged-Lunar flex"
+  },
+  {
+    "id": "ed-c8de5f297eb30986239872c0fcd6e2a20",
+    "name": "Razor",
+    "tier": "B+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C6 and Hexerei improve his historical standing and enable strong Durin/Overloaded teams, but core dependence and long field time constrain breadth.",
+    "strengths": ["C6 and Hexerei damage", "DEF reduction"],
+    "limitations": ["Long field time", "Restricted team structure"],
+    "bestUseContext": "Hexerei / Overload / special reaction carry"
+  },
+  {
+    "id": "ed-c9faa72255dcdeaf353e9d85279f6cc07",
+    "name": "Rosaria",
+    "tier": "B+",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C6 offers low-field-time Cryo, particles and CRIT support, but damage and modern reaction benefits are limited.",
+    "strengths": ["Cryo", "CRIT sharing", "Particles", "C6 Physical resistance reduction"],
+    "limitations": ["Moderate damage and range"],
+    "bestUseContext": "Cryo / Physical flex"
+  },
+  {
+    "id": "ed-5cc0336c4539c534983b93010238bdad5",
+    "name": "Sandrone",
+    "tier": "A+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Stellar-Conduct has high ceiling, simple play and strong teams, but the archived KQM assessment indicates dependence on several premium teammates.",
+    "strengths": ["Strong Stellar-Conduct", "Simple play", "Free claymore option"],
+    "limitations": ["Best potential depends on multiple five-stars"],
+    "bestUseContext": "Sandrone / Odette / Yae Stellar-Conduct"
+  },
+  {
+    "id": "ed-a54d3ffb25c87c454185b0b60c1093c97",
+    "name": "Sangonomiya Kokomi",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "Reliable healing, off-field Hydro and driving support fit multiple archetypes, though offensive support is limited.",
+    "strengths": ["Healing", "Hydro", "Driver", "Consistency"],
+    "limitations": ["Burst field time", "Low personal burst damage"],
+    "bestUseContext": "Freeze / Bloom / Taser"
+  },
+  {
+    "id": "ed-a278fe3945bc42dab6cb4e8bf2384e4d3",
+    "name": "Sayu",
+    "tier": "C",
+    "primaryRole": "Support",
+    "whyThisTier": "Basic healing and Viridescent Venerer tools are complete, but field time, grouping and buffs lag behind other Anemo sustain units.",
+    "strengths": ["Healing", "Viridescent Venerer", "Anemo"],
+    "limitations": ["Weak buffs and control"],
+    "bestUseContext": "Budget Viridescent Venerer sustain"
+  },
+  {
+    "id": "ed-bdb25d9289839546744b1a870582ba3d9",
+    "name": "Sethos",
+    "tier": "C",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C6 delivers usable Electro/Aggravate damage, but output and team efficiency face stronger carry competition.",
+    "strengths": ["C6 Aggravate and Charged Attacks", "Four-star cost"],
+    "limitations": ["Limited damage ceiling"],
+    "bestUseContext": "Quicken"
+  },
+  {
+    "id": "ed-bfa46360c9966d6651de10c427ee05f9f",
+    "name": "Shenhe",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "Strong specialized Cryo damage buffs, but Cryo restriction and competitors offering damage, healing or reaction utility limit breadth.",
+    "strengths": ["Cryo buffs", "Resistance reduction"],
+    "limitations": ["Cryo-specific", "Quill hit limits"],
+    "bestUseContext": "Cryo hypercarry"
+  },
+  {
+    "id": "ed-8de2fa198034a4d5eb4908cdd99917513",
+    "name": "Shikanoin Heizou",
+    "tier": "C",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C6 can drive or carry Anemo teams, but damage range, sustained output and team value limit the grade.",
+    "strengths": ["Anemo driver", "Burst punch"],
+    "limitations": ["Melee range", "Limited damage"],
+    "bestUseContext": "Budget Anemo driver"
+  },
+  {
+    "id": "ed-81ce67ce96005da3d5b066f5aec04304f",
+    "name": "Sigewinne",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "Reliable healing and support for off-field Skill damage, but intense Hydro slot competition limits distinctive value.",
+    "strengths": ["Healing", "Skill damage support", "Hydro"],
+    "limitations": ["Hydro slot competition", "Low offensive ceiling"],
+    "bestUseContext": "Furina / off-field Skill teams"
+  },
+  {
+    "id": "ed-87f35c4970d7a20b22e23d7a0a0d9e289",
+    "name": "Skirk",
+    "tier": "A+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C0 damage and Cryo/Hydro team performance remain strong with reference Stygian compatibility; team restrictions constrain the overall grade.",
+    "strengths": ["Strong on-field Cryo", "Consistency", "Reference Stygian compatibility"],
+    "limitations": ["Cryo/Hydro composition requirements"],
+    "bestUseContext": "Pure Cryo / Hydro"
+  },
+  {
+    "id": "ed-0aeb62479951d17bd2d671c4b9d4d22df",
+    "name": "Sucrose",
+    "tier": "S",
+    "primaryRole": "Support",
+    "whyThisTier": "C6, Viridescent Venerer, EM sharing, driving and compatibility with Stellar/Lunar archetypes offer high four-star endgame value.",
+    "strengths": ["C6", "Viridescent Venerer", "EM sharing", "Grouping", "Driver"],
+    "limitations": ["Execution and grouping less reliable than Kazuha"],
+    "bestUseContext": "Stellar / Lunar / Dendro / Pyro-Hydro-Electro-Cryo reactions"
+  },
+  {
+    "id": "ed-0cf9a364fe65ae21f416aa9a9cf105499",
+    "name": "Tartaglia",
+    "tier": "B+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Established teams retain high area damage and on-field Hydro value, but rotations, restrictive teams and newer competition limit breadth.",
+    "strengths": ["Strong on-field Hydro", "Area Riptide damage"],
+    "limitations": ["Cooldown management", "Fixed teams"],
+    "bestUseContext": "International / Vaporize area damage"
+  },
+  {
+    "id": "ed-964a3765885a24f63f6fc7f346f90711c",
+    "name": "Thoma",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 combines shielding, Pyro application, Burgeon triggering and Normal Attack buffs across niches, but is rarely the overall best choice.",
+    "strengths": ["Shield", "Burgeon trigger", "C6 Normal Attack buff"],
+    "limitations": ["Energy demands", "Shield requires stacking"],
+    "bestUseContext": "Burgeon / Normal Attack teams"
+  },
+  {
+    "id": "ed-82696f488d8b9811472995ca7f275ae24",
+    "name": "Tighnari",
+    "tier": "B",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Single-target Quicken and short rotations are reliable and investment-friendly, but the ceiling is below stronger reference reaction carries.",
+    "strengths": ["Short single-target rotations", "Quicken"],
+    "limitations": ["Limited area damage", "Carry ceiling"],
+    "bestUseContext": "Quicken"
+  },
+  {
+    "id": "ed-d452af8ca3c31251c3cde440fca664561",
+    "name": "Varesa",
+    "tier": "A",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Reliable Electro carry damage and execution with established supports; team contribution and breadth remain below A+ cores.",
+    "strengths": ["Electro carry", "Strong reference performance"],
+    "limitations": ["Dedicated carry", "Team resource competition"],
+    "bestUseContext": "Electro hypercarry"
+  },
+  {
+    "id": "ed-d45c8f427c1dc1f12bbd6c5915501e92b",
+    "name": "Varka",
+    "tier": "A+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Dual-element adaptability, high damage and varied Pyro/Hydro/Electro/Cryo teams give broad encounter coverage, but best performance favors premium Hexerei partners.",
+    "strengths": ["Dual-element adaptability", "Area damage", "High damage"],
+    "limitations": ["Best teams need Anemo, Hexerei and compatible elements"],
+    "bestUseContext": "Prune / Nicole / Durin cores"
+  },
+  {
+    "id": "ed-cadedbbe1354050d0272f7b078263f657",
+    "name": "Venti",
+    "tier": "A+",
+    "primaryRole": "Support",
+    "whyThisTier": "Hexerei raises combat value, but C0 without signature weapon remains below Varka in the snapshot; best teams depend on Hexerei and bosses resist crowd control.",
+    "strengths": ["Strong crowd control", "Energy", "Hexerei buff", "On-field option"],
+    "limitations": ["Bosses resist grouping", "Premium Hexerei dependence"],
+    "bestUseContext": "Groupable fights / Varka / Hexerei"
+  },
+  {
+    "id": "ed-6163b6a807ae7d09c5afb87394c2b1e14",
+    "name": "Vesna",
+    "tier": "A+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C0 without signature weapon offers strong Stellar-Swirl performance and budget weapon/team options. Mizuki overlap, dedicated carry role and signature weapon gains limit the grade.",
+    "strengths": ["Stellar-Swirl", "Simple play", "Free weapon and teammate options"],
+    "limitations": ["Mizuki overlap", "Best teams favor Odette/Vodyanitsa"],
+    "bestUseContext": "Stellar-Swirl"
+  },
+  {
+    "id": "ed-78d72dbba02cee339f0ced15c4fff4044",
+    "name": "Vodyanitsa",
+    "tier": "S",
+    "primaryRole": "Support",
+    "whyThisTier": "C0 combines Hydro/Cryo/Anemo resistance reduction and buffs, healing, interruption resistance, low field time and off-field Hydro without Burst dependence for core utility. Hydro can disrupt some Stellar-Swirl teams.",
+    "strengths": [
+      "Healing",
+      "Interruption resistance",
+      "Hydro/Cryo/Anemo resistance reduction",
+      "Low field time"
+    ],
+    "limitations": ["Hydro application can disrupt Stellar-Swirl", "Not best for every team"],
+    "bestUseContext": "Cryo / Hydro / Stellar-Swirl support"
+  },
+  {
+    "id": "ed-63c8b40aadd959d2b561d3f71ef9d9d85",
+    "name": "Wanderer",
+    "tier": "B+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C0 with C6 Faruzan enables strong hypercarry teams, but interruption risk, concentrated support needs and modern carry competition limit the grade.",
+    "strengths": ["Ranged Anemo", "Mobility", "Faruzan synergy"],
+    "limitations": ["Interruption risk", "Concentrated support requirements"],
+    "bestUseContext": "Anemo hypercarry"
+  },
+  {
+    "id": "ed-7f72c480cd82efffe98801e568a8e9fbf",
+    "name": "Wriothesley",
+    "tier": "A",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Stellar-Conduct expands strong team options and single-target consistency, but C0 kit completeness and specific Cryo/Electro cores constrain value.",
+    "strengths": ["Consistent on-field Cryo", "Stellar-Conduct teams"],
+    "limitations": ["C0 kit constraints", "Core dependence"],
+    "bestUseContext": "Stellar-Conduct / Freeze"
+  },
+  {
+    "id": "ed-4f4103eed999d2ba6ea378ca98d6ccff8",
+    "name": "Xiangling",
+    "tier": "A",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C6 off-field Pyro and snapshotting remain strong across reactions, but energy and Bennett-like partner dependence reduce flexibility.",
+    "strengths": ["C6 off-field Pyro", "Snapshotting", "Area damage"],
+    "limitations": ["High energy demands", "Often needs Bennett"],
+    "bestUseContext": "Vaporize / Melt / Overload"
+  },
+  {
+    "id": "ed-ffc1e5d7c1f09fa34b7a91fb4b8fadae6",
+    "name": "Xianyun",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "Healing and Plunge enablement are strong in specific teams and synergize with Furina, but marginal value falls outside Plunge.",
+    "strengths": ["Healing", "Plunge enablement", "Viridescent Venerer"],
+    "limitations": ["Lower value outside Plunge"],
+    "bestUseContext": "Xiao / Gaming / Plunge conversions"
+  },
+  {
+    "id": "ed-b577bb3520558caad6fb42fbcdaa0d2b3",
+    "name": "Xiao",
+    "tier": "B+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Area damage remains strong with the full support core, but long field time, specialized teams and dedicated carry competition constrain the grade.",
+    "strengths": ["Area Plunge damage", "Established specialized supports"],
+    "limitations": ["Long field time", "Specialized team"],
+    "bestUseContext": "Faruzan / Xianyun / Furina"
+  },
+  {
+    "id": "ed-fbc3818628e75c4800168dcefc8a8d90e",
+    "name": "Xilonen",
+    "tier": "S",
+    "primaryRole": "Support",
+    "whyThisTier": "Broad resistance reduction, damage buffs, healing and low field time offer consistent value across many teams.",
+    "strengths": ["Resistance reduction", "Damage buffs", "Healing", "Low field time"],
+    "limitations": ["Some mono-Geo and other composition constraints"],
+    "bestUseContext": "Broad Pyro / Hydro / Electro / Cryo / Geo teams"
+  },
+  {
+    "id": "ed-b1ed5a46e8e16e21e8c7d0d93972d7b61",
+    "name": "Xingqiu",
+    "tier": "A+",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C6 combines high Hydro application, damage reduction, interruption resistance and off-field damage; despite Hydro competition the combination is distinctive.",
+    "strengths": ["C6 Hydro", "Damage reduction", "Interruption resistance", "Off-field damage"],
+    "limitations": ["Single-target tendency", "Normal Attack triggers"],
+    "bestUseContext": "Vaporize / Hyperbloom / Taser"
+  },
+  {
+    "id": "ed-4eea405b1fcda68e06f4b415dbe2bfe03",
+    "name": "Xinyan",
+    "tier": "E",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 remains constrained by split Physical/Pyro scaling, shield performance and limited reference team value.",
+    "strengths": ["Shield", "Physical resistance reduction and buff"],
+    "limitations": ["Split scaling", "Inconsistent shielding"],
+    "bestUseContext": "Rare Physical niches"
+  },
+  {
+    "id": "ed-e1b0799bf0b857f5a8a14edbdae0eb5d1",
+    "name": "Yae Miko",
+    "tier": "A+",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "Leading off-field Electro in Stellar-Conduct, but the advantage is concentrated in that archetype and C6 Alyosha creates lower-rarity competition under the archive assumptions.",
+    "strengths": ["Sustained Electro", "Strong Stellar-Conduct", "Flexible field time"],
+    "limitations": ["Lower ceiling outside Stellar-Conduct"],
+    "bestUseContext": "Sandrone / Cyno / Cryo Traveler Stellar-Conduct"
+  },
+  {
+    "id": "ed-ee7c2e80ed1382aff38d3f52a4885f045",
+    "name": "Yanfei",
+    "tier": "C",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "C6 Pyro driving can clear content with reliable range, but team value and damage ceiling lag behind modern Pyro carries.",
+    "strengths": ["Ranged Pyro", "C6", "Ease of use"],
+    "limitations": ["Damage ceiling", "Field time"],
+    "bestUseContext": "Budget Vaporize / Overload carry"
+  },
+  {
+    "id": "ed-6ba7dc59dd619bd64202662972b119f1a",
+    "name": "Yaoyao",
+    "tier": "B+",
+    "primaryRole": "Support",
+    "whyThisTier": "Affordable Dendro application and party healing are reliable, but offensive support is limited and leading Dendro/Lunar teams often have better options.",
+    "strengths": ["Healing", "Dendro", "Low cost"],
+    "limitations": ["Few offensive buffs"],
+    "bestUseContext": "Dendro sustain"
+  },
+  {
+    "id": "ed-df6454c93ba5497a5a4315ed6e113e9c6",
+    "name": "Yelan",
+    "tier": "A",
+    "primaryRole": "Sub DPS",
+    "whyThisTier": "C0 offers off-field Hydro, personal damage and a ramping buff, but Xingqiu, Furina and newer Hydro competition reduce unique value.",
+    "strengths": ["Off-field Hydro", "High personal damage", "Ramping buff"],
+    "limitations": ["Single-target", "Lower C0 Hydro application than Xingqiu"],
+    "bestUseContext": "Vaporize / Hyperbloom / general flex"
+  },
+  {
+    "id": "ed-878e09ff4c5d8abaff0bcdf4aa36d562d",
+    "name": "Yoimiya",
+    "tier": "C",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Reliable ranged single-target Pyro damage, but limited area damage, interruption and full Normal Attack sequence requirements hurt reference endgame performance.",
+    "strengths": ["Ranged single-target", "Simple play"],
+    "limitations": ["Weak area damage", "Attack sequence can be interrupted"],
+    "bestUseContext": "Single-target Vaporize"
+  },
+  {
+    "id": "ed-0806dc9bbd8b656eb8f4087faaa847ab5",
+    "name": "Yumemizuki Mizuki",
+    "tier": "A+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Stellar-Swirl improves output, healing and consistency; constellation potential is strong, but teams require particular Cryo/Stellar enablers.",
+    "strengths": ["Stellar-Swirl damage", "Self-healing", "Simple play", "Constellation potential"],
+    "limitations": ["Specific enabler and Cryo requirements"],
+    "bestUseContext": "Odette / Cryo Traveler Stellar-Swirl"
+  },
+  {
+    "id": "ed-2f2b0dc4c79c4a1167f23df9b8870004f",
+    "name": "Yun Jin",
+    "tier": "B",
+    "primaryRole": "Support",
+    "whyThisTier": "C6 Normal Attack buffs are effective in specialized teams, but few target carries and limited total gains constrain the grade.",
+    "strengths": ["C6 Normal Attack buff", "Geo"],
+    "limitations": ["Normal Attack only", "Narrow teams"],
+    "bestUseContext": "Yoimiya / Normal Attack carry"
+  },
+  {
+    "id": "ed-bc89906774ed7869dc229a10375509218",
+    "name": "Zhongli",
+    "tier": "A",
+    "primaryRole": "Support",
+    "whyThisTier": "Highly reliable shielding, universal resistance reduction and forgiving play offer distinctive value, with offensive opportunity cost.",
+    "strengths": ["Reliable shield", "All-resistance reduction", "Low execution burden"],
+    "limitations": ["Damage opportunity cost"],
+    "bestUseContext": "High-pressure bosses / interruption resistance"
+  },
+  {
+    "id": "ed-47162da39493fc8ccec6392fcc6828704",
+    "name": "Zibai",
+    "tier": "A+",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "Strong Geo/Lunar-Crystallize carry with established support core, but archetype-specific carry competition limits overall uniqueness.",
+    "strengths": ["Strong Geo/Lunar-Crystallize carry", "Modern supports"],
+    "limitations": ["Archetype-specific carry"],
+    "bestUseContext": "Lunar-Crystallize / Geo"
+  },
+  {
+    "id": "ed-b42eb533c73a6262224310dca53543983",
+    "name": "Traveler",
+    "tier": "A",
+    "primaryRole": "Main DPS",
+    "whyThisTier": "One archived Traveler entity is rated mainly for Cryo form. Cryo is a strong free Stellar-Conduct carry and can contribute to Stellar-Swirl, but the archived C0 assumption limits Skill uptime and off-field value. This is not a rating of every form.",
+    "strengths": ["Cryo on-field/off-field role", "Free Stellar enabler", "Multiple forms"],
+    "limitations": ["Value concentrated in Cryo", "Other forms vary"],
+    "bestUseContext": "Cryo Traveler Stellar-Conduct / Stellar-Swirl"
+  }
+]

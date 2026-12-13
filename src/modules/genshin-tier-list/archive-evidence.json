@@ -1,0 +1,1638 @@
+[
+  {
+    "id": "ed-ef5449600f48911810a15d8d8e3c4e6e1",
+    "name": "Aino",
+    "evidenceSources": [
+      {
+        "id": "aino-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-ed25e50136fe21299bc550fe83aff7acd",
+    "name": "Albedo",
+    "evidenceSources": [
+      {
+        "id": "albedo-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-764b1aef49f715ba21bf8386a7b699d04",
+    "name": "Alhaitham",
+    "evidenceSources": [
+      {
+        "id": "alhaitham-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-cbbcf629aada55a0a793a57e4c4d068a0",
+    "name": "Aloy",
+    "evidenceSources": [
+      {
+        "id": "aloy-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-192d6e05dec00ff14b24aad212defee48",
+    "name": "Alyosha",
+    "evidenceSources": [
+      {
+        "id": "alyosha-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-e12cb357d7af2353da30757c87f10dbe0",
+    "name": "Amber",
+    "evidenceSources": [
+      {
+        "id": "amber-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-0a7f65fcb068cb37c2bde36f24eb8c1eb",
+    "name": "Arataki Itto",
+    "evidenceSources": [
+      {
+        "id": "arataki-itto-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-695a9009560efd9a3909fff5cb1223b58",
+    "name": "Arlecchino",
+    "evidenceSources": [
+      {
+        "id": "arlecchino-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-59ddca2c8a33e7e1813338908bff2cf43",
+    "name": "Baizhu",
+    "evidenceSources": [
+      {
+        "id": "baizhu-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-85d9b63a46e908a300602fda8c665052f",
+    "name": "Barbara",
+    "evidenceSources": [
+      {
+        "id": "barbara-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-9c61e68dd7d9be70bb073affda1cb8cb8",
+    "name": "Beidou",
+    "evidenceSources": [
+      {
+        "id": "beidou-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-30254ee8d147103180987894d8573a8b6",
+    "name": "Bennett",
+    "evidenceSources": [
+      {
+        "id": "bennett-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      },
+      {
+        "id": "bennett-archive-2",
+        "name": "Mobalytics",
+        "url": "https://mobalytics.gg/genshin-impact/characters/bennett-build-guide",
+        "observationCount": 1,
+        "observationNote": "Historical mechanics cross-check; checked 2026-10-14. Not revalidated for the live version."
+      }
+    ]
+  },
+  {
+    "id": "ed-9714da2d8db847e517938918e3a0611b8",
+    "name": "Candace",
+    "evidenceSources": [
+      {
+        "id": "candace-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-78b2b6813c5124fd580d7010be6239502",
+    "name": "Charlotte",
+    "evidenceSources": [
+      {
+        "id": "charlotte-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-1c600edf032e5157b09530805b8e9a7bc",
+    "name": "Chasca",
+    "evidenceSources": [
+      {
+        "id": "chasca-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-47b942c443c308ef2e9c55a58a56d22cb",
+    "name": "Chevreuse",
+    "evidenceSources": [
+      {
+        "id": "chevreuse-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-1041215be9a8ab29f9dcf04b216962f2d",
+    "name": "Chiori",
+    "evidenceSources": [
+      {
+        "id": "chiori-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-92496c0e2138a5d83a4d3813b45dd372a",
+    "name": "Chongyun",
+    "evidenceSources": [
+      {
+        "id": "chongyun-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-62236620f0d6740b7a601c52daabafaba",
+    "name": "Citlali",
+    "evidenceSources": [
+      {
+        "id": "citlali-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-e57c9db0598c69dfb6b9916e1ace537c5",
+    "name": "Clorinde",
+    "evidenceSources": [
+      {
+        "id": "clorinde-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-10f6fc0cb1bb50f0f16d63d55e207bcdb",
+    "name": "Collei",
+    "evidenceSources": [
+      {
+        "id": "collei-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-be1320f2d1056f140cce3c93390ab14f2",
+    "name": "Columbina",
+    "evidenceSources": [
+      {
+        "id": "columbina-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-6d9da84832681668dc3de02c86049d4f9",
+    "name": "Cyno",
+    "evidenceSources": [
+      {
+        "id": "cyno-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-9d8487dff7f6a36df5be0be65827bc320",
+    "name": "Dahlia",
+    "evidenceSources": [
+      {
+        "id": "dahlia-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-615d9c6d8ce21f83273dec8b417a92fa1",
+    "name": "Dehya",
+    "evidenceSources": [
+      {
+        "id": "dehya-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-8ab70b117751ab4660cc1fbad46ddc97b",
+    "name": "Diluc",
+    "evidenceSources": [
+      {
+        "id": "diluc-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-d6f9bfb1399d2b26f36b00e1efcaef1ea",
+    "name": "Diona",
+    "evidenceSources": [
+      {
+        "id": "diona-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-8131e26e334129f959fc14ce57a33b6e1",
+    "name": "Dori",
+    "evidenceSources": [
+      {
+        "id": "dori-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-38f6a1d0961793c8acdc4516b1cc5a1bb",
+    "name": "Durin",
+    "evidenceSources": [
+      {
+        "id": "durin-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-0dc0eadce4d1f4de51cc0dcd312266b0e",
+    "name": "Emilie",
+    "evidenceSources": [
+      {
+        "id": "emilie-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-971a18f3c737674e89e58dc6b24f04d0f",
+    "name": "Escoffier",
+    "evidenceSources": [
+      {
+        "id": "escoffier-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      },
+      {
+        "id": "escoffier-archive-2",
+        "name": "Mobalytics",
+        "url": "https://mobalytics.gg/genshin-impact/characters/escoffier-build-guide",
+        "observationCount": 1,
+        "observationNote": "Historical mechanics cross-check; checked 2026-10-14. Not revalidated for the live version."
+      }
+    ]
+  },
+  {
+    "id": "ed-256bc35a4ac8eb60364d7af2955db2e73",
+    "name": "Eula",
+    "evidenceSources": [
+      {
+        "id": "eula-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-2af337e61745559fd804d5caded5ccb0f",
+    "name": "Faruzan",
+    "evidenceSources": [
+      {
+        "id": "faruzan-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-4ddef39de4aeb63f112c620e41a8b3b86",
+    "name": "Fischl",
+    "evidenceSources": [
+      {
+        "id": "fischl-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-c401c6024cf82d7e7118de3bdd9bd1685",
+    "name": "Flins",
+    "evidenceSources": [
+      {
+        "id": "flins-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-c17cfaabd7906dde5c4a6c54684241411",
+    "name": "Freminet",
+    "evidenceSources": [
+      {
+        "id": "freminet-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-7e6ec5105e9b22661f1820374ef599337",
+    "name": "Furina",
+    "evidenceSources": [
+      {
+        "id": "furina-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-3e1d1803851d7c8187a77bc877eb5ce64",
+    "name": "Gaming",
+    "evidenceSources": [
+      {
+        "id": "gaming-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-a822509f1020a76b93f6aa312840d6211",
+    "name": "Ganyu",
+    "evidenceSources": [
+      {
+        "id": "ganyu-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-15245394b2bdfa8009a6c008634819e55",
+    "name": "Gorou",
+    "evidenceSources": [
+      {
+        "id": "gorou-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-79899b3b35a9c3f3a48c3919ead5d01af",
+    "name": "Hu Tao",
+    "evidenceSources": [
+      {
+        "id": "hu-tao-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-9d56ba04eca1764942c313289438f90c3",
+    "name": "Iansan",
+    "evidenceSources": [
+      {
+        "id": "iansan-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-217a54c6805e5c9d4737712a5c548fa60",
+    "name": "Ifa",
+    "evidenceSources": [
+      {
+        "id": "ifa-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-05c0a15606dd26b0c66164add8643dd6a",
+    "name": "Illuga",
+    "evidenceSources": [
+      {
+        "id": "illuga-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-6e6b2267ccdc8c45774497a4e948dd6fc",
+    "name": "Ineffa",
+    "evidenceSources": [
+      {
+        "id": "ineffa-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-c248a0497a66d7b23a4fe33cba07f2ba9",
+    "name": "Jahoda",
+    "evidenceSources": [
+      {
+        "id": "jahoda-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-ac651a4ade38a4ee3ef0e81176619563d",
+    "name": "Jean",
+    "evidenceSources": [
+      {
+        "id": "jean-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-2f5793172b5fed97f0d3316f6857dd011",
+    "name": "Kaedehara Kazuha",
+    "evidenceSources": [
+      {
+        "id": "kaedehara-kazuha-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-53d07bbcb26d473068b8acde220539c34",
+    "name": "Kaeya",
+    "evidenceSources": [
+      {
+        "id": "kaeya-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-ae7097a19a6caab8cbed09616f2ca11d6",
+    "name": "Kachina",
+    "evidenceSources": [
+      {
+        "id": "kachina-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-484e21b8fff742f392a6a40d14f7e9944",
+    "name": "Kamisato Ayaka",
+    "evidenceSources": [
+      {
+        "id": "kamisato-ayaka-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-a93d040550f8b99b93184966f3d40f4b5",
+    "name": "Kamisato Ayato",
+    "evidenceSources": [
+      {
+        "id": "kamisato-ayato-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-8db9c75bdcfeb0845f7cc5e793d5d2acf",
+    "name": "Kaveh",
+    "evidenceSources": [
+      {
+        "id": "kaveh-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-d251ae8794168912c9bfb752bb5dbe773",
+    "name": "Keqing",
+    "evidenceSources": [
+      {
+        "id": "keqing-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-3ecc8db117a6b407a3e4a4ac4bf70dddc",
+    "name": "Kinich",
+    "evidenceSources": [
+      {
+        "id": "kinich-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-b6f3068b4aaf4a306b20e74d135d50f2f",
+    "name": "Kirara",
+    "evidenceSources": [
+      {
+        "id": "kirara-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-d8e9685dc06785f95cba8cfda35f091c3",
+    "name": "Klee",
+    "evidenceSources": [
+      {
+        "id": "klee-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-c52201a1906398ec07f229d8667b5cfc3",
+    "name": "Kujou Sara",
+    "evidenceSources": [
+      {
+        "id": "kujou-sara-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-87ba0ca619975d23e7f382ed3cfb5b809",
+    "name": "Kuki Shinobu",
+    "evidenceSources": [
+      {
+        "id": "kuki-shinobu-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-47e757e2748787a75f92c342d690b800f",
+    "name": "Lan Yan",
+    "evidenceSources": [
+      {
+        "id": "lan-yan-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-92c201d519e49f60f599b3a8c8449e6f7",
+    "name": "Lauma",
+    "evidenceSources": [
+      {
+        "id": "lauma-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-0a43b16c89ab84362589fb4bb92b7de9d",
+    "name": "Layla",
+    "evidenceSources": [
+      {
+        "id": "layla-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-99abaf156c390092de1284678267c4ecc",
+    "name": "Linnea",
+    "evidenceSources": [
+      {
+        "id": "linnea-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-a892cd52e36399564c60159266e58b445",
+    "name": "Lisa",
+    "evidenceSources": [
+      {
+        "id": "lisa-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-c8a0ea9151bfabd26b602ec433329551b",
+    "name": "Lohen",
+    "evidenceSources": [
+      {
+        "id": "lohen-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      },
+      {
+        "id": "lohen-archive-2",
+        "name": "Mobalytics",
+        "url": "https://mobalytics.gg/genshin-impact/characters/lohen-build-guide",
+        "observationCount": 1,
+        "observationNote": "Historical mechanics cross-check; checked 2026-10-14. Not revalidated for the live version."
+      }
+    ]
+  },
+  {
+    "id": "ed-3cb7235efefe601fd580fa0dd7a728c92",
+    "name": "Lynette",
+    "evidenceSources": [
+      {
+        "id": "lynette-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-85b7217cd4b1040b5dcebfd86b9cd3c9f",
+    "name": "Lyney",
+    "evidenceSources": [
+      {
+        "id": "lyney-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-3136a347ff4ff638226bf696ac3feee22",
+    "name": "Mavuika",
+    "evidenceSources": [
+      {
+        "id": "mavuika-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-d68e4ab01a6aabf65d3fbd707cb28f60a",
+    "name": "Mika",
+    "evidenceSources": [
+      {
+        "id": "mika-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-584ed73dd5e714229e8adf359c594ac61",
+    "name": "Mona",
+    "evidenceSources": [
+      {
+        "id": "mona-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-4e313310f574e0cbaaf1d16c5e786b8eb",
+    "name": "Mualani",
+    "evidenceSources": [
+      {
+        "id": "mualani-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-6c57ec9195ef6ba8832f13aa35a46a6c5",
+    "name": "Nahida",
+    "evidenceSources": [
+      {
+        "id": "nahida-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-8ae16e001120b974ea0c443bf31923e3e",
+    "name": "Navia",
+    "evidenceSources": [
+      {
+        "id": "navia-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-28e66a5f3a92f7be866f5d79c9786bda0",
+    "name": "Nefer",
+    "evidenceSources": [
+      {
+        "id": "nefer-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-da5a3b6303ec4228cab28a6bb0a76486b",
+    "name": "Neuvillette",
+    "evidenceSources": [
+      {
+        "id": "neuvillette-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-49fca12b9b4f19517dd97ef639436b8ff",
+    "name": "Nicole",
+    "evidenceSources": [
+      {
+        "id": "nicole-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-21b6d91243886c1a580ccb423b25eda17",
+    "name": "Nilou",
+    "evidenceSources": [
+      {
+        "id": "nilou-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-62d2a84270194061f090d56a65dbd500c",
+    "name": "Ningguang",
+    "evidenceSources": [
+      {
+        "id": "ningguang-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-fbd22ca2278ce728e8c7ae8d234931993",
+    "name": "Noelle",
+    "evidenceSources": [
+      {
+        "id": "noelle-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-96e4587ce58791aadc5bbd1792c4e5af9",
+    "name": "Odette",
+    "evidenceSources": [
+      {
+        "id": "odette-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-b7b9e5fcebe92a881915fefcaefd4dd59",
+    "name": "Ororon",
+    "evidenceSources": [
+      {
+        "id": "ororon-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-2a3590e8adecde755e88db72ec2b3fb13",
+    "name": "Prune",
+    "evidenceSources": [
+      {
+        "id": "prune-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-698b444d2dc0659c60cfa532d49e7bc45",
+    "name": "Qiqi",
+    "evidenceSources": [
+      {
+        "id": "qiqi-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      },
+      {
+        "id": "qiqi-archive-2",
+        "name": "Mobalytics",
+        "url": "https://mobalytics.gg/genshin-impact/characters/qiqi-build-guide",
+        "observationCount": 1,
+        "observationNote": "Historical mechanics cross-check; checked 2026-10-14. Not revalidated for the live version."
+      }
+    ]
+  },
+  {
+    "id": "ed-f143afe67272ae2ef94fdfc7ad378762f",
+    "name": "Raiden Shogun",
+    "evidenceSources": [
+      {
+        "id": "raiden-shogun-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-c8de5f297eb30986239872c0fcd6e2a20",
+    "name": "Razor",
+    "evidenceSources": [
+      {
+        "id": "razor-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      },
+      {
+        "id": "razor-archive-2",
+        "name": "KeqingMains",
+        "url": "https://library.keqingmains.com/characters/electro/razor",
+        "observationCount": 1,
+        "observationNote": "Historical mechanics cross-check; checked 2026-10-14. Not revalidated for the live version."
+      }
+    ]
+  },
+  {
+    "id": "ed-c9faa72255dcdeaf353e9d85279f6cc07",
+    "name": "Rosaria",
+    "evidenceSources": [
+      {
+        "id": "rosaria-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-5cc0336c4539c534983b93010238bdad5",
+    "name": "Sandrone",
+    "evidenceSources": [
+      {
+        "id": "sandrone-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-a54d3ffb25c87c454185b0b60c1093c97",
+    "name": "Sangonomiya Kokomi",
+    "evidenceSources": [
+      {
+        "id": "sangonomiya-kokomi-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-a278fe3945bc42dab6cb4e8bf2384e4d3",
+    "name": "Sayu",
+    "evidenceSources": [
+      {
+        "id": "sayu-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-bdb25d9289839546744b1a870582ba3d9",
+    "name": "Sethos",
+    "evidenceSources": [
+      {
+        "id": "sethos-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-bfa46360c9966d6651de10c427ee05f9f",
+    "name": "Shenhe",
+    "evidenceSources": [
+      {
+        "id": "shenhe-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-8de2fa198034a4d5eb4908cdd99917513",
+    "name": "Shikanoin Heizou",
+    "evidenceSources": [
+      {
+        "id": "shikanoin-heizou-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-81ce67ce96005da3d5b066f5aec04304f",
+    "name": "Sigewinne",
+    "evidenceSources": [
+      {
+        "id": "sigewinne-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-87f35c4970d7a20b22e23d7a0a0d9e289",
+    "name": "Skirk",
+    "evidenceSources": [
+      {
+        "id": "skirk-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-0aeb62479951d17bd2d671c4b9d4d22df",
+    "name": "Sucrose",
+    "evidenceSources": [
+      {
+        "id": "sucrose-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-0cf9a364fe65ae21f416aa9a9cf105499",
+    "name": "Tartaglia",
+    "evidenceSources": [
+      {
+        "id": "tartaglia-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-964a3765885a24f63f6fc7f346f90711c",
+    "name": "Thoma",
+    "evidenceSources": [
+      {
+        "id": "thoma-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-82696f488d8b9811472995ca7f275ae24",
+    "name": "Tighnari",
+    "evidenceSources": [
+      {
+        "id": "tighnari-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-d452af8ca3c31251c3cde440fca664561",
+    "name": "Varesa",
+    "evidenceSources": [
+      {
+        "id": "varesa-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-d45c8f427c1dc1f12bbd6c5915501e92b",
+    "name": "Varka",
+    "evidenceSources": [
+      {
+        "id": "varka-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-cadedbbe1354050d0272f7b078263f657",
+    "name": "Venti",
+    "evidenceSources": [
+      {
+        "id": "venti-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      },
+      {
+        "id": "venti-archive-2",
+        "name": "Mobalytics",
+        "url": "https://mobalytics.gg/genshin-impact/characters/venti-build-guide",
+        "observationCount": 1,
+        "observationNote": "Historical mechanics cross-check; checked 2026-10-14. Not revalidated for the live version."
+      }
+    ]
+  },
+  {
+    "id": "ed-6163b6a807ae7d09c5afb87394c2b1e14",
+    "name": "Vesna",
+    "evidenceSources": [
+      {
+        "id": "vesna-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      },
+      {
+        "id": "vesna-archive-2",
+        "name": "Icy Veins",
+        "url": "https://www.icy-veins.com/genshin-impact/vesna-guide-best-builds",
+        "observationCount": 1,
+        "observationNote": "Historical mechanics cross-check; checked 2026-10-14. Not revalidated for the live version."
+      }
+    ]
+  },
+  {
+    "id": "ed-78d72dbba02cee339f0ced15c4fff4044",
+    "name": "Vodyanitsa",
+    "evidenceSources": [
+      {
+        "id": "vodyanitsa-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      },
+      {
+        "id": "vodyanitsa-archive-2",
+        "name": "KeqingMains",
+        "url": "https://keqingmains.com/q/vodyanitsa-quickguide/",
+        "observationCount": 1,
+        "observationNote": "Historical mechanics cross-check; checked 2026-10-14. Not revalidated for the live version."
+      }
+    ]
+  },
+  {
+    "id": "ed-63c8b40aadd959d2b561d3f71ef9d9d85",
+    "name": "Wanderer",
+    "evidenceSources": [
+      {
+        "id": "wanderer-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-7f72c480cd82efffe98801e568a8e9fbf",
+    "name": "Wriothesley",
+    "evidenceSources": [
+      {
+        "id": "wriothesley-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-4f4103eed999d2ba6ea378ca98d6ccff8",
+    "name": "Xiangling",
+    "evidenceSources": [
+      {
+        "id": "xiangling-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-ffc1e5d7c1f09fa34b7a91fb4b8fadae6",
+    "name": "Xianyun",
+    "evidenceSources": [
+      {
+        "id": "xianyun-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-b577bb3520558caad6fb42fbcdaa0d2b3",
+    "name": "Xiao",
+    "evidenceSources": [
+      {
+        "id": "xiao-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-fbc3818628e75c4800168dcefc8a8d90e",
+    "name": "Xilonen",
+    "evidenceSources": [
+      {
+        "id": "xilonen-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-b1ed5a46e8e16e21e8c7d0d93972d7b61",
+    "name": "Xingqiu",
+    "evidenceSources": [
+      {
+        "id": "xingqiu-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-4eea405b1fcda68e06f4b415dbe2bfe03",
+    "name": "Xinyan",
+    "evidenceSources": [
+      {
+        "id": "xinyan-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-e1b0799bf0b857f5a8a14edbdae0eb5d1",
+    "name": "Yae Miko",
+    "evidenceSources": [
+      {
+        "id": "yae-miko-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      },
+      {
+        "id": "yae-miko-archive-2",
+        "name": "KeqingMains",
+        "url": "https://keqingmains.com/q/yae-quickguide/",
+        "observationCount": 1,
+        "observationNote": "Historical mechanics cross-check; checked 2026-10-14. Not revalidated for the live version."
+      }
+    ]
+  },
+  {
+    "id": "ed-ee7c2e80ed1382aff38d3f52a4885f045",
+    "name": "Yanfei",
+    "evidenceSources": [
+      {
+        "id": "yanfei-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-6ba7dc59dd619bd64202662972b119f1a",
+    "name": "Yaoyao",
+    "evidenceSources": [
+      {
+        "id": "yaoyao-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-df6454c93ba5497a5a4315ed6e113e9c6",
+    "name": "Yelan",
+    "evidenceSources": [
+      {
+        "id": "yelan-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-878e09ff4c5d8abaff0bcdf4aa36d562d",
+    "name": "Yoimiya",
+    "evidenceSources": [
+      {
+        "id": "yoimiya-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-0806dc9bbd8b656eb8f4087faaa847ab5",
+    "name": "Yumemizuki Mizuki",
+    "evidenceSources": [
+      {
+        "id": "yumemizuki-mizuki-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-2f2b0dc4c79c4a1167f23df9b8870004f",
+    "name": "Yun Jin",
+    "evidenceSources": [
+      {
+        "id": "yun-jin-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-bc89906774ed7869dc229a10375509218",
+    "name": "Zhongli",
+    "evidenceSources": [
+      {
+        "id": "zhongli-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-47162da39493fc8ccec6392fcc6828704",
+    "name": "Zibai",
+    "evidenceSources": [
+      {
+        "id": "zibai-archive-1",
+        "name": "Genshin Builds",
+        "url": "https://genshin-builds.com/admin/abyss/use-rate",
+        "observationCount": 1,
+        "observationNote": "Historical usage-rate observation; checked 2026-10-14; sample size and denominator were not verified."
+      }
+    ]
+  },
+  {
+    "id": "ed-b42eb533c73a6262224310dca53543983",
+    "name": "Traveler",
+    "evidenceSources": [
+      {
+        "id": "traveler-archive-1",
+        "name": "Icy Veins",
+        "url": "https://www.icy-veins.com/genshin-impact/cryo-traveler-profile-talents-constellations",
+        "observationCount": 1,
+        "observationNote": "Historical mechanics cross-check; checked 2026-10-14. Not revalidated for the live version."
+      }
+    ]
+  }
+]
