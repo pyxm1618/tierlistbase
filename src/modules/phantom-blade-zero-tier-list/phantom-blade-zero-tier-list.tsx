@@ -10,6 +10,7 @@ import {
   type ReviewStatus,
 } from "./data";
 import { phantomBladeZeroAssetProvenance } from "./asset-provenance";
+import { pbzDecisionGuidance, pbzVersionReview } from "./decision-context";
 import styles from "./phantom-blade-zero-tier-list.module.css";
 
 type WorkspaceKind = "main_weapon" | "phantom_edge";
@@ -89,6 +90,9 @@ function placementLabel(entity: ReviewedRankingEntity, sourceId: string) {
 
 function EntityDetail({ entity }: { readonly entity: ReviewedRankingEntity }) {
   const asset = entityAsset(entity.id);
+  const patchImpacts = pbzVersionReview.impacts.filter((impact) =>
+    (impact.entityIds as readonly string[]).includes(entity.id),
+  );
 
   return (
     <article className={styles.detail} aria-live="polite" data-testid="entity-detail">
@@ -116,6 +120,16 @@ function EntityDetail({ entity }: { readonly entity: ReviewedRankingEntity }) {
         <span className={styles.largeTier}>{entity.finalTier}</span>
       </div>
 
+      {patchImpacts.length > 0 ? (
+        <section data-testid="pbz-entity-patch-impact">
+          <h4>Latest patch: {pbzVersionReview.version}</h4>
+          {patchImpacts.map((impact) => (
+            <p key={impact.label}>{impact.detail}</p>
+          ))}
+          <p>Historical tier not yet revalidated for this patch.</p>
+        </section>
+      ) : null}
+
       <div className={styles.factGrid}>
         <div>
           <span>Independent sources</span>
@@ -130,7 +144,7 @@ function EntityDetail({ entity }: { readonly entity: ReviewedRankingEntity }) {
           <strong>{entity.easeOfUse}</strong>
         </div>
         <div>
-          <span>Consensus before review</span>
+          <span>Historical consensus</span>
           <strong>{entity.consensusTier ?? "Pending"}</strong>
         </div>
       </div>
@@ -164,7 +178,7 @@ function EntityDetail({ entity }: { readonly entity: ReviewedRankingEntity }) {
       </div>
 
       <section>
-        <h4>Why This Tier</h4>
+        <h4>Why This Historical Tier</h4>
         <p>{entity.whyThisTier}</p>
       </section>
 
@@ -230,11 +244,7 @@ export function PhantomBladeZeroTierListPage() {
     );
   }, [category, entities, query]);
 
-  const selected =
-    filtered.find((entity) => entity.id === selectedId) ??
-    filtered[0] ??
-    entities.find((entity) => entity.id === selectedId) ??
-    entities[0];
+  const selected = filtered.find((entity) => entity.id === selectedId) ?? filtered[0];
 
   function switchKind(next: WorkspaceKind) {
     const nextEntities =
@@ -291,7 +301,7 @@ export function PhantomBladeZeroTierListPage() {
 
           <div className={styles.heroStats}>
             <div>
-              <span>Snapshot Date</span>
+              <span>Historical Ranking Date</span>
               <strong>{phantomBladeZeroSnapshot.snapshotDate}</strong>
             </div>
             <div>
@@ -310,7 +320,7 @@ export function PhantomBladeZeroTierListPage() {
 
           <p className={styles.coverageNote}>
             Coverage note: this snapshot reviews 21 verified Main Weapons and 14 verified Phantom
-            Edges. The wider announced arsenal is not treated as ranked evidence.
+            Edges. The wider announced arsenal is not treated as ranked evidence. Rankings are\n            historical, not verified for the latest patch.
           </p>
 
           <div className={styles.releaseGate} data-testid="p0-release-gate">
@@ -323,20 +333,68 @@ export function PhantomBladeZeroTierListPage() {
 
       <div className={`${styles.shell} ${styles.bodyGrid}`}>
         <div className={styles.mainColumn}>
+          <section className={styles.section} aria-labelledby="pbz-version-title">
+            <div className={styles.proseCard} data-testid="pbz-current-version">
+              <h2 id="pbz-version-title">Version and ranking status</h2>
+              <p>
+                Latest official patch: {pbzVersionReview.version} (released{" "}
+                {pbzVersionReview.releasedOn}). Ranking snapshot:{" "}
+                {phantomBladeZeroSnapshot.snapshotDate}. The tiers below are historical and have
+                not been revalidated for this patch.
+              </p>
+              <ul>
+                {pbzVersionReview.impacts.map((impact) => (
+                  <li key={impact.label}>
+                    <strong>{impact.label}: </strong>
+                    {impact.detail}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                <a href={pbzVersionReview.source} target="_blank" rel="noopener noreferrer">
+                  Official patch notes
+                </a>{" "}
+                (checked {pbzVersionReview.checkedOn})
+              </p>
+            </div>
+          </section>
+
+          <section className={styles.section} aria-labelledby="pbz-decisions-title">
+            <div className={styles.sectionHeader}>
+              <h2 id="pbz-decisions-title">Weapon choice and progression</h2>
+            </div>
+            <div className={styles.quickGrid}>
+              {pbzDecisionGuidance.map((guide) => (
+                <article className={styles.quickCard} key={guide.title}>
+                  <strong>{guide.title}</strong>
+                  <p>{guide.recommendation}</p>
+                  <p>{guide.condition}</p>
+                  <div className={styles.evidenceList}>
+                    {guide.sources.map((source) => (
+                      <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">
+                        {source.label}
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
           <section
             className={`${styles.section} ${styles.quickSection}`}
             aria-labelledby="quick-picks-title"
           >
             <div className={styles.sectionHeader}>
               <div>
-                <p className={styles.eyebrow}>Evidence-backed shortcuts</p>
+                <p className={styles.eyebrow}>Historical snapshot shortcuts</p>
                 <h2 id="quick-picks-title">Quick Picks</h2>
               </div>
             </div>
             <p className={styles.sectionIntro}>
               Quick Picks summarize the clearest recommendations in this{" "}
               <strong>Phantom Blade Zero tier list</strong> without replacing the evidence below.
-              Every shortcut follows the same source rules as the full workspace.
+              These picks reflect the November ranking snapshot, not a new patch review.
             </p>
             <div className={styles.quickGrid}>
               {phantomBladeZeroSnapshot.quickPicks.map((pick) => {
@@ -374,7 +432,7 @@ export function PhantomBladeZeroTierListPage() {
           >
             <div className={styles.sectionHeader}>
               <div>
-                <p className={styles.eyebrow}>Consensus workspace</p>
+                <p className={styles.eyebrow}>Historical consensus workspace</p>
                 <h2 id="ranking-workspace-title">Ranking Workspace</h2>
               </div>
               <div className={styles.tabs} role="tablist" aria-label="Ranking type">
