@@ -30,13 +30,20 @@ const FOUNDER_BEST_HREF =
 const FOUNDER_BEST_BADGE_SRC = "https://www.founder.best/api/badge/httpswwwtierlistbasecom/dark";
 const SAAS_CUBES_HREF = "https://saascubes.com";
 const SAAS_CUBES_BADGE_SRC = "https://saascubes.com/images/badges/badge-dark.png";
+const SUMODIR_HREF = "https://sumodir.com";
+const SUMODIR_BADGE_SRC = "https://sumodir.com/badge.png";
+const TOOLDIRS_HREF = "https://tooldirs.com";
+const TOOLDIRS_BADGE_SRC = "https://tooldirs.com/badge/badge_dark.svg";
+const HICYOU_HREF = "https://hicyou.com";
+const HICYOU_BADGE_SRC = "https://hicyou.com/badge/featured-dark.svg";
 
 type BadgeItem = Readonly<{
   href: string;
-  rel: string;
+  rel?: string;
   src: string;
   alt: string;
   title?: string;
+  target?: "_blank" | null;
   className: string;
   height: number;
   width: number;
@@ -161,6 +168,34 @@ const BADGES: readonly BadgeItem[] = [
     height: 54,
     width: 175,
   },
+  {
+    href: SUMODIR_HREF,
+    rel: "dofollow",
+    src: SUMODIR_BADGE_SRC,
+    alt: "Featured on SumoDir",
+    target: "_blank",
+    className: "block h-[54px] w-[200px]",
+    height: 54,
+    width: 200,
+  },
+  {
+    href: TOOLDIRS_HREF,
+    src: TOOLDIRS_BADGE_SRC,
+    alt: "Featured on ToolDirs",
+    target: "_blank",
+    className: "block h-[54px] w-[170.6px]",
+    height: 54,
+    width: 170.6,
+  },
+  {
+    href: HICYOU_HREF,
+    src: HICYOU_BADGE_SRC,
+    alt: "Featured on HiCyou",
+    target: null,
+    className: "block h-[54px] w-[184.1px]",
+    height: 54,
+    width: 184.1,
+  },
 ];
 
 /**
@@ -171,8 +206,10 @@ const BADGES: readonly BadgeItem[] = [
  * is presented as a continuous horizontal marquee instead of wrapping.
  *
  * Every entry is a launch-directory listing that was granted in exchange for a
- * badge pointing back at TierListBase. None of the thirteen is a confirmed
- * paid or sponsored placement, so none is marked `sponsored`.
+ * badge pointing back at TierListBase. None of the sixteen is a confirmed
+ * paid or sponsored placement, so none is marked `sponsored`. The three newest
+ * entries keep the exact anchor attributes each directory requested (SumoDir
+ * asks for rel="dofollow"; HiCyou has no target or rel).
  */
 
 export function StartupFameBadge() {
@@ -199,7 +236,7 @@ export function StartupFameBadge() {
         }
         rel={badge.rel}
         tabIndex={clone ? -1 : undefined}
-        target="_blank"
+        target={badge.target === null ? undefined : (badge.target ?? "_blank")}
         title={badge.title}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- official fixed-size external badge assets intentionally stay as plain img elements */}

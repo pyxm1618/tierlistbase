@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 /**
  * Regression cover for the AdSense remediation:
  * - the homepage decision notes must exist in the first server response,
- * - the reciprocal directory badges must keep noopener noreferrer,
+ * - the reciprocal directory badges must keep their provider-specified link attributes,
  * - the archived ZZZ banner copy must never read as live again,
  * - non-content pages must keep the consent script but opt out of Auto Ads.
  */
@@ -72,7 +72,7 @@ for (const width of [390, 1440]) {
   });
 }
 
-test("reciprocal directory badges keep noopener noreferrer without nofollow", async ({ page }) => {
+test("reciprocal directory badges keep provider-specified link attributes", async ({ page }) => {
   await page.goto("/");
   const rail = page.locator(".tlb-badge-marquee-viewport");
   await expect(rail).toHaveCount(1);
@@ -81,18 +81,34 @@ test("reciprocal directory badges keep noopener noreferrer without nofollow", as
   const count = await anchors.count();
   expect(count).toBeGreaterThanOrEqual(9);
 
+  const providerAttributes = new Map([
+    ["https://sumodir.com", { rel: "dofollow", target: "_blank" }],
+    ["https://tooldirs.com", { rel: null, target: "_blank" }],
+    ["https://hicyou.com", { rel: null, target: null }],
+  ]);
+
   const seen = new Set<string>();
   for (const anchor of await anchors.all()) {
     const href = await anchor.getAttribute("href");
-    const rel = (await anchor.getAttribute("rel")) ?? "";
     if (!href || seen.has(href)) continue;
     seen.add(href);
+
+    const provider = providerAttributes.get(href);
+    if (provider) {
+      expect(await anchor.getAttribute("rel"), href).toBe(provider.rel);
+      expect(await anchor.getAttribute("target"), href).toBe(provider.target);
+      continue;
+    }
+
+    const rel = (await anchor.getAttribute("rel")) ?? "";
     expect(rel, href).not.toContain("nofollow");
     expect(rel.split(/\s+/), href).toContain("noopener");
     expect(rel.split(/\s+/), href).toContain("noreferrer");
     expect(await anchor.getAttribute("target"), href).toBe("_blank");
   }
-  expect(seen.size).toBeGreaterThanOrEqual(9);
+
+  expect(seen.size).toBeGreaterThanOrEqual(16);
+  for (const href of providerAttributes.keys()) expect(seen.has(href), href).toBe(true);
 });
 
 test("archived ZZZ banner copy never reads as live", async ({ page, request }) => {
