@@ -107,6 +107,7 @@ export function buildContentSecurityPolicy(input: ContentSecurityPolicyInput): s
     "https://sumodir.com",
     "https://tooldirs.com",
     "https://hicyou.com",
+    "https://smollaunch.com/badges/featured-dark.svg",
     ...cmpImageOrigins,
     ...(input.analytics.ga4 ? ["https://www.google-analytics.com"] : []),
     ...(input.analytics.clarity ? ["https://*.clarity.ms"] : []),
