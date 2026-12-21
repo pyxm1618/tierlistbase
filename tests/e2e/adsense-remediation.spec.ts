@@ -85,6 +85,7 @@ test("reciprocal directory badges keep provider-specified link attributes", asyn
     ["https://sumodir.com", { rel: "dofollow", target: "_blank" }],
     ["https://tooldirs.com", { rel: null, target: "_blank" }],
     ["https://hicyou.com", { rel: null, target: null }],
+    ["https://smollaunch.com", { rel: "noopener", target: "_blank" }],
   ]);
 
   const seen = new Set<string>();
@@ -107,7 +108,14 @@ test("reciprocal directory badges keep provider-specified link attributes", asyn
     expect(await anchor.getAttribute("target"), href).toBe("_blank");
   }
 
-  expect(seen.size).toBeGreaterThanOrEqual(16);
+  const smolLaunch = rail.locator(
+    '.tlb-badge-marquee-group:not([aria-hidden]) a[href="https://smollaunch.com"]',
+  );
+  await expect(smolLaunch).toHaveCount(1);
+  await expect(
+    smolLaunch.getByRole("img", { name: "Tier List Base — Featured on Smol Launch" }),
+  ).toHaveAttribute("src", "https://smollaunch.com/badges/featured-dark.svg");
+  expect(seen.size).toBeGreaterThanOrEqual(17);
   for (const href of providerAttributes.keys()) expect(seen.has(href), href).toBe(true);
 });
 

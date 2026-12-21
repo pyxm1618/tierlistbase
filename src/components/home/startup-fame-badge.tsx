@@ -36,6 +36,8 @@ const TOOLDIRS_HREF = "https://tooldirs.com";
 const TOOLDIRS_BADGE_SRC = "https://tooldirs.com/badge/badge_dark.svg";
 const HICYOU_HREF = "https://hicyou.com";
 const HICYOU_BADGE_SRC = "https://hicyou.com/badge/featured-dark.svg";
+const SMOL_LAUNCH_HREF = "https://smollaunch.com";
+const SMOL_LAUNCH_BADGE_SRC = "https://smollaunch.com/badges/featured-dark.svg";
 
 type BadgeItem = Readonly<{
   href: string;
@@ -196,6 +198,15 @@ const BADGES: readonly BadgeItem[] = [
     height: 54,
     width: 184.1,
   },
+  {
+    href: SMOL_LAUNCH_HREF,
+    rel: "noopener",
+    src: SMOL_LAUNCH_BADGE_SRC,
+    alt: "Tier List Base — Featured on Smol Launch",
+    className: "block h-[54px] w-[225px]",
+    height: 54,
+    width: 225,
+  },
 ];
 
 /**
@@ -206,8 +217,8 @@ const BADGES: readonly BadgeItem[] = [
  * is presented as a continuous horizontal marquee instead of wrapping.
  *
  * Every entry is a launch-directory listing that was granted in exchange for a
- * badge pointing back at TierListBase. None of the sixteen is a confirmed
- * paid or sponsored placement, so none is marked `sponsored`. The three newest
+ * badge pointing back at TierListBase. None is a confirmed
+ * paid or sponsored placement, so none is marked `sponsored`. Directory
  * entries keep the exact anchor attributes each directory requested (SumoDir
  * asks for rel="dofollow"; HiCyou has no target or rel).
  */
