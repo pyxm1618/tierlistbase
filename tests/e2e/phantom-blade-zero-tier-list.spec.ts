@@ -5,6 +5,36 @@ test.describe("Phantom Blade Zero tier list release", () => {
     await page.goto("/phantom-blade-zero/tier-list");
   });
 
+  test("distinguishes the latest patch from historical rankings and exposes decision guidance", async ({
+    page,
+  }) => {
+    const version = page.getByTestId("pbz-current-version");
+    await expect(version).toContainText("1.0304629");
+    await expect(version).toContainText("2026-11-28");
+    await expect(version).toContainText("2026-11-08");
+    await expect(version).toContainText("have not been revalidated");
+    await expect(version.getByRole("link", { name: "Official patch notes" })).toHaveAttribute(
+      "href",
+      "https://pbz.s-game.com/en-US/news/patch-notes-1-0304629/",
+    );
+    await expect(page.getByRole("heading", { name: "Weapon choice and progression" })).toBeVisible();
+    await page.getByRole("searchbox", { name: "Search main weapons" }).fill("Soft Snake Sword");
+    const sword = page.getByTestId("tier-board").getByRole("button", {
+      name: /^Soft Snake Sword\b/,
+    });
+    await expect(sword).toHaveCount(1);
+    await sword.click();
+    await expect(
+      page.getByTestId("entity-detail").getByRole("heading", { name: "Soft Snake Sword", exact: true }),
+    ).toBeVisible();
+    await expect(page.getByTestId("pbz-entity-patch-impact")).toContainText(
+      "Sword Blossom Shield",
+    );
+    await page.getByRole("searchbox", { name: "Search main weapons" }).fill("no-match-12345");
+    await expect(page.getByTestId("tier-board")).toContainText("No reviewed entities match");
+    await expect(page.getByTestId("entity-detail")).toHaveCount(0);
+  });
+
   test("switches ranking modes and updates detail content", async ({ page }) => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Phantom Blade Zero Tier List",
